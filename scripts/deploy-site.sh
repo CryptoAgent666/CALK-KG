@@ -41,10 +41,18 @@ export LFTP_PASSWORD="$DEPLOY_PASS"
 : "${DEPLOY_REMOTE_DIR:?задай DEPLOY_REMOTE_DIR}"
 DEPLOY_PORT="${DEPLOY_PORT:-$([ "$DEPLOY_PROTOCOL" = sftp ] && echo 22 || echo 21)}"
 
-DELETE=""; DRY=""
+DELETE=""; DRY=""; HTML_ONLY=""; PARALLEL=4; FORCE=""
 for a in "$@"; do
   [ "$a" = "--delete" ]  && DELETE="--delete"
   [ "$a" = "--dry-run" ] && DRY="--dry-run"
+  # Дозаливка после оборванного деплоя (04.12.2026: хостинг забанил IP посреди фазы HTML,
+  # у части файлов не прошёл chmod → 403). --html-only пропускает фазу ассетов,
+  # --slow льёт в один поток (меньше шансов на бан), --force-html перезаливает HTML
+  # безусловно (--transfer-all: иначе lftp пропустит файлы того же размера, залитые позже сборки,
+  # и у них не повторится chmod).
+  [ "$a" = "--html-only" ] && HTML_ONLY=1
+  [ "$a" = "--slow" ] && PARALLEL=1
+  [ "$a" = "--force-html" ] && FORCE="--transfer-all"
 done
 
 echo "→ $DEPLOY_PROTOCOL://$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PORT  →  $DEPLOY_REMOTE_DIR"
@@ -65,10 +73,9 @@ set net:max-retries 2; set net:timeout 20;
 # clobber=on перезаписывает файл на месте, без предварительного удаления.
 set xfer:clobber on;
 open --env-password -u '${DEPLOY_USER}' -p ${DEPLOY_PORT} ${DEPLOY_PROTOCOL}://${DEPLOY_HOST};
-echo '→ Фаза 1/2: ассеты и статика (без HTML)';
-mirror -R --verbose --parallel=4 --exclude-glob .DS_Store --exclude-glob .htaccess --exclude-glob *.html --exclude-glob *.html.br --exclude-glob *.html.gz ${DELETE} ${DRY} dist/ '${DEPLOY_REMOTE_DIR}';
+$([ -n "$HTML_ONLY" ] && echo "echo '→ Фаза 1/2 пропущена (--html-only)';" || echo "echo '→ Фаза 1/2: ассеты и статика (без HTML)'; mirror -R --verbose --parallel=${PARALLEL} --exclude-glob .DS_Store --exclude-glob .htaccess --exclude-glob *.html --exclude-glob *.html.br --exclude-glob *.html.gz ${DELETE} ${DRY} dist/ '${DEPLOY_REMOTE_DIR}';")
 echo '→ Фаза 2/2: HTML';
-mirror -R --verbose --parallel=4 --exclude-glob .DS_Store --exclude-glob .htaccess ${DELETE} ${DRY} dist/ '${DEPLOY_REMOTE_DIR}';
+$([ -n "$HTML_ONLY" ] && echo "mirror -R --verbose --parallel=${PARALLEL} ${FORCE} --include-glob *.html --include-glob *.html.br --include-glob *.html.gz --exclude-glob .DS_Store --exclude-glob .htaccess ${DRY} dist/ '${DEPLOY_REMOTE_DIR}';" || echo "mirror -R --verbose --parallel=${PARALLEL} ${FORCE} --exclude-glob .DS_Store --exclude-glob .htaccess ${DELETE} ${DRY} dist/ '${DEPLOY_REMOTE_DIR}';")
 bye
 "
 
