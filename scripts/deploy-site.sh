@@ -35,6 +35,9 @@ grep -q 'adsbygoogle' "dist/$MAIN_JS" || { echo "❌ dist/ — это app-сбо
 : "${DEPLOY_HOST:?задай DEPLOY_HOST}"
 : "${DEPLOY_USER:?задай DEPLOY_USER}"
 : "${DEPLOY_PASS:?задай DEPLOY_PASS}"
+# Пароль — только через окружение (open --env-password): в `open -u user,pass` внутри `lftp -c`
+# он виден в аргументах процесса любому `ps` на машине (так он попал в журнал сессии 04.12.2026).
+export LFTP_PASSWORD="$DEPLOY_PASS"
 : "${DEPLOY_REMOTE_DIR:?задай DEPLOY_REMOTE_DIR}"
 DEPLOY_PORT="${DEPLOY_PORT:-$([ "$DEPLOY_PROTOCOL" = sftp ] && echo 22 || echo 21)}"
 
@@ -61,7 +64,7 @@ set net:max-retries 2; set net:timeout 20;
 # в это окно, видит пропавшие robots.txt/ассеты (жалобы Яндекс.Вебмастера 08.2026).
 # clobber=on перезаписывает файл на месте, без предварительного удаления.
 set xfer:clobber on;
-open -u '${DEPLOY_USER}','${DEPLOY_PASS}' -p ${DEPLOY_PORT} ${DEPLOY_PROTOCOL}://${DEPLOY_HOST};
+open --env-password -u '${DEPLOY_USER}' -p ${DEPLOY_PORT} ${DEPLOY_PROTOCOL}://${DEPLOY_HOST};
 echo '→ Фаза 1/2: ассеты и статика (без HTML)';
 mirror -R --verbose --parallel=4 --exclude-glob .DS_Store --exclude-glob .htaccess --exclude-glob *.html --exclude-glob *.html.br --exclude-glob *.html.gz ${DELETE} ${DRY} dist/ '${DEPLOY_REMOTE_DIR}';
 echo '→ Фаза 2/2: HTML';
@@ -78,7 +81,7 @@ if [ -z "$DRY" ]; then
     lftp -c "
     set ssl:verify-certificate no; set ftp:ssl-allow yes; set ftp:passive-mode on;
     set net:max-retries 2; set net:timeout 20; set xfer:clobber on;
-    open -u '${DEPLOY_USER}','${DEPLOY_PASS}' -p ${DEPLOY_PORT} ${DEPLOY_PROTOCOL}://${DEPLOY_HOST};
+    open --env-password -u '${DEPLOY_USER}' -p ${DEPLOY_PORT} ${DEPLOY_PROTOCOL}://${DEPLOY_HOST};
     cd '${DEPLOY_REMOTE_DIR}';
     put -O . 'dist/$f' -o '$f.tmp';
     mv '$f.tmp' '$f';
