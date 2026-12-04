@@ -10,13 +10,8 @@ import {
   generateCalculatorSchema,
   generateBreadcrumbSchema
 } from '../utils/schemaGenerator';
-
-interface BankOffer {
-  nameKey: string;
-  minRate: number;
-  maxRate: number;
-  currency: string[];
-}
+import NextSteps from '../components/NextSteps';
+import { DEPOSIT_OFFERS, DEPOSIT_OFFERS_AS_OF } from '../data/depositOffers';
 
 interface DepositResults {
   principal: number;
@@ -84,16 +79,11 @@ const DepositCalculatorPage = () => {
   });
 
   // Банки Кыргызстана с депозитными ставками
-  const bankOffers: BankOffer[] = [
-    { nameKey: 'bank_bakay', minRate: 10, maxRate: 14, currency: ['KGS', 'USD'] },
-    { nameKey: 'bank_mbank', minRate: 12, maxRate: 17, currency: ['KGS'] },
-    { nameKey: 'bank_ayil', minRate: 8, maxRate: 13, currency: ['KGS', 'USD', 'EUR'] },
-    { nameKey: 'bank_dos_kredo', minRate: 9, maxRate: 15, currency: ['KGS', 'USD'] },
-    { nameKey: 'bank_fkur', minRate: 11, maxRate: 16, currency: ['KGS'] },
-    { nameKey: 'bank_optima', minRate: 9.5, maxRate: 14.5, currency: ['KGS', 'USD'] },
-    { nameKey: 'bank_asia', minRate: 8.5, maxRate: 13.5, currency: ['KGS', 'USD', 'EUR'] },
-    { nameKey: 'bank_econom', minRate: 10.5, maxRate: 15.5, currency: ['KGS'] }
-  ];
+  // Сверенные предложения банков — data/depositOffers.ts. В сомах сравниваем ставку на 12–13 мес,
+  // в долларах — максимальную по продукту; для EUR/RUB проверенных ставок нет.
+  const bankOffers = DEPOSIT_OFFERS
+    .map(o => ({ ...o, rate: currency === 'KGS' ? o.rateKgs : currency === 'USD' ? o.usdMax : undefined }))
+    .filter((o): o is typeof o & { rate: number } => o.rate !== undefined);
 
   const currencies = [
     { code: 'KGS' as Currency, name: t('currency_kgs'), symbol: 'KGS' },
@@ -605,6 +595,9 @@ const DepositCalculatorPage = () => {
           </div>
         </div>
 
+        {/* Что посчитать дальше + рекламный блок под результатом */}
+        <NextSteps calculatorId="deposit-calculator" />
+
         {/* Additional Sections */}
         <div className="mt-12 space-y-12">
           {/* Other Calculators */}
@@ -703,26 +696,30 @@ const DepositCalculatorPage = () => {
                     
                     {/* Bank Offers */}
                     {bankOffers
-                      .filter(bank => bank.currency.includes(currency))
                       .map((bank, index) => {
                         const bankResult = calculateDeposit(
                           parseFloat(principal) || 0,
-                          bank.maxRate,
+                          bank.rate,
                           parseInt(termMonths) || 0,
                           'compound'
                         );
                         
                         const userRate = parseFloat(annualRate) || 0;
-                        const isBetter = bank.maxRate > userRate;
-                        const isWorse = bank.maxRate < userRate;
+                        const isBetter = bank.rate > userRate;
+                        const isWorse = bank.rate < userRate;
                         
                         return (
                           <tr key={index} className={isBetter ? 'bg-blue-50' : isWorse ? 'bg-red-50' : ''}>
                             <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                              {t(bank.nameKey)} <span className="text-xs text-gray-500">({t('up_to')})</span>
+                              <a href={bank.url} target="_blank" rel="noopener noreferrer nofollow" className="hover:text-red-700 hover:underline">
+                                {bank.bank}
+                              </a>{' '}
+                              <span className="text-xs text-gray-500">{bank.product}</span>
                             </td>
                             <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                              {t('up_to')} {bank.maxRate}%
+                              {currency === 'KGS'
+                                ? `${bank.rate}% · ${t('deposit_offer_term').replace('{n}', String(bank.termKgsMonths))}`
+                                : `${t('up_to')} ${bank.rate}%`}
                             </td>
                             <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                               +{formatCurrency(bankResult.interestEarned)} {currency}
@@ -748,6 +745,9 @@ const DepositCalculatorPage = () => {
                     <span>{t('worse_offer')}</span>
                   </div>
                 </div>
+                <p className="mt-3">
+                  {t('deposit_offers_source').replace('{date}', DEPOSIT_OFFERS_AS_OF.split('-').reverse().join('.'))}
+                </p>
                 <p className="mt-3">
                   <strong>{t('important')}</strong> {t('bank_rates_disclaimer')}
                 </p>
@@ -1058,23 +1058,17 @@ const DepositCalculatorPage = () => {
 
               <div className="bg-gray-50 rounded-lg p-5 mt-4">
                 <h4 className="font-semibold text-gray-900 mb-3">{t('deposit_top_banks_title')}</h4>
+                {/* Из сверенной таблицы (data/depositOffers.ts), а не ручной список: прежний
+                    держал несуществующие «ФКУР Банк» и «Экономбанк». */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  <div className="bg-white rounded p-3 border border-gray-200">
-                    <p className="font-medium text-gray-900">{t('deposit_top_bank_1')}</p>
-                    <p className="text-sm text-gray-600">{t('deposit_top_bank_1_rate')}</p>
-                  </div>
-                  <div className="bg-white rounded p-3 border border-gray-200">
-                    <p className="font-medium text-gray-900">{t('deposit_top_bank_2')}</p>
-                    <p className="text-sm text-gray-600">{t('deposit_top_bank_2_rate')}</p>
-                  </div>
-                  <div className="bg-white rounded p-3 border border-gray-200">
-                    <p className="font-medium text-gray-900">{t('deposit_top_bank_3')}</p>
-                    <p className="text-sm text-gray-600">{t('deposit_top_bank_3_rate')}</p>
-                  </div>
-                  <div className="bg-white rounded p-3 border border-gray-200">
-                    <p className="font-medium text-gray-900">{t('deposit_top_bank_4')}</p>
-                    <p className="text-sm text-gray-600">{t('deposit_top_bank_4_rate')}</p>
-                  </div>
+                  {DEPOSIT_OFFERS.slice(0, 4).map(o => (
+                    <div key={o.bank} className="bg-white rounded p-3 border border-gray-200">
+                      <p className="font-medium text-gray-900">{o.bank} <span className="font-normal text-gray-500">{o.product}</span></p>
+                      <p className="text-sm text-gray-600">
+                        {o.rateKgs}% · {t('deposit_offer_term').replace('{n}', String(o.termKgsMonths))}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>

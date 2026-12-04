@@ -12,6 +12,7 @@ import {
   generateBreadcrumbSchema,
   generateSoftwareApplicationSchema
 } from '../utils/schemaGenerator';
+import NextSteps from '../components/NextSteps';
 
 type LocalizedCopy = {
   ru: string;
@@ -682,6 +683,9 @@ ${language === 'ky' ? 'Айлык салык:' : 'Налог в месяц:'} ${
             )}
           </div>
         </div>
+
+        {/* Что посчитать дальше + рекламный блок под результатом */}
+        <NextSteps calculatorId="single-tax-calculator" />
 
         <div className="mt-12 rounded-xl bg-white p-8 shadow-sm print:break-inside-avoid">
           <h3 className="mb-6 font-medium text-gray-900">{t('single_tax_rates_table')}</h3>

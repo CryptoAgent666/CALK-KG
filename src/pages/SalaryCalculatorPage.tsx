@@ -12,6 +12,7 @@ import {
   generateBreadcrumbSchema, 
   generateSoftwareApplicationSchema 
 } from '../utils/schemaGenerator';
+import NextSteps from '../components/NextSteps';
 
 const SalaryCalculatorPage = () => {
   const { language, t, getLocalizedPath} = useLanguage();
@@ -640,6 +641,9 @@ ${t('calculated_on_site')} Calk.KG`}
             </div>
           </div>
         </div>
+
+        {/* Что посчитать дальше + рекламный блок под результатом */}
+        <NextSteps calculatorId="salary-calculator" />
       </div>
 
       {/* Print styles */}

@@ -10,6 +10,7 @@ import {
   generateCalculatorSchema, 
   generateBreadcrumbSchema 
 } from '../utils/schemaGenerator';
+import NextSteps from '../components/NextSteps';
 
 type Gender = 'male' | 'female';
 type EmploymentType = 'employee' | 'entrepreneur' | 'farmer';
@@ -995,6 +996,9 @@ const PensionCalculatorPage = () => {
             </button>
           )}
         </div>
+
+        {/* Что посчитать дальше + рекламный блок под результатом */}
+        <NextSteps calculatorId="pension-calculator" />
       </div>
         {/* Educational Content - Russian and Kyrgyz */}
         {(language === 'ru' || language === 'ky') && (

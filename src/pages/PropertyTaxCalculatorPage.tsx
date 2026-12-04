@@ -12,6 +12,7 @@ import {
   generateBreadcrumbSchema,
   generateSoftwareApplicationSchema
 } from '../utils/schemaGenerator';
+import NextSteps from '../components/NextSteps';
 
 type PropertyType = 'apartment' | 'house';
 
@@ -783,6 +784,9 @@ ${t('calculated_on_site')} Calk.KG`}
             </div>
           </div>
         </div>
+
+        {/* Что посчитать дальше + рекламный блок под результатом */}
+        <NextSteps calculatorId="property-tax-calculator" />
 
         <div className="mt-12 space-y-12">
           <div className="bg-white rounded-xl shadow-sm p-8 print:hidden">

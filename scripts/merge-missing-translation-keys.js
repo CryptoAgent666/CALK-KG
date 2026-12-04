@@ -51,8 +51,6 @@ const targetFiles = [
   // Article components
   'src/components/LoanCalculatorArticle.tsx',
   'src/components/CurrencyExchangeCalculatorArticle.tsx',
-  'src/components/MoneyTransferCalculatorArticle.tsx',
-  'src/components/MobileTariffsCalculatorArticle.tsx',
   'src/components/PropertyTaxCalculatorArticle.tsx',
   'src/components/PassportCalculatorArticle.tsx',
   'src/components/TouristFeeCalculatorArticle.tsx',
@@ -75,8 +73,6 @@ const targetFiles = [
   // Calculator pages
   'src/pages/LoanCalculatorPage.tsx',
   'src/pages/CurrencyExchangePage.tsx',
-  'src/pages/MoneyTransferCalculatorPage.tsx',
-  'src/pages/MobileTariffsCalculatorPage.tsx',
   'src/pages/SingleTaxCalculatorPage.tsx',
   'src/pages/PropertyTaxCalculatorPage.tsx',
   'src/pages/TaxiTaxCalculatorPage.tsx',

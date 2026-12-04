@@ -13,6 +13,7 @@ import {
   generateSoftwareApplicationSchema
 } from '../utils/schemaGenerator';
 import { formatVerifiedMonth } from '../utils/dateFormatter';
+import NextSteps from '../components/NextSteps';
 
 type LocalizedCopy = {
   ru: string;
@@ -713,6 +714,9 @@ ${t('calculated_on_site')} Calk.KG`}
             </div>
           </div>
         </div>
+
+        {/* Что посчитать дальше + рекламный блок под результатом */}
+        <NextSteps calculatorId="electricity-calculator" />
 
         {/* Additional Sections */}
         <div className="mt-12 space-y-12">

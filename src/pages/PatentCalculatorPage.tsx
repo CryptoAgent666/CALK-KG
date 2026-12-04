@@ -21,6 +21,7 @@ import {
   findTerritory,
   patentRange
 } from '../data/patentRates';
+import NextSteps from '../components/NextSteps';
 
 // Ставки патента по городам и районам — src/data/patentRates.ts (таблицы ГНС, сверено 09.11.2026).
 // В районе может быть несколько зон (райцентр, айылные аймаки): тогда показывается диапазон,
@@ -655,6 +656,9 @@ const PatentCalculatorPage = () => {
             </div>
           </div>
         </div>
+
+        {/* Что посчитать дальше + рекламный блок под результатом */}
+        <NextSteps calculatorId="patent-calculator" />
 
         {/* Additional Sections */}
         <div className="mt-12 space-y-12">

@@ -14,6 +14,7 @@ import {
 } from '../utils/schemaGenerator';
 import { formatVerifiedMonth } from '../utils/dateFormatter';
 import { AlimonyCalculatorArticle } from '../components/AlimonyCalculatorArticle';
+import NextSteps from '../components/NextSteps';
 
 // Конфигурация средних зарплат по регионам КР
 // Источник: Нацстатком КР, данные за январь 2026 г. (stat.gov.kg)
@@ -616,6 +617,9 @@ ${t('calculated_on_site')} Calk.KG`}
             </div>
           </div>
         </div>
+
+        {/* Что посчитать дальше + рекламный блок под результатом */}
+        <NextSteps calculatorId="alimony-calculator" />
 
         {/* Alimony Rates Reference */}
         <div className="mt-12 bg-white rounded-xl shadow-sm p-8 print:break-inside-avoid">

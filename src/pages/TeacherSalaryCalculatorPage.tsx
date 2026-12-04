@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { GraduationCap } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import CalculatorShell from '../components/CalculatorShell';
+import NextSteps from '../components/NextSteps';
 import { calculateTeacherSalary, Category, Education, EDUCATION_COEFFICIENT, BASE_RATE } from '../data/teacherSalary';
 
 const formatSom = (value: number) => new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 }).format(Math.round(value));
@@ -165,6 +166,9 @@ const TeacherSalaryCalculatorPage = () => {
           </p>
         </section>
       </div>
+
+      {/* Что посчитать дальше + рекламный блок под результатом */}
+      <NextSteps calculatorId="teacher-salary" />
     </CalculatorShell>
   );
 };

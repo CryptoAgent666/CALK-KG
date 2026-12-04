@@ -182,6 +182,33 @@ const getOgImage = (slug) => {
     : 'https://calk.kg/og-images/home.png';
 };
 
+// Снятые калькуляторы и noindex-страницы — src/data/removedRoutes.json.
+const removedRoutes = JSON.parse(readFileSync(join(srcDir, 'data', 'removedRoutes.json'), 'utf-8'));
+
+// Хостинг не делает 301 по нашим правилам, а скрипт выкладки не удаляет старые файлы:
+// без заглушки по адресу снятого калькулятора остался бы прежний HTML. Мгновенный
+// meta refresh Google читает как постоянный редирект; canonical и noindex — на всякий случай.
+function writeRedirectStubs() {
+  for (const [slug, to] of Object.entries(removedRoutes.redirects)) {
+    for (const prefix of ['', '/ky']) {
+      const target = prefix ? (to === '/' ? '/ky' : `/ky${to}`) : to;
+      const url = `https://calk.kg${target}`;
+      const dirPath = join(distDir, `${prefix}/calculator/${slug}`.replace(/^\/+/, ''));
+      mkdirSync(dirPath, { recursive: true });
+      writeHtml(join(dirPath, 'index.html'), `<!doctype html>
+<html lang="${prefix ? 'ky' : 'ru'}"><head><meta charset="utf-8" />
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="${url}" />
+<meta http-equiv="refresh" content="0; url=${target}" />
+<title>Calk.KG</title></head>
+<body><p><a href="${target}">${url}</a></p>
+<script>location.replace(${JSON.stringify(target)});</script></body></html>
+`);
+      console.log(`  ${prefix}/calculator/${slug}/ -> redirect ${target}`);
+    }
+  }
+}
+
 const getRoutesFromApp = () => {
   const source = readFileSync(appPath, 'utf-8');
   const matches = [...source.matchAll(/path:\s*'([^']+)'/g)].map(match => match[1]);
@@ -236,7 +263,7 @@ function escapeJsonString(str) {
   return str.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n');
 }
 
-function buildBreadcrumbSchema(items) {
+function buildBreadcrumbSchema(items, id) {
   // Skip emission when items are missing required fields or there are < 2
   // levels — Google Search Console flags such schemas as "Missing field
   // 'itemListElement'" because a single-item BreadcrumbList carries no
@@ -246,6 +273,9 @@ function buildBreadcrumbSchema(items) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    // WebPage.breadcrumb ссылается сюда по @id. Без него Google видел ссылку на пустой
+    // узел и помечал «Missing field itemListElement» на каждой странице (GSC, 04.12.2026).
+    ...(id ? { "@id": id } : {}),
     "itemListElement": validItems.map((item, index) => ({
       "@type": "ListItem",
       "position": index + 1,
@@ -399,7 +429,9 @@ function injectCalculatorSchemas(html, route, visibleText) {
   const base = slugOverrides[route.slug] || route.slug.replace(/-/g, '_');
   const lang = route.lang;
   const pathForUrl = route.path === '/' ? '' : route.path;
-  const pageUrl = `https://calk.kg${pathForUrl}`;
+  // Со слешем на конце, как canonical и og:url: адреса в разметке без него были
+  // вторым вариантом URL страницы.
+  const pageUrl = `https://calk.kg${pathForUrl.replace(/\/?$/, '/')}`;
   const langPrefix = lang === 'ky' ? '/ky' : '';
 
   const calcTitle = getTranslation(lang, `${base}_calc_title`, '') ||
@@ -428,7 +460,7 @@ function injectCalculatorSchemas(html, route, visibleText) {
     { name: homeName, url: homeUrl },
     { name: categoryName, url: categoryUrl },
     { name: calcTitle, url: pageUrl }
-  ]));
+  ], `${pageUrl}#breadcrumb`));
 
   // 2. FAQPage (only if FAQs exist)
   if (faqs.length > 0) {
@@ -580,7 +612,8 @@ function generateHtml(templateHtml, route, appHtml) {
     <meta name="twitter:description" content="${safeDescription}" />
     <meta name="twitter:image" content="${safeOgImage}" />
     <meta name="twitter:image:alt" content="${safeTitle}" />
-    <link rel="canonical" href="https://calk.kg${pathForUrl}" />
+    <link rel="canonical" href="https://calk.kg${pathForUrl}" />${removedRoutes.noindex.includes(route.slug) ? `
+    <meta name="robots" content="noindex, follow" />` : ''}
     <link rel="alternate" hreflang="ru" href="${ruHref}" />
     <link rel="alternate" hreflang="ky" href="${kyHrefFinal}" />
     <link rel="alternate" hreflang="x-default" href="${ruHref}" />
@@ -662,6 +695,7 @@ async function generateStaticHtml() {
     console.log(`  ${route.path} -> dist/${normalizedPath}/index.html`);
   }
 
+  writeRedirectStubs();
   console.log(`\nGenerated ${routes.length} static HTML files.`);
 }
 

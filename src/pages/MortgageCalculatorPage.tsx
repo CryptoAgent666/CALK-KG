@@ -13,6 +13,7 @@ import {
   generateBreadcrumbSchema, 
   generateSoftwareApplicationSchema 
 } from '../utils/schemaGenerator';
+import NextSteps from '../components/NextSteps';
 
 interface LoanResults {
   loanAmount: number;
@@ -641,6 +642,9 @@ ${t('calculated_on_site')} Calk.KG`}
           </div>
         </div>
 
+        {/* Что посчитать дальше + рекламный блок под результатом */}
+        <NextSteps calculatorId="mortgage-calculator" />
+
         {/* Additional Sections */}
         <div className="mt-12 space-y-12">
           {/* Payment Schedule */}
@@ -819,7 +823,7 @@ ${t('calculated_on_site')} Calk.KG`}
                       <span className="text-lg font-bold text-green-700 whitespace-nowrap">{program.rate}</span>
                     </div>
                     <p className="mt-1 text-sm text-gray-600">
-                      {t('mortgage_up_to')} {program.maxTermYears} {t('mortgage_years_short')} · {t(program.downKey as any)}
+                      {program.maxTermYears ? `${t('mortgage_up_to')} ${program.maxTermYears} ${t('mortgage_years_short')} · ` : ''}{t(program.downKey as any)}
                     </p>
                     <p className="mt-1 text-sm text-gray-500">{t(program.conditionsKey as any)}</p>
                   </div>

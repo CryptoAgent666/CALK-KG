@@ -33,7 +33,6 @@ const kyKeys = extractKeys(kySection);
 
 const targetFiles = [
   // Article components
-  'src/components/MoneyTransferCalculatorArticle.tsx',
   'src/components/FamilyBenefitCalculatorArticle.tsx',
   'src/components/AlimonyCalculatorArticle.tsx',
   'src/components/GasCalculatorArticle.tsx',
@@ -44,8 +43,6 @@ const targetFiles = [
   // Calculator pages
   'src/pages/LoanCalculatorPage.tsx',
   'src/pages/CurrencyExchangePage.tsx',
-  'src/pages/MoneyTransferCalculatorPage.tsx',
-  'src/pages/MobileTariffsCalculatorPage.tsx',
   'src/pages/SingleTaxCalculatorPage.tsx',
   'src/pages/PropertyTaxCalculatorPage.tsx',
   'src/pages/TaxiTaxCalculatorPage.tsx',

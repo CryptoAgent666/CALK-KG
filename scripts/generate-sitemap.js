@@ -55,7 +55,10 @@ function getLastModifiedDate(files) {
 function getRoutesFromApp() {
   const source = readFileSync(appPath, 'utf-8');
   const matches = [...source.matchAll(/path:\s*'([^']+)'/g)].map(m => m[1]);
-  const calculatorPaths = [...new Set(matches.filter(p => p.startsWith('calculator/')))];
+  // noindex-страницы (src/data/removedRoutes.json) в sitemap не идут.
+  const { noindex } = JSON.parse(readFileSync(join(rootDir, 'src', 'data', 'removedRoutes.json'), 'utf-8'));
+  const calculatorPaths = [...new Set(matches.filter(p => p.startsWith('calculator/')))]
+    .filter(p => !noindex.includes(p.replace('calculator/', '')));
   const staticPaths = [...new Set(matches.filter(p => !p.startsWith('calculator/')))];
   return { calculatorPaths, staticPaths };
 }

@@ -3,8 +3,6 @@
 // /calculator/x на /calculator/x/, так что ссылки без слеша тратят краулинг.
 export const calculatorRoutes: Record<string, string> = {
   'currency-exchange': '/calculator/currency-exchange/',
-  'money-transfer': '/calculator/money-transfer/',
-  'mobile-tariffs': '/calculator/mobile-tariffs/',
   'crop-yield': '/calculator/crop-yield/',
   'rental': '/calculator/rental/',
   'sick-leave': '/calculator/sick-leave/',

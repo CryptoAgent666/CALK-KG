@@ -1,0 +1,8 @@
+{
+  "_comment": "Снятые калькуляторы → куда вести (04.12.2026: почти ноль кликов из поиска при постоянной сверке данных). Читают App.tsx (Navigate), scripts/generate-static-html.js (заглушки с мгновенным переходом) и scripts/generate-sitemap.js. noindex — страницы, которые остаются на сайте, но не идут в индекс и sitemap.",
+  "redirects": {
+    "money-transfer": "/calculator/currency-exchange/",
+    "mobile-tariffs": "/"
+  },
+  "noindex": ["crop-yield"]
+}

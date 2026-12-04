@@ -3,7 +3,7 @@
 # Общие правила — разрешаем индексирование
 User-agent: *
 Allow: /
-Disallow: /assets/
+# /assets/ открыт: там CSS и JS, без них Google не может отрисовать страницу (04.12.2026)
 
 # Карта сайта
 Sitemap: https://calk.kg/sitemap.xml

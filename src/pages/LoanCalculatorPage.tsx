@@ -12,6 +12,7 @@ import {
   generateBreadcrumbSchema,
   generateSoftwareApplicationSchema 
 } from '../utils/schemaGenerator';
+import NextSteps from '../components/NextSteps';
 
 interface BankOffer {
   nameKey: string;
@@ -487,6 +488,9 @@ ${t('calculated_on_site')} Calk.KG`}
             </div>
           </div>
         </div>
+
+        {/* Что посчитать дальше + рекламный блок под результатом */}
+        <NextSteps calculatorId="loan-calculator" />
 
         {/* Additional Sections */}
         <div className="mt-12 space-y-12">

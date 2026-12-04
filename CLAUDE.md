@@ -52,6 +52,25 @@ The site hard-codes hundreds of government-set values. They are inventoried + fr
   activities, column «Сумма налога» of the GNS tables №512 от 12.09.2025; several numbers = zones inside a district, the page
   shows a range and computes on the upper one). Source: sti.gov.kg API `Documents/get-documents-by-theme-id` (base64 PDFs per
   oblast); old sti.gov.kg `/section/0/*` pages are dead SPA routes. The «Базовая сумма» column is NOT the rate (July 2026 mistake).
+- **2026-12-04 growth pass** (report: claude.ai doc «calk.kg — разбор трафика и дохода, декабрь 2026»):
+  14 of 40 calculators had never been crawled by Google. Fixed robots.txt (`Disallow: /assets/` blocked
+  all CSS/JS), breadcrumb JSON-LD `@id` (GSC error on every page), schema URLs now end with `/` like
+  canonical. «Что посчитать дальше» (`components/NextSteps.tsx` + `data/nextSteps.ts`) + one manual AdSense
+  unit «KG-adapt» 5328089355 (`InContentAd.tsx`, web only) under results on 15 calculators; loan/auto-loan
+  link to zanimaem.kg with UTM. Removed calculators → `data/removedRoutes.json` (Navigate in App.tsx +
+  meta-refresh stubs from generate-static-html; crop-yield is noindex). Deposit banks = verified
+  `data/depositOffers.ts` (old table had invented «ФКУР»/«Экономбанк»). IndexNow runs at the end of
+  deploy-site.sh. DATA_HUB: weekly Telegram report `calk_kg_weekly_report.py` (Sun 19:20 UTC, includes
+  «calculators without impressions») and `calk_kg_market_watch.py` (Mon 03:30 UTC: gas API, Kyrgyzaltyn
+  gold, Kaktus fuel vs the site).
+  ⚠️ Never write the literal object-route pattern (path + colon + quoted string) in App.tsx comments:
+  the static/sitemap generators regex it into a page (a «/…/» URL leaked into the sitemap this way).
+- **Hosting move prepared, not switched (2026-12-04):** calc-web on DATA_HUB serves
+  `/opt/data_hub/calc-web/sites/calk.kg/` (fill with `scripts/deploy-datahub.sh`); datahub-caddy has a
+  `https://calk.kg {` block with `tls internal`. To switch: owner adds calk.kg to Cloudflare, gives the API
+  token access to the zone, changes NS at the .kg registrar (current NS das/dap.calk.kg; TXT google-site-
+  verification + yandex-verification must be copied). Then: CF origin cert instead of `tls internal`, SSL
+  Full (strict), CF_ZONE_KG for purge, deploy-datahub.sh becomes the main deploy.
 - ⚠️ **Deferred (structural, NOT applied):** sick-leave bracket logic (3–5 yr must be 60% not 80%;
   5–8 yr 80% not 100%; first 10 working days; cap 10 000/mo), scholarship semantics (academic 800/mo,
   president 60 000 one-time — RESOLVED 2026-11-03: calculator rebuilt on ПП №261 ред. 02.08.2024, invented rates/coefficients removed; Указ №348 raises amounts from 01.09.2027, sums pending), ~19 traffic-fine **статья** relabels, gas/electricity narrative prose

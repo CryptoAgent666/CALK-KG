@@ -1,5 +1,6 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
-import { Routes, Route, useSearchParams, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useSearchParams, useLocation } from 'react-router-dom';
+import removedRoutes from './data/removedRoutes.json';
 import { Helmet } from 'react-helmet-async';
 import { useLanguage, removeLanguagePrefix } from './contexts/LanguageContext';
 import SchemaMarkup from './components/SchemaMarkup';
@@ -26,8 +27,6 @@ import { calculators } from './data/calculators';
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
 const TermsOfServicePage = lazy(() => import('./pages/TermsOfServicePage'));
 const CurrencyExchangePage = lazy(() => import('./pages/CurrencyExchangePage'));
-const MoneyTransferCalculatorPage = lazy(() => import('./pages/MoneyTransferCalculatorPage'));
-const MobileTariffsCalculatorPage = lazy(() => import('./pages/MobileTariffsCalculatorPage'));
 const CropYieldCalculatorPage = lazy(() => import('./pages/CropYieldCalculatorPage'));
 const RentalCalculatorPage = lazy(() => import('./pages/RentalCalculatorPage'));
 const SickLeaveCalculatorPage = lazy(() => import('./pages/SickLeaveCalculatorPage'));
@@ -209,8 +208,6 @@ function App() {
 
   const calculatorRoutes = [
     { path: 'calculator/currency-exchange', element: <CurrencyExchangePage /> },
-    { path: 'calculator/money-transfer', element: <MoneyTransferCalculatorPage /> },
-    { path: 'calculator/mobile-tariffs', element: <MobileTariffsCalculatorPage /> },
     { path: 'calculator/crop-yield', element: <CropYieldCalculatorPage /> },
     { path: 'calculator/rental', element: <RentalCalculatorPage /> },
     { path: 'calculator/sick-leave', element: <SickLeaveCalculatorPage /> },
@@ -290,6 +287,14 @@ function App() {
             />
           </React.Fragment>
         ))}
+
+        {/* Снятые калькуляторы (data/removedRoutes.json). JSX-атрибут path={…} намеренно:
+            генераторы статики и sitemap разбирают только объектную запись маршрутов выше
+            и для этих адресов страниц не создадут. */}
+        {Object.entries(removedRoutes.redirects).flatMap(([slug, to]) => [
+          <Route key={slug} path={`/calculator/${slug}/*`} element={<Navigate to={to} replace />} />,
+          <Route key={`ky-${slug}`} path={`/ky/calculator/${slug}/*`} element={<Navigate to={to === '/' ? '/ky' : `/ky${to}`} replace />} />
+        ])}
 
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

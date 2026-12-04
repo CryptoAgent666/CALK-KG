@@ -14,6 +14,7 @@ import {
 } from '../utils/schemaGenerator';
 import { formatVerifiedMonth } from '../utils/dateFormatter';
 import { GasCalculatorArticle } from '../components/GasCalculatorArticle';
+import NextSteps from '../components/NextSteps';
 
 // Тарифы на природный газ в Кыргызстане. АКТУАЛЬНО НА: август 2026.
 // Базовый акт: приказ Департамента по регулированию ТЭК при МЭ КР №113 от 24.07.2024 —
@@ -26,6 +27,9 @@ import { GasCalculatorArticle } from '../components/GasCalculatorArticle';
 //   юрлица     27,6653 сом/м³ БЕЗ налогов (сверху НДС 12% + налог с продаж 4%).
 // ⚠️ Сайт gazprom.kg показывает устаревшие цифры мая-2025 (захардкожены в его бандле);
 // сверять нужно по API, а не по веб-странице.
+// ⚠️ Цена для населения (25,64) с 04.12.2026 стоит и в gas_calc_description (ru/ky, все три
+// файла переводов) — при пересчёте тарифа менять там тоже. Расхождение API с сайтом ловит
+// DATA_HUB calk_kg_market_watch.py (по понедельникам, алерт в Telegram).
 const TARIFF_CONFIG = {
   'residential': {
     nameKey: 'tariff_population',
@@ -394,6 +398,9 @@ const GasCalculatorPage = () => {
             <ActionButtons onPrint={handlePrint} />
           </div>
         </div>
+
+        {/* Что посчитать дальше + рекламный блок под результатом */}
+        <NextSteps calculatorId="gas-calculator" />
 
         <div className="mt-12 bg-white rounded-xl shadow-sm p-8 print:break-inside-avoid">
           <h3 className="font-medium text-gray-900 mb-6">{t('gas_tariff_table')}</h3>

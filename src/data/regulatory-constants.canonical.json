@@ -913,10 +913,11 @@
       "status": "current",
       "notes": "State deposit-guarantee coverage: 200 000 som per depositor per bank, via АЗД (Агентство по защите депозитов). Payout 30-60 days after license revocation/bankruptcy (deposit_insurance_when:1483). GOV-regulated guarantee amount. Lives in PROSE/i18n only (not in compute math).",
       "official_value": "1000000",
-      "source_url": "https://www.deposit.kg/glavnaya/",
+      "source_url": "https://deposit.kg/ru/glavnaya/",
       "which_surface_correct": "both",
-      "verify_note": "Гарантированная сумма raised 200000 -> 1000000 сом, law signed 23.05.2023, in force 10.06.2023 (5x increase, incl. accrued interest). deposit.kg shows 'Максимальный размер гарантированной компенсации 1 000 000 сом'. Dataset 200000 is STALE. (Payout window per law = within 30 calendar days; dataset prose '30-60' is also loose.) | Ре-верифицировано 2026-07-08 (сессия 06-30…07-08): значение подтверждено, без изменений. Монитор ре-флагал по смене хеша источника.",
-      "fix_note": "fixed 2026-06-17 pilot (working tree, not deployed)"
+      "verify_note": "2026-12-04: deposit.kg — «Максимальный размер гарантированной компенсации» 1 000 000 сом. | Гарантированная сумма raised 200000 -> 1000000 сом, law signed 23.05.2023, in force 10.06.2023 (5x increase, incl. accrued interest). deposit.kg shows 'Максимальный размер гарантированной компенсации 1 000 000 сом'. Dataset 200000 is STALE. (Payout window per law = within 30 calendar days; dataset prose '30-60' is also loose.) | Ре-верифицировано 2026-07-08 (сессия 06-30…07-08): значение подтверждено, без изменений. Монитор ре-флагал по смене хеша источника.",
+      "fix_note": "fixed 2026-06-17 pilot (working tree, not deployed)",
+      "verified_date": "2026-12-04"
     },
     {
       "id": "electricity-calculator__PROSE_electricity_general_rate_legacy",
@@ -9976,25 +9977,25 @@
       "id": "deposit-calculator__deposit_bank_indicative_rate_ranges",
       "calculator": "deposit-calculator",
       "key": "deposit_bank_indicative_rate_ranges",
-      "value": "Бакай 10-14 (KGS,USD); MBank 12-17 (KGS); Айыл 8-13 (KGS,USD,EUR); ДосКредо 9-15 (KGS,USD); ФКУР 11-16 (KGS); Оптима 9.5-14.5 (KGS,USD); Азия 8.5-13.5 (KGS,USD,EUR); Эконом 10.5-15.5 (KGS)",
+      "value": "Мбанк «Срочный» 14 (12 мес); Банк Азии «Азия-Онлайн» 14 (12); KICB «Срочный» 14 (13); Бакай «Онлайн депозит» 13 (12); Бай-Тушум 13 (12); Демир 13 (12); Дос-Кредобанк «Бай Бол» 13 (13); АБанк «Кенч» 12 (12); Оптима 12 (13); Элдик «Сандык» 11 (12)",
       "unit": "percent_per_annum",
       "law": "",
       "theme": "deposit_market_rate",
       "is_gov_regulated": false,
       "surfaces": [
-        "src/pages/DepositCalculatorPage.tsx:88-97"
+        "src/data/depositOffers.ts (DEPOSIT_OFFERS)"
       ],
-      "last_updated": "",
+      "last_updated": "2026-12-04",
       "source_hint": "market",
       "conflict": false,
       "status": "current",
       "notes": "COMPUTE bankOffers[] min/maxRate + allowed currencies per bank for deposit comparison. Market rates.",
-      "official_value": "KGS deposit market ~6-14.5% banks, up to ~17% MFIs",
-      "source_url": "https://banks.kg/deposits",
-      "verified_date": "2026-06-28",
+      "official_value": "Мбанк «Срочный» 14 (12 мес); Банк Азии «Азия-Онлайн» 14 (12); KICB «Срочный» 14 (13); Бакай «Онлайн депозит» 13 (12); Бай-Тушум 13 (12); Демир 13 (12); Дос-Кредобанк «Бай Бол» 13 (13); АБанк «Кенч» 12 (12); Оптима 12 (13); Элдик «Сандык» 11 (12)",
+      "source_url": "https://mbank.kg/deposits/srochnyj-fiz",
+      "verified_date": "2026-12-04",
       "verify_method": "tier2-tail",
       "verify_confidence": "low",
-      "verify_note": "Ranges 8-17% broadly consistent with current KG deposit market (MBank to 14.5%, MFIs to 17%)."
+      "verify_note": "2026-12-04: пересобрано по страницам банков (ставка в сомах на 12–13 мес); прежний список с «ФКУР» и «Экономбанком» был выдуман. URL каждого продукта — в depositOffers.ts. | Ranges 8-17% broadly consistent with current KG deposit market (MBank to 14.5%, MFIs to 17%)."
     },
     {
       "id": "deposit-calculator__deposit_default_interest_type",
@@ -10444,16 +10445,16 @@
       "surfaces": [
         "src/data/mobileTariffs.ts:231"
       ],
-      "last_updated": "2026-04-21",
+      "last_updated": "2026-12-04",
       "source_hint": "beeline.kg (market)",
       "conflict": false,
-      "status": "uncertain",
+      "status": "removed",
       "notes": "COMPUTE Интернет MAX (100 min, 20 sms, 60 GB; extraGB 25).",
       "source_url": "https://beeline.kg/products/tariffs",
-      "verified_date": "2026-06-28",
+      "verified_date": "2026-12-04",
       "verify_method": "tier2-tail",
       "verify_confidence": "medium",
-      "verify_note": "No Beeline plan matching 'internet_max' 400 KGS; current plans are Это 100GB 690, Безлимит месяц 850, Сеники 250 — restructured, no name match.",
+      "verify_note": "2026-12-04: калькулятор снят с сайта (1 и 5 кликов из Google за сентябрь–ноябрь 2026 при постоянной сверке тарифов); адрес ведёт на главную. | No Beeline plan matching 'internet_max' 400 KGS; current plans are Это 100GB 690, Безлимит месяц 850, Сеники 250 — restructured, no name match.",
       "note": "burndown 2026-08-29: кандидат stale (medium): ÐÐ¸Ð½ÐµÐ¹ÐºÐ° Ð¿Ð¾Ð»Ð½Ð¾ÑÑÑÑ Ð·Ð°Ð¼ÐµÐ½ÐµÐ½Ð° Ð½Ð° Â«Ð­ÑÐ¾Â»/Â«Ð¡ÐµÐ½Ð¸ÐºÐ¸Â»; ÑÑÐ°ÑÑÑ Ð½Ð°Ð·Ð²Ð°Ð½Ð¸Ð¹ Ð½Ð° Ð¾ÑÐ¸ÑÐ¸Ð°Ð»ÑÐ½Ð¾Ð¼ ÑÐ°Ð¹ÑÐµ Ð½ÐµÑ"
     },
     {
@@ -10468,16 +10469,16 @@
       "surfaces": [
         "src/data/mobileTariffs.ts:171"
       ],
-      "last_updated": "2026-04-21",
+      "last_updated": "2026-12-04",
       "source_hint": "beeline.kg (market)",
       "conflict": false,
-      "status": "uncertain",
+      "status": "removed",
       "notes": "COMPUTE Оптимальный (800 min, 80 sms, 10 GB; extraGB 45). popular.",
       "source_url": "https://beeline.kg/products/tariffs",
-      "verified_date": "2026-06-28",
+      "verified_date": "2026-12-04",
       "verify_method": "tier2-tail",
       "verify_confidence": "medium",
-      "verify_note": "No Beeline 'Оптимальный'/350 plan on current site; lineup restructured (Сеники 250, Это 100GB 690, etc). Do not map to a different plan.",
+      "verify_note": "2026-12-04: калькулятор снят с сайта (1 и 5 кликов из Google за сентябрь–ноябрь 2026 при постоянной сверке тарифов); адрес ведёт на главную. | No Beeline 'Оптимальный'/350 plan on current site; lineup restructured (Сеники 250, Это 100GB 690, etc). Do not map to a different plan.",
       "note": "burndown 2026-08-29: кандидат stale (medium): ÐÐ¸Ð½ÐµÐ¹ÐºÐ° Ð·Ð°Ð¼ÐµÐ½ÐµÐ½Ð°; Ð±Ð»Ð¸Ð¶Ð°Ð¹ÑÐ¸Ð¹ Ð¿Ð¾ Ð½Ð¸ÑÐµ â Â«Ð¡ÐµÐ½Ð¸ÐºÐ¸Â» 250 ÑÐ¾Ð¼ (50 ÐÐ)"
     },
     {
@@ -10492,16 +10493,16 @@
       "surfaces": [
         "src/data/mobileTariffs.ts:201"
       ],
-      "last_updated": "2026-04-21",
+      "last_updated": "2026-12-04",
       "source_hint": "beeline.kg (market)",
       "conflict": false,
-      "status": "uncertain",
+      "status": "removed",
       "notes": "COMPUTE Премиум (unlimited min/sms, 25 GB; extraGB 35). recommended.",
       "source_url": "https://beeline.kg/products/tariffs",
-      "verified_date": "2026-06-28",
+      "verified_date": "2026-12-04",
       "verify_method": "tier2-tail",
       "verify_confidence": "medium",
-      "verify_note": "No Beeline 'Премиум'/550 plan currently; closest is Безлимит месяц 850. Named plan retired/renamed — cannot confirm.",
+      "verify_note": "2026-12-04: калькулятор снят с сайта (1 и 5 кликов из Google за сентябрь–ноябрь 2026 при постоянной сверке тарифов); адрес ведёт на главную. | No Beeline 'Премиум'/550 plan currently; closest is Безлимит месяц 850. Named plan retired/renamed — cannot confirm.",
       "note": "burndown 2026-08-29: кандидат stale (medium): ÐÐ¸Ð½ÐµÐ¹ÐºÐ° Ð·Ð°Ð¼ÐµÐ½ÐµÐ½Ð°; 550 ÑÐ¾Ð¼ Ð½Ðµ ÑÐ¾Ð¾ÑÐ²ÐµÑÑÑÐ²ÑÐµÑ Ð½Ð¸ Ð¾Ð´Ð½Ð¾Ð¼Ñ Ð´ÐµÐ¹ÑÑÐ²ÑÑÑÐµÐ¼Ñ ÑÐ°ÑÐ¸ÑÑ"
     },
     {
@@ -10516,16 +10517,16 @@
       "surfaces": [
         "src/data/mobileTariffs.ts:147"
       ],
-      "last_updated": "2026-04-21",
+      "last_updated": "2026-12-04",
       "source_hint": "beeline.kg (market)",
       "conflict": false,
-      "status": "uncertain",
+      "status": "removed",
       "notes": "COMPUTE Старт (300 min, 30 sms, 3 GB; extraMinute 1.2, extraSMS 0.6, extraGB 60). Beeline fees 200-550.",
       "source_url": "https://beeline.kg/products/tariffs",
-      "verified_date": "2026-06-28",
+      "verified_date": "2026-12-04",
       "verify_method": "tier2-tail",
       "verify_confidence": "medium",
-      "verify_note": "Beeline 'Стартовый' exists but is per-second billing with no displayed 200 KGS/mo fee; cannot confirm stored 200.",
+      "verify_note": "2026-12-04: калькулятор снят с сайта (1 и 5 кликов из Google за сентябрь–ноябрь 2026 при постоянной сверке тарифов); адрес ведёт на главную. | Beeline 'Стартовый' exists but is per-second billing with no displayed 200 KGS/mo fee; cannot confirm stored 200.",
       "note": "burndown 2026-08-29: кандидат stale (medium): Ð¢Ð°ÑÐ¸ÑÐ¾Ð² Ð¿Ð¾ 200 ÑÐ¾Ð¼/Ð¼ÐµÑ Ð² ÑÐµÐºÑÑÐµÐ¹ Ð»Ð¸Ð½ÐµÐ¹ÐºÐµ Ð½ÐµÑ"
     },
     {
@@ -10540,16 +10541,16 @@
       "surfaces": [
         "src/data/mobileTariffs.ts:118"
       ],
-      "last_updated": "2026-04-21",
+      "last_updated": "2026-12-04",
       "source_hint": "megacom.kg (market)",
       "conflict": false,
-      "status": "uncertain",
+      "status": "removed",
       "notes": "COMPUTE 'Только интернет' (0 min/sms, 50 GB; extraGB 20).",
       "source_url": "https://www.megacom.kg/rates/internet?locale=ru",
-      "verified_date": "2026-06-28",
+      "verified_date": "2026-12-04",
       "verify_method": "tier2-tail",
       "verify_confidence": "medium",
-      "verify_note": "MegaCom internet plans restructured (Эконом/Стандарт/Безлимит, unlim internet ~600/mo); no plan confirmable at exactly 300 KGS named 'internet_only'.",
+      "verify_note": "2026-12-04: калькулятор снят с сайта (1 и 5 кликов из Google за сентябрь–ноябрь 2026 при постоянной сверке тарифов); адрес ведёт на главную. | MegaCom internet plans restructured (Эконом/Стандарт/Безлимит, unlim internet ~600/mo); no plan confirmable at exactly 300 KGS named 'internet_only'.",
       "note": "burndown 2026-08-29 (low): MegaCom ÑÐµÐ±ÑÐµÐ½Ð´Ð¸ÑÐ¾Ð²Ð°Ð½ Ð² MEGA: megacom.kg Ð¾ÑÐ´Ð°ÑÑ 301 Ð½Ð° mega24.kg â source_url ÐºÐ¾Ð½ÑÐ¸Ð³Ð° Ð¼ÑÑÑÐ² Ð¸ Ð¿Ð¾Ð´Ð»ÐµÐ¶Ð¸Ñ Ð·Ð°Ð¼ÐµÐ½Ðµ; ÑÐµÐ½Ñ 300 ÑÐ¾Ð¼ Ð¿Ð¾Ð´ÑÐ²ÐµÑÐ´Ð¸ÑÑ/Ð¾Ð¿ÑÐ¾Ð²ÐµÑÐ"
     },
     {
@@ -10564,16 +10565,16 @@
       "surfaces": [
         "src/data/mobileTariffs.ts:89"
       ],
-      "last_updated": "2026-04-21",
+      "last_updated": "2026-12-04",
       "source_hint": "megacom.kg (market)",
       "conflict": false,
-      "status": "uncertain",
+      "status": "removed",
       "notes": "COMPUTE Unlim L (unlimited min/sms, 30 GB; extraGB 30).",
       "source_url": "https://www.megacom.kg/options/bezlimitizatsiya?locale=ru",
-      "verified_date": "2026-06-28",
+      "verified_date": "2026-12-04",
       "verify_method": "tier2-tail",
       "verify_confidence": "medium",
-      "verify_note": "No MegaCom 'unlim L' 600 plan; current lineup is #СУПЕРВЫГОДНЫЙ 345/395/595/795 and Безлимит 495 — no S/M/L 250/400/600 tiers.",
+      "verify_note": "2026-12-04: калькулятор снят с сайта (1 и 5 кликов из Google за сентябрь–ноябрь 2026 при постоянной сверке тарифов); адрес ведёт на главную. | No MegaCom 'unlim L' 600 plan; current lineup is #СУПЕРВЫГОДНЫЙ 345/395/595/795 and Безлимит 495 — no S/M/L 250/400/600 tiers.",
       "note": "burndown 2026-08-29: кандидат stale (medium): Ð¡ÑÑÐ°Ð½Ð¸ÑÐ° megacom.kg/options/bezlimitizatsiya ÑÐ´Ð°Ð»ÐµÐ½Ð° (301 Ð½Ð° Ð³Ð»Ð°Ð²Ð½ÑÑ mega24.kg); ÑÑÑÑÐºÑÑÑÐ° S/M/L 250/400/600 Ð½Ðµ ÑÑÑÐµÑÑÐ²ÑÐµÑ"
     },
     {
@@ -10588,16 +10589,16 @@
       "surfaces": [
         "src/data/mobileTariffs.ts:59"
       ],
-      "last_updated": "2026-04-21",
+      "last_updated": "2026-12-04",
       "source_hint": "megacom.kg (market)",
       "conflict": false,
-      "status": "uncertain",
+      "status": "removed",
       "notes": "COMPUTE Unlim M (1000 min, 100 sms, 15 GB; extraGB 40). recommended.",
       "source_url": "https://www.megacom.kg/options/bezlimitizatsiya?locale=ru",
-      "verified_date": "2026-06-28",
+      "verified_date": "2026-12-04",
       "verify_method": "tier2-tail",
       "verify_confidence": "medium",
-      "verify_note": "No MegaCom 'unlim M' 400 plan; lineup is #СУПЕРВЫГОДНЫЙ 345/395/595/795. Named S/M/L tiers do not exist — do not remap.",
+      "verify_note": "2026-12-04: калькулятор снят с сайта (1 и 5 кликов из Google за сентябрь–ноябрь 2026 при постоянной сверке тарифов); адрес ведёт на главную. | No MegaCom 'unlim M' 400 plan; lineup is #СУПЕРВЫГОДНЫЙ 345/395/595/795. Named S/M/L tiers do not exist — do not remap.",
       "note": "burndown 2026-08-29: кандидат stale (medium): Ð ÐµÐ±ÑÐµÐ½Ð´Ð¸Ð½Ð³ MegaComâMEGA (mega24.kg); ÑÑÐ°ÑÐ°Ñ Ð¾Ð¿ÑÐ¸Ñ ÑÐ½ÑÑÐ°, source_url Ð¼ÑÑÑÐ²"
     },
     {
@@ -10612,16 +10613,16 @@
       "surfaces": [
         "src/data/mobileTariffs.ts:33"
       ],
-      "last_updated": "2026-04-21",
+      "last_updated": "2026-12-04",
       "source_hint": "megacom.kg (market)",
       "conflict": false,
-      "status": "uncertain",
+      "status": "removed",
       "notes": "COMPUTE monthlyFee (Unlim S: 500 min, 50 sms, 5 GB; extraMinute 1, extraSMS 0.5, extraGB 50). MegaCom monthly fees range 250-600 (S250/M400/L600/internet-only300).",
       "source_url": "https://www.megacom.kg/options/bezlimitizatsiya?locale=ru",
-      "verified_date": "2026-06-28",
+      "verified_date": "2026-12-04",
       "verify_method": "tier2-tail",
       "verify_confidence": "medium",
-      "verify_note": "No MegaCom 'unlim S' 250 plan; current packages are #СУПЕРВЫГОДНЫЙ 345+. Named tier retired/restructured — cannot confirm 250.",
+      "verify_note": "2026-12-04: калькулятор снят с сайта (1 и 5 кликов из Google за сентябрь–ноябрь 2026 при постоянной сверке тарифов); адрес ведёт на главную. | No MegaCom 'unlim S' 250 plan; current packages are #СУПЕРВЫГОДНЫЙ 345+. Named tier retired/restructured — cannot confirm 250.",
       "note": "burndown 2026-08-29: кандидат stale (medium): Ð ÐµÐ±ÑÐµÐ½Ð´Ð¸Ð½Ð³ MegaComâMEGA; ÑÑÑÐ°Ð½Ð¸ÑÐ° Ð¾Ð¿ÑÐ¸Ð¸ ÑÐ´Ð°Ð»ÐµÐ½Ð°, source_url Ð¼ÑÑÑÐ²"
     },
     {
@@ -10636,16 +10637,16 @@
       "surfaces": [
         "src/data/mobileTariffs.ts:344"
       ],
-      "last_updated": "2026-04-21",
+      "last_updated": "2026-12-04",
       "source_hint": "o.kg (market)",
       "conflict": false,
-      "status": "uncertain",
+      "status": "removed",
       "notes": "COMPUTE O! Gamer (500 min, 50 sms, 40 GB; extraGB 30).",
       "source_url": "https://o.kg/ru/chastnym-klientam/tarify",
-      "verified_date": "2026-06-28",
+      "verified_date": "2026-12-04",
       "verify_method": "tier2-tail",
       "verify_confidence": "medium",
-      "verify_note": "No O! 'gamer' 450 plan; current O! lineup is Безлимит на все 500, Комбо, Акционный+ 250 — no 'gamer' tier.",
+      "verify_note": "2026-12-04: калькулятор снят с сайта (1 и 5 кликов из Google за сентябрь–ноябрь 2026 при постоянной сверке тарифов); адрес ведёт на главную. | No O! 'gamer' 450 plan; current O! lineup is Безлимит на все 500, Комбо, Акционный+ 250 — no 'gamer' tier.",
       "note": "burndown 2026-08-29: кандидат stale (medium): 450 ÑÐ¾Ð¼/Ð¼ÐµÑ Ð½Ðµ ÑÐ¾Ð¾ÑÐ²ÐµÑÑÑÐ²ÑÐµÑ Ð½Ð¸ ÑÑÐ»ÑÐ³Ðµ GAMER (75 ÑÐ¾Ð¼/Ð½ÐµÐ´ â 300â320 ÑÐ¾Ð¼/Ð¼ÐµÑ), Ð½Ð¸ ÐºÐ°ÐºÐ¾Ð¼Ñ-Ð»Ð¸Ð±Ð¾ ÑÐ°ÑÐ¸ÑÑ Ð»Ð¸Ð½ÐµÐ¹ÐºÐ¸ o.kg"
     },
     {
@@ -10660,16 +10661,16 @@
       "surfaces": [
         "src/data/mobileTariffs.ts:260"
       ],
-      "last_updated": "2026-04-21",
+      "last_updated": "2026-12-04",
       "source_hint": "o.kg (market)",
       "conflict": false,
-      "status": "uncertain",
+      "status": "removed",
       "notes": "COMPUTE O! Mini (200 min, 25 sms, 2 GB; extraMinute 1.3, extraSMS 0.7, extraGB 70). O! fees 180-500.",
       "source_url": "https://o.kg/ru/chastnym-klientam/tarify",
-      "verified_date": "2026-06-28",
+      "verified_date": "2026-12-04",
       "verify_method": "tier2-tail",
       "verify_confidence": "medium",
-      "verify_note": "No O! 'mini' 180 plan currently; lineup restructured into 4-week packages (Акционный+ 250, Комбо, Безлимит 500). Cannot confirm 180.",
+      "verify_note": "2026-12-04: калькулятор снят с сайта (1 и 5 кликов из Google за сентябрь–ноябрь 2026 при постоянной сверке тарифов); адрес ведёт на главную. | No O! 'mini' 180 plan currently; lineup restructured into 4-week packages (Акционный+ 250, Комбо, Безлимит 500). Cannot confirm 180.",
       "note": "burndown 2026-08-29: кандидат stale (medium): ÐÑÐ¸ÑÐ¸Ð°Ð»ÑÐ½Ð°Ñ ÑÑÑÐ°Ð½Ð¸ÑÐ° ÑÐ°ÑÐ¸ÑÐ¾Ð² o.kg (ÑÐ½ÑÑÐ° 29.08.2026 ÑÐµÑÐµÐ· r.jina.ai) Ð¿Ð¾ÐºÐ°Ð·ÑÐ²Ð°ÐµÑ Ð»Ð¸Ð½ÐµÐ¹ÐºÑ: Ð¡ÑÐ¿ÐµÑÐ¥Ð¸Ñ 230, ÐÐµÐ·Ð»Ð¸Ð¼Ð¸Ñ Ð½Ð° Ð²ÑÐµ 500, ÐÐ¾Ð¼"
     },
     {
@@ -10684,16 +10685,16 @@
       "surfaces": [
         "src/data/mobileTariffs.ts:285"
       ],
-      "last_updated": "2026-04-21",
+      "last_updated": "2026-12-04",
       "source_hint": "o.kg (market)",
       "conflict": false,
-      "status": "uncertain",
+      "status": "removed",
       "notes": "COMPUTE O! Smart (700 min, 70 sms, 12 GB; extraGB 50). popular.",
       "source_url": "https://o.kg/ru/chastnym-klientam/tarify",
-      "verified_date": "2026-06-28",
+      "verified_date": "2026-12-04",
       "verify_method": "tier2-tail",
       "verify_confidence": "medium",
-      "verify_note": "No O! 'smart' 320 plan on current site; named plan retired. Do not map to a different O! package.",
+      "verify_note": "2026-12-04: калькулятор снят с сайта (1 и 5 кликов из Google за сентябрь–ноябрь 2026 при постоянной сверке тарифов); адрес ведёт на главную. | No O! 'smart' 320 plan on current site; named plan retired. Do not map to a different O! package.",
       "note": "burndown 2026-08-29: кандидат stale (medium): Ð Ð°ÐºÑÑÐ°Ð»ÑÐ½Ð¾Ð¹ Ð»Ð¸Ð½ÐµÐ¹ÐºÐµ 4-Ð½ÐµÐ´ÐµÐ»ÑÐ½ÑÑ ÑÐ°ÑÐ¸ÑÐ¾Ð² o.kg (29.08.2026) ÑÐ°ÑÐ¸ÑÐ° Ð·Ð° 320 ÑÐ¾Ð¼ Ð½ÐµÑ. Medium: ÑÑÑÐ°Ð½Ð¸ÑÐ° Ð¼Ð¾Ð³Ð»Ð° Ð½Ðµ Ð²ÐºÐ»ÑÑÐ°ÑÑ Ð°ÑÑÐ¸Ð²Ð½ÑÐµ"
     },
     {
@@ -10708,16 +10709,16 @@
       "surfaces": [
         "src/data/mobileTariffs.ts:315"
       ],
-      "last_updated": "2026-04-21",
+      "last_updated": "2026-12-04",
       "source_hint": "o.kg (market)",
       "conflict": false,
-      "status": "current",
+      "status": "removed",
       "notes": "COMPUTE O! Unlimited (unlimited min/sms, 20 GB; extraGB 40).",
       "source_url": "https://o.kg/ru/chastnym-klientam/tarify/dlya-smartfona-na-4-nedeli/perehodi-na-o-bezlimit-na-vse-500",
-      "verified_date": "2026-08-29",
+      "verified_date": "2026-12-04",
       "verify_method": "tier2-uncertain-burndown",
       "verify_confidence": "low",
-      "verify_note": "O! 'Безлимит на все 500' (500 KGS/4 weeks) matches stored 500, but as a renamed promo plan; not confirmed as a stable 'unlimited' tier — treat as uncertain.",
+      "verify_note": "2026-12-04: калькулятор снят с сайта (1 и 5 кликов из Google за сентябрь–ноябрь 2026 при постоянной сверке тарифов); адрес ведёт на главную. | O! 'Безлимит на все 500' (500 KGS/4 weeks) matches stored 500, but as a renamed promo plan; not confirmed as a stable 'unlimited' tier — treat as uncertain.",
       "official_source": "https://o.kg/ru/chastnym-klientam/tarify/dlya-smartfona-na-4-nedeli/"
     },
     {
@@ -10732,15 +10733,15 @@
       "surfaces": [
         "src/pages/MoneyTransferCalculatorPage.tsx:28"
       ],
-      "last_updated": "2026-10-30",
+      "last_updated": "2026-12-04",
       "source_hint": "market",
       "conflict": false,
-      "status": "current",
+      "status": "removed",
       "notes": "COMPUTE default selected services + default send 100 USD→KGS (line 25-27). FX base rate is live from useCurrencyRates.",
-      "verified_date": "2026-10-30",
+      "verified_date": "2026-12-04",
       "verify_method": "tier2-tail",
       "verify_confidence": "high",
-      "verify_note": "Не регуляторное значение (выбор по умолчанию в интерфейсе). 30.10.2026: заменены аннулированные НБКР системы на три оставшиеся."
+      "verify_note": "2026-12-04: калькулятор снят с сайта (1 и 5 кликов из Google за сентябрь–ноябрь 2026 при постоянной сверке тарифов); адрес ведёт на конвертер валют. | Не регуляторное значение (выбор по умолчанию в интерфейсе). 30.10.2026: заменены аннулированные НБКР системы на три оставшиеся."
     },
     {
       "id": "money-transfer__transfer_service_commission_and_fx_markup",
@@ -10754,16 +10755,16 @@
       "surfaces": [
         "src/data/transferServices.ts:31-130"
       ],
-      "last_updated": "2026-10-30",
+      "last_updated": "2026-12-04",
       "source_hint": "market",
       "conflict": false,
-      "status": "uncertain",
+      "status": "removed",
       "notes": "COMPUTE transferServices[]: комиссия %, фикс., мин/макс (USD) и наценка на курс по операторам. Значения рыночные, на апрель 2026; подписаны на сайте как ориентировочные.",
       "official_value": "Тарифы задаёт оператор, зависят от направления, суммы и способа выплаты; единого официального значения нет",
-      "verified_date": "2026-10-30",
+      "verified_date": "2026-12-04",
       "verify_method": "nbkr-registry-2026-10-30",
       "verify_confidence": "low",
-      "verify_note": "Состав операторов сверен с реестром НБКР (версия от 23.10.2026): подтверждён. Тарифы первоисточником НЕ подтверждены. Сайт Unistream недоступен (ERR_CERT_AUTHORITY_INVALID на этой машине, обход проверки не применялся); страницы Western Union и MoneyGram для КР тарифов не публикуют. Вторичные данные расходятся с калькулятором по Unistream: 0% по телефону на Элкарт (Sputnik КР, проверка 22.08.2026), «от 0,55%» (brobank, 21.10.2026), «от 0,85%, макс. 950 руб.» (banks.kg, 27.08.2026) против 1.5% min $3. Цифры не менялись: ждут первоисточника.",
+      "verify_note": "2026-12-04: калькулятор снят с сайта (1 и 5 кликов из Google за сентябрь–ноябрь 2026 при постоянной сверке тарифов); адрес ведёт на конвертер валют. | Состав операторов сверен с реестром НБКР (версия от 23.10.2026): подтверждён. Тарифы первоисточником НЕ подтверждены. Сайт Unistream недоступен (ERR_CERT_AUTHORITY_INVALID на этой машине, обход проверки не применялся); страницы Western Union и MoneyGram для КР тарифов не публикуют. Вторичные данные расходятся с калькулятором по Unistream: 0% по телефону на Элкарт (Sputnik КР, проверка 22.08.2026), «от 0,55%» (brobank, 21.10.2026), «от 0,85%, макс. 950 руб.» (banks.kg, 27.08.2026) против 1.5% min $3. Цифры не менялись: ждут первоисточника.",
       "official_source": "https://www.nbkr.kg/index1.jsp?item=2665&lang=RUS",
       "note": "Сверено 30.10.2026 по реестру НБКР (item=2665, версия от 23.10.2026). Убраны из калькулятора: Contact (аннулирован НБКР 21.02.2024, оператор «КИВИ Банк»); Золотая Корона (аннулирована 12.10.2026, оператор РНКО «Платежный центр»); Koronapay (бренд той же системы, отдельной записи в реестре нет); Migom (нет ни среди действующих, ни среди аннулированных; прежняя запись указывала закрытие в 2014 году, реестр этого не подтверждает). Остались в реестре: Unistream (№1010011214), MoneyGram (№1011041214), Western Union (№1045181018, Western Union Network (France); российский оператор ОсОО НКО «Вестерн Юнион ДП Восток» исключён 09.07.2026). Статус uncertain: состав исправлен, тарифы первоисточником не подтверждены, см. verify_note.",
       "official_checked": "2026-10-30"
@@ -10772,7 +10773,7 @@
       "id": "mortgage-calculator__mortgage_bank_indicative_rate_ranges",
       "calculator": "mortgage-calculator",
       "key": "mortgage_bank_indicative_rate_ranges",
-      "value": "АБанк от 16 (≤10л, взнос 30%); Мбанк 16→19 (≤10л); Бакай от 17 (≤12л); Элдик 19 (≤10л); Оптима от 19 (≤7л); Бай-Тушум от 20 (≤10л); Дос-Кредо 23 (≤7л)",
+      "value": "АБанк от 18 (18/19/20 по взносу 50/30/<30%, ЭПС от 19,67, ≤10л); Мбанк 16→19 (≤10л); Бакай от 17 (≤12л); Элдик 19 (≤10л); Оптима 19; Бай-Тушум 20; Дос-Кредобанк 23",
       "unit": "percent_per_annum",
       "law": "",
       "theme": "mortgage_market_rate",
@@ -10780,17 +10781,17 @@
       "surfaces": [
         "src/data/mortgageOffers.ts"
       ],
-      "last_updated": "2026-09-28",
+      "last_updated": "2026-12-04",
       "source_hint": "market",
       "conflict": true,
       "status": "current",
       "notes": "COMPUTE bankOffers[] min/maxRate + maxTerm per bank for mortgage comparison. Market. ARTICLE table (lastUpdated 2026-03-23) lists same ranges: RSK 13.5-16.0/25y, Айыл 14.0-16.5/20y, Оптима 14.0-16.0/15y, ФКУР 14.5-17.0/20y, БТА 16.0-19.0/15y — consistent, NO mismatch.",
-      "official_value": "АБанк от 16 (≤10л, взнос 30%); Мбанк 16→19 (≤10л); Бакай от 17 (≤12л); Элдик 19 (≤10л); Оптима от 19 (≤7л); Бай-Тушум от 20 (≤10л); Дос-Кредо 23 (≤7л)",
+      "official_value": "АБанк от 18 (18/19/20 по взносу 50/30/<30%, ЭПС от 19,67, ≤10л); Мбанк 16→19 (≤10л); Бакай от 17 (≤12л); Элдик 19 (≤10л); Оптима 19; Бай-Тушум 20; Дос-Кредобанк 23",
       "source_url": "https://banks.kg/credits/mortgage",
-      "verified_date": "2026-09-28",
+      "verified_date": "2026-12-04",
       "verify_method": "tier2-tail",
       "verify_confidence": "high",
-      "verify_note": "RE-VERIFIED 2026-09-28 по сайтам банков (research): прежние значения (Айыл 14–16,5; «ФКУР»; БТА; «Банк Азии»; сроки 20–25 лет) были НЕВЕРНЫ — БТА присоединён к Бакай Банку (2020), «ФКУР» не существует, у Банка Азии нет ипотеки, РСК→Элдик Банк, «КБ Кыргызстан»→Мбанк. COMPUTE перенесён в src/data/mortgageOffers.ts. ⚠️ Коммерческие ставки — сверять ежеквартально; АБанк 16/17% — акция до 01.10.2026. НБКР: средневзвешенная ставка по новым ипотечным в сомах 16,05% (июль 2026)."
+      "verify_note": "2026-12-04: у АБанка акции 16–17% больше нет (abank.kg/ru/credit/ipotechnye-produkty-2/mortgage); остальные без изменений. | RE-VERIFIED 2026-09-28 по сайтам банков (research): прежние значения (Айыл 14–16,5; «ФКУР»; БТА; «Банк Азии»; сроки 20–25 лет) были НЕВЕРНЫ — БТА присоединён к Бакай Банку (2020), «ФКУР» не существует, у Банка Азии нет ипотеки, РСК→Элдик Банк, «КБ Кыргызстан»→Мбанк. COMPUTE перенесён в src/data/mortgageOffers.ts. ⚠️ Коммерческие ставки — сверять ежеквартально; АБанк 16/17% — акция до 01.10.2026. НБКР: средневзвешенная ставка по новым ипотечным в сомах 16,05% (июль 2026)."
     },
     {
       "id": "mortgage-calculator__mortgage_default_loan_term_years",

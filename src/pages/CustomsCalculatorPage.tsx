@@ -24,6 +24,8 @@ import {
   type HybridKind,
   type TruckFuel
 } from '../data/customsEtt';
+import NextSteps from '../components/NextSteps';
+import CustomsRateTable from '../components/CustomsRateTable';
 
 type VehicleType = 'passenger' | 'electric' | 'hybrid' | 'truck' | 'motorcycle';
 
@@ -964,6 +966,9 @@ ${t('calculated_on_calk')}`}
           </div>
         </div>
 
+        {/* Что посчитать дальше + рекламный блок под результатом */}
+        <NextSteps calculatorId="customs-calculator" />
+
         {/* Additional Sections */}
         <div className="mt-12 space-y-12">
           {/* Other Calculators */}
@@ -1081,6 +1086,8 @@ ${t('calculated_on_calk')}`}
               </div>
             </div>
           </div>
+
+          <CustomsRateTable />
 
           {/* Educational Guide Section */}
           <div className="mt-12 bg-gradient-to-br from-white to-blue-50 rounded-xl shadow-lg p-8 border border-blue-100">

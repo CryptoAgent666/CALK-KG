@@ -14,6 +14,7 @@ import {
 } from '../utils/schemaGenerator';
 import { formatVerifiedMonth } from '../utils/dateFormatter';
 import { TRAFFIC_FINES, TrafficFine as TrafficFineData } from '../data/trafficFines';
+import NextSteps from '../components/NextSteps';
 
 // Интерфейс для отображения штрафов
 interface TrafficFine {
@@ -277,7 +278,22 @@ const TrafficFinesCalculatorPage = () => {
               {t('traffic_check_egov')}
             </a>
           </div>
-          <p className="text-xs text-gray-500 mb-8">{t('traffic_check_source')}</p>
+          <p className="text-xs text-gray-500 mb-4">{t('traffic_check_source')}</p>
+          {/* Сверено 04.12.2026: оба сервиса государственные. carcheck.kg и shtraf.kg — частные,
+              штрафов по номеру там нет, поэтому на них не ссылаемся. */}
+          <div className="mb-8">
+            <h3 className="font-medium text-gray-900 mb-2">{t('traffic_check_more_title')}</h3>
+            <ul className="text-sm text-gray-600 space-y-1 list-disc pl-5">
+              <li>
+                <a href="https://portal.tunduk.kg/" target="_blank" rel="noopener noreferrer" className="text-red-700 hover:underline">«Түндүк»</a>
+                {' — '}{t('traffic_check_tunduk')}
+              </li>
+              <li>
+                <a href="https://tolom.kg/" target="_blank" rel="noopener noreferrer" className="text-red-700 hover:underline">tolom.kg</a>
+                {' — '}{t('traffic_check_tolom')}
+              </li>
+            </ul>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-green-50 border border-green-200 rounded-lg p-5">
               <h3 className="font-medium text-green-900 mb-2 flex items-center gap-2">
@@ -292,9 +308,9 @@ const TrafficFinesCalculatorPage = () => {
                 {t('traffic_check_pay_title')}
               </h3>
               <ul className="text-sm text-gray-600 space-y-1 list-disc pl-5">
-                <li>{t('traffic_payment_2')}</li>
-                <li>{t('traffic_payment_3')}</li>
-                <li>{t('traffic_payment_1')}</li>
+                <li>{t('traffic_check_pay_1')}</li>
+                <li>{t('traffic_check_pay_2')}</li>
+                <li>{t('traffic_check_pay_3')}</li>
               </ul>
               <p className="text-sm text-gray-600 mt-3">{t('traffic_check_pay_note')}</p>
             </div>
@@ -445,6 +461,9 @@ const TrafficFinesCalculatorPage = () => {
             </div>
           </div>
         )}
+
+        {/* Что посчитать дальше + рекламный блок под результатом */}
+        <NextSteps calculatorId="traffic-fines-calculator" />
 
         {/* Таблица штрафов — видна сразу и попадает в пререндер. Раньше список был
             спрятан за кнопкой, и по «таблица штрафов ПДД» Google не видел ни строки. */}
