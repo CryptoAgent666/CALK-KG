@@ -100,3 +100,6 @@ gen-lang-client-*.json
 # Бэкапы реестра/данных перед массовыми правками — рабочие файлы, не история
 *.bak
 *.bak-*
+
+# состояние IndexNow (scripts/indexnow-changed.mjs)
+.deploy/

@@ -87,3 +87,9 @@ if [ -z "$DRY" ]; then
   done
 fi
 echo "✓ Заливка завершена. CDN/Cloudflare не используется — изменения видны сразу (при необходимости очисти кэш браузера)."
+
+# IndexNow: изменившиеся страницы → Яндекс и api.indexnow.org (Bing и др.), как на calk.kz.
+# Не роняет деплой: сайт уже обновлён. Состояние — .deploy/indexnow-hashes.json (вне git).
+if [ -z "$DRY" ]; then
+  node scripts/indexnow-changed.mjs || echo "⚠ IndexNow не отправлен — повторится при следующем деплое (или: node scripts/indexnow-changed.mjs)"
+fi
