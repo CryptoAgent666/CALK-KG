@@ -8661,23 +8661,23 @@
       "id": "auto-loan-calculator__autoloan_quick_example_scenarios",
       "calculator": "auto-loan-calculator",
       "key": "autoloan_quick_example_scenarios",
-      "value": "1500000 som/300000 down/36mo/18%; 2500000/500000/48mo/17.5%; 4000000/1000000/60mo/19%",
+      "value": "1500000 som/300000 down/36mo/21.5%; 2500000/500000/48mo/22%; 4000000/1000000/60mo/21%",
       "unit": "som_months_percent",
       "law": "",
       "theme": "auto_loan_example",
       "is_gov_regulated": false,
       "surfaces": [
-        "src/pages/AutoLoanCalculatorPage.tsx:734-738"
+        "src/pages/AutoLoanCalculatorPage.tsx:773-775"
       ],
-      "last_updated": "",
+      "last_updated": "2026-12-07",
       "source_hint": "market",
       "conflict": false,
       "status": "current",
       "notes": "Illustrative 'popular scenario' presets (COMPUTE).",
-      "verified_date": "2026-06-28",
+      "verified_date": "2026-12-07",
       "verify_method": "tier2-tail",
       "verify_confidence": "high",
-      "verify_note": "Non-regulatory app default example scenarios; rates 17.5-19% within current market level."
+      "verify_note": "2026-12-07: ставки пресетов привязаны к реальным продуктам из autoLoanOffers.ts, доступным на сумму кредита и срок сценария (1,2 млн/36 — Бай-Тушум 21,5; 2 млн/48 — АБанк 22; 3 млн/60 — Демир «Стандарт» 21). Прежние 18/17,5/19% были ниже всех сверенных банков, кроме Бакая (18,5)."
     },
     {
       "id": "calorie-calculator__activity_multipliers",

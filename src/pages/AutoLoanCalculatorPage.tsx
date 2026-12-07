@@ -678,7 +678,7 @@ const AutoLoanCalculatorPage = () => {
                         {t('your_offer')}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-semibold">
-                        {interestRate}%
+                        {formatRate(parseFloat(interestRate) || 0)}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-semibold">
                         {loanTermMonths} {t('months_short')}
@@ -765,10 +765,14 @@ const AutoLoanCalculatorPage = () => {
           <div className="bg-white rounded-xl shadow-sm p-8 print:hidden">
             <h3 className="font-medium text-gray-900 mb-4">{t('auto_popular_scenarios')}</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {/* Ставка сценария — реальный продукт из data/autoLoanOffers.ts, который выдаётся на эти сумму
+                  кредита и срок, из середины диапазона (в таблице банков есть и дешевле, и дороже):
+                  1,2 млн/36 мес — Бай-Тушум 21,5; 2 млн/48 мес — АБанк 22; 3 млн/60 мес — Демир «Стандарт» 21.
+                  Меняются ставки в autoLoanOffers.ts — сверить и эти три. */}
               {[
-                { car: 1500000, downPayment: 300000, term: 36, rate: 18 },
-                { car: 2500000, downPayment: 500000, term: 48, rate: 17.5 },
-                { car: 4000000, downPayment: 1000000, term: 60, rate: 19 }
+                { car: 1500000, downPayment: 300000, term: 36, rate: 21.5 },
+                { car: 2500000, downPayment: 500000, term: 48, rate: 22 },
+                { car: 4000000, downPayment: 1000000, term: 60, rate: 21 }
               ].map((example, index) => {
                 const exampleResult = calculateAutoLoan(example.car, example.downPayment, example.term, example.rate);
                 const downPaymentPercent = (example.downPayment / example.car) * 100;
@@ -789,7 +793,7 @@ const AutoLoanCalculatorPage = () => {
                         {formatCurrency(example.car)} {t('som')}
                       </span>
                       <span className="text-xs text-gray-500">
-                        {example.term} {t('months_short')} • {example.rate}%
+                        {example.term} {t('months_short')} • {formatRate(example.rate)}
                       </span>
                     </div>
                     <div className="text-right">
