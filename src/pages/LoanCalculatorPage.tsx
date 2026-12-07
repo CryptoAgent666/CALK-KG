@@ -7,18 +7,14 @@ import SchemaMarkup from '../components/SchemaMarkup';
 import HreflangTags from '../components/HreflangTags';
 import FAQSchema from '../components/FAQSchema';
 import { useLanguage } from '../contexts/LanguageContext';
+import type { TranslationKey } from '../i18n';
 import { 
   generateCalculatorSchema, 
   generateBreadcrumbSchema,
   generateSoftwareApplicationSchema 
 } from '../utils/schemaGenerator';
 import NextSteps from '../components/NextSteps';
-
-interface BankOffer {
-  nameKey: string;
-  rate: number;
-  isUserOffer?: boolean;
-}
+import { LOAN_OFFERS, LOAN_OFFERS_AS_OF, matchLoanOffer, type LoanOfferMatch } from '../data/loanOffers';
 
 interface LoanResults {
   monthlyPayment: number;
@@ -48,18 +44,6 @@ const LoanCalculatorPage = () => {
     overpayment: 0,
     effectiveRate: 0
   });
-
-  // Банки Кыргызстана с индикативными ставками
-  const bankOffers: BankOffer[] = [
-    { nameKey: 'bank_ayil', rate: 17.5 },
-    { nameKey: 'bank_dos_kredo', rate: 22.0 },
-    { nameKey: 'bank_fkur', rate: 19.5 },
-    { nameKey: 'bank_cbk', rate: 20.0 },
-    { nameKey: 'bank_optima', rate: 18.5 },
-    { nameKey: 'bank_bta', rate: 21.0 },
-    { nameKey: 'bank_asia', rate: 19.0 },
-    { nameKey: 'bank_econom', rate: 23.0 }
-  ];
 
   // Расчет аннуитетного платежа
   const calculateLoan = (amount: number, termMonths: number, annualRate: number): LoanResults => {
@@ -147,7 +131,34 @@ const LoanCalculatorPage = () => {
     }).format(amount);
   };
 
-  const handleAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Сверенные предложения банков — data/loanOffers.ts. У каждого банка берём продукт с самой
+  // низкой ставкой, который выдаётся на введённые сумму и срок; банки без такого продукта — в конце.
+  const formatRate = (rate: number, rateTo?: number) =>
+    `${String(rate).replace('.', ',')}${rateTo !== undefined ? '–' + String(rateTo).replace('.', ',') : ''}%`;
+  const offerAmount = parseFloat(loanAmount) || 0;
+  const offerTerm = parseInt(loanTerm) || 0;
+  const bankRows = LOAN_OFFERS
+    .map(offer => ({ offer, match: matchLoanOffer(offer, offerAmount, offerTerm) }))
+    .sort((a, b) => {
+      const ra = a.match.kind === 'ok' ? a.match.product.rate : Number.MAX_VALUE;
+      const rb = b.match.kind === 'ok' ? b.match.product.rate : Number.MAX_VALUE;
+      return ra - rb;
+    });
+  const unavailableText = (match: LoanOfferMatch) => {
+    if (match.kind === 'term') {
+      return t('loan_offer_no_term').replace('{n}', String(match.maxTermMonths));
+    }
+    if (match.kind !== 'amount') return '';
+    const { minAmount: min, maxAmount: max } = match;
+    const range = min !== undefined && max !== undefined
+      ? t('loan_offer_range_from_to').replace('{min}', formatCurrency(min)).replace('{max}', formatCurrency(max))
+      : min !== undefined
+        ? t('loan_offer_range_from').replace('{min}', formatCurrency(min))
+        : t('loan_offer_range_to').replace('{max}', formatCurrency(max ?? 0));
+    return t('loan_offer_no_amount').replace('{range}', range);
+  };
+
+  const handleAmountChange =(e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
     if (value === '' || /^\d*\.?\d*$/.test(value)) {
       setLoanAmount(value);
@@ -594,25 +605,38 @@ ${t('calculated_on_site')} Calk.KG`}
                       </td>
                     </tr>
                     
-                    {/* Bank Offers */}
-                    {bankOffers.map((bank, index) => {
-                      const bankResults = calculateLoan(
-                        parseFloat(loanAmount) || 0,
-                        parseInt(loanTerm) || 0,
-                        bank.rate
-                      );
-                      
+                    {/* Bank Offers — data/loanOffers.ts */}
+                    {bankRows.map(({ offer, match }) => {
+                      if (match.kind !== 'ok') {
+                        return (
+                          <tr key={offer.nameKey}>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-500">
+                              {t(offer.nameKey as TranslationKey)}
+                            </td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-400">—</td>
+                            <td colSpan={3} className="px-6 py-4 text-sm text-gray-500">
+                              {unavailableText(match)}
+                            </td>
+                          </tr>
+                        );
+                      }
+
+                      const { product } = match;
+                      const bankResults = calculateLoan(offerAmount, offerTerm, product.rate);
                       const userRate = parseFloat(interestRate) || 0;
-                      const isBetter = bank.rate < userRate;
-                      const isWorse = bank.rate > userRate;
-                      
+                      const isBetter = product.rate < userRate;
+                      const isWorse = product.rate > userRate;
+
                       return (
-                        <tr key={index} className={isBetter ? 'bg-blue-50' : isWorse ? 'bg-red-50' : ''}>
+                        <tr key={offer.nameKey} className={isBetter ? 'bg-blue-50' : isWorse ? 'bg-red-50' : ''}>
                           <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                            {t(bank.nameKey as any)} <span className="text-xs text-gray-500">({t('indicative')})</span>
+                            <a href={product.url} target="_blank" rel="noopener noreferrer nofollow" className="hover:text-red-700 hover:underline">
+                              {t(offer.nameKey as TranslationKey)}
+                            </a>{' '}
+                            <span className="text-xs text-gray-500">{product.product}</span>
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                            {bank.rate}%
+                            {formatRate(product.rate, product.rateTo)}
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                             {formatCurrency(bankResults.monthlyPayment)} {t('som')}
@@ -641,6 +665,9 @@ ${t('calculated_on_site')} Calk.KG`}
                     <span>{t('worse_offer')}</span>
                   </div>
                 </div>
+                <p className="mt-3">
+                  {t('loan_offers_source').replace('{date}', LOAN_OFFERS_AS_OF.split('-').reverse().join('.'))}
+                </p>
                 <p className="mt-3">
                   <strong>{t('important')}</strong> {t('loan_bank_rates_notice')}
                 </p>

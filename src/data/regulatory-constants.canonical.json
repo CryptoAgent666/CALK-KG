@@ -10391,25 +10391,25 @@
       "id": "loan-calculator__loan_bank_indicative_rates",
       "calculator": "loan-calculator",
       "key": "loan_bank_indicative_rates",
-      "value": "Айыл 17.5, ДосКредо 22.0, ФКУР 19.5, ЦБК 20.0, Оптима 18.5, БТА 21.0, Азия 19.0, Эконом 23.0",
+      "value": "АБанк «Тиричилик» 21/20/19 (от 500 001 сом); Дос-Кредобанк 26,9→20–22 (по сумме); Банк Азии «Легко» 26 → «Мини-700» 22 → «Стандарт-3500» 19–20 → «VIP-7000» 18–19 → «Супер VIP» 17–18; KICB онлайн 20, «Микро» 22, «Персональный» 19–20 (от 1 млн; +1% с 37 мес); Бакай онлайн 21, наличными 23, под залог 21–22; Демир онлайн 19,99, «Стандартный» 23; Мбанк онлайн 22, под поручительство 21, под залог 18–20 (20% с 37 мес); Бай-Тушум 21",
       "unit": "percent_per_annum",
       "law": "",
       "theme": "consumer_loan_market_rate",
       "is_gov_regulated": false,
       "surfaces": [
-        "src/pages/LoanCalculatorPage.tsx:53-62"
+        "src/data/loanOffers.ts (LOAN_OFFERS)"
       ],
-      "last_updated": "",
+      "last_updated": "2026-12-07",
       "source_hint": "market",
       "conflict": false,
       "status": "current",
-      "notes": "COMPUTE bankOffers[] — indicative consumer-loan annual rates per KG bank, used in comparison table. Market values, no default rate pre-filled (interestRate input starts empty).",
-      "official_value": "NBKR avg lending rate ~18%; consumer loan market ~17-23%",
-      "source_url": "https://www.tazabek.kg/news:2291660",
-      "verified_date": "2026-06-28",
+      "notes": "COMPUTE LOAN_OFFERS[] — номинальные ставки «от» в сомах по продуктам и диапазонам сумм; таблица на странице берёт продукт банка с минимальной ставкой под сумму и срок пользователя. Market rates.",
+      "official_value": "АБанк «Тиричилик» 21/20/19 (от 500 001 сом); Дос-Кредобанк 26,9→20–22 (по сумме); Банк Азии «Легко» 26 → «Мини-700» 22 → «Стандарт-3500» 19–20 → «VIP-7000» 18–19 → «Супер VIP» 17–18; KICB онлайн 20, «Микро» 22, «Персональный» 19–20 (от 1 млн; +1% с 37 мес); Бакай онлайн 21, наличными 23, под залог 21–22; Демир онлайн 19,99, «Стандартный» 23; Мбанк онлайн 22, под поручительство 21, под залог 18–20 (20% с 37 мес); Бай-Тушум 21",
+      "source_url": "https://abank.kg/ru/credit/potrebitelskie-kredity/tirichilik",
+      "verified_date": "2026-12-07",
       "verify_method": "tier2-tail",
       "verify_confidence": "low",
-      "verify_note": "Consumer loan rates 17.5-23% straddle NBKR ~18% average; broadly consistent, market-volatile, no per-bank official."
+      "verify_note": "2026-12-07: пересобрано по страницам банков (обычный клиент: без зарплатных скидок, акций, скидок за страховку); прежний список с «ФКУР», «Экономбанком», «БТА» и «ЦБК» — банков нет в реестре НБКР на 01.12.2026. Мбанк — по снимкам web.archive.org 24.11/12.11.2026 (сайт недоступен); Оптима не включена (сайт недоступен, архив 22.07.2026). URL каждого продукта — в loanOffers.ts."
     },
     {
       "id": "loan-calculator__loan_quick_example_scenarios",

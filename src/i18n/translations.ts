@@ -844,6 +844,12 @@ export const translations = {
     loan_total_cost: 'Общая сумма выплат:',
     loan_term_display: 'Срок кредита:',
     loan_bank_rates_notice: 'Ставки банков являются индикативными и могут меняться. Для получения точной информации обратитесь в выбранный банк.',
+    loan_offers_source: 'Ставки взяты с сайтов банков, проверено {date}. Указана номинальная ставка «от» в сомах для обычного клиента — без скидок для зарплатных проектов, акций и снижения за страховку. Для каждого банка выбран продукт с самой низкой ставкой на вашу сумму и срок.',
+    loan_offer_no_amount: 'На эту сумму не выдаёт — {range}',
+    loan_offer_no_term: 'На этот срок не выдаёт — до {n} мес',
+    loan_offer_range_from_to: 'от {min} до {max} сом',
+    loan_offer_range_from: 'от {min} сом',
+    loan_offer_range_to: 'до {max} сом',
 
     // Loan Guide
     loan_guide_title: 'Потребительские кредиты в Кыргызстане: полное руководство',
@@ -1382,7 +1388,7 @@ export const translations = {
     region_batken: 'Баткенская область',
     
     // Banks
-    bank_ayil: 'Айыл Банк',
+    bank_ayil: 'АБанк (Айыл Банк)',
     bank_dos_kredo: 'Дос-Кредобанк',
     bank_fkur: 'ФКУР Банк',
     bank_cbk: 'Коммерческий Банк КЫРГЫЗСТАН',
@@ -1393,6 +1399,9 @@ export const translations = {
     bank_rsk: 'RSK Bank',
     bank_bakay: 'Бакай Банк',
     bank_mbank: 'MBANK',
+    bank_kicb: 'KICB',
+    bank_demir: 'Демир Банк',
+    bank_baitushum: 'Бай-Тушум',
     
     // Tourist cities
     tourist_city_bishkek: 'г. Бишкек',
@@ -9122,7 +9131,7 @@ export const translations = {
     region_batken: 'Баткен областы',
     
     // Banks
-    bank_ayil: 'Айыл Банк',
+    bank_ayil: 'АБанк (Айыл Банк)',
     bank_dos_kredo: 'Дос-Кредобанк',
     bank_fkur: 'ФКУР Банк',
     bank_cbk: 'Коммерциялык Банк КЫРГЫЗСТАН',
@@ -9133,6 +9142,9 @@ export const translations = {
     bank_rsk: 'RSK Bank',
     bank_bakay: 'Бакай Банк',
     bank_mbank: 'MBANK',
+    bank_kicb: 'KICB',
+    bank_demir: 'Демир Банк',
+    bank_baitushum: 'Бай-Түшүм',
     
     // Tourist cities
     tourist_city_bishkek: 'Бишкек ш.',
@@ -9537,6 +9549,12 @@ export const translations = {
     loan_total_cost: 'Жалпы төлөмдөр:',
     loan_term_display: 'Кредит мөөнөтү:',
     loan_bank_rates_notice: 'Банктардын ставкалары индикативдүү жана өзгөрүшү мүмкүн. Тактык маалымат алуу үчүн тандалган банкка кайрылыңыз.',
+    loan_offers_source: 'Ставкалар банктардын сайттарынан алынды, {date} текшерилген. Сом менен кадимки кардар үчүн номиналдык эң төмөнкү ставка көрсөтүлгөн — эмгек акы долбоорлорунун жеңилдиктери, акциялар жана камсыздандыруу үчүн арзандатуу эсепке алынган жок. Ар бир банктан сиздин суммаңызга жана мөөнөтүңүзгө эң төмөн ставкасы бар продукт тандалды.',
+    loan_offer_no_amount: 'Бул суммага бербейт — {range}',
+    loan_offer_no_term: 'Бул мөөнөткө бербейт — {n} айга чейин',
+    loan_offer_range_from_to: '{min} сомдон {max} сомго чейин',
+    loan_offer_range_from: '{min} сомдон баштап',
+    loan_offer_range_to: '{max} сомго чейин',
 
     loan_guide_title: 'Кыргызстанда керектөөчү кредиттери: толук колдонмо',
     loan_what_is: 'Керектөөчү кредити деген эмне?',
