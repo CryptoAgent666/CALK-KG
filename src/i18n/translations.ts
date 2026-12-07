@@ -1390,13 +1390,8 @@ export const translations = {
     // Banks
     bank_ayil: 'АБанк (Айыл Банк)',
     bank_dos_kredo: 'Дос-Кредобанк',
-    bank_fkur: 'ФКУР Банк',
-    bank_cbk: 'Коммерческий Банк КЫРГЫЗСТАН',
     bank_optima: 'Оптима Банк',
-    bank_bta: 'БТА Банк',
     bank_asia: 'Банк Азии',
-    bank_econom: 'Экономбанк',
-    bank_rsk: 'RSK Bank',
     bank_bakay: 'Бакай Банк',
     bank_mbank: 'MBANK',
     bank_kicb: 'KICB',
@@ -4336,12 +4331,7 @@ export const translations = {
     auto_preliminary_calculation: 'Расчет является предварительным.',
     auto_bank_rates_disclaimer: 'Ставки банков указаны для примера и не являются публичной офертой. Для получения точной информации обратитесь в банк.',
     autoloan_offers_source: 'Ставки взяты с сайтов банков, проверено {date}. Указана номинальная ставка «от» в сомах для обычного клиента — без скидок для зарплатных проектов, акций и снижения за страхование залога. Для каждого банка выбран автокредит с самой низкой ставкой на вашу сумму кредита и срок. Банки без отдельного автокредита в таблицу не включены.',
-    autoloan_offer_no_amount: 'На эту сумму не выдаёт — {range}',
-    autoloan_offer_no_term: 'На этот срок не выдаёт — до {n} мес',
     autoloan_offer_max_term: 'до {n} мес',
-    autoloan_offer_range_from_to: 'от {min} до {max} сом',
-    autoloan_offer_range_from: 'от {min} сом',
-    autoloan_offer_range_to: 'до {max} сом',
     auto_popular_scenarios: 'Популярные сценарии автокредита:',
 
     // Auto Loan Educational Content
@@ -9132,13 +9122,8 @@ export const translations = {
     // Banks
     bank_ayil: 'АБанк (Айыл Банк)',
     bank_dos_kredo: 'Дос-Кредобанк',
-    bank_fkur: 'ФКУР Банк',
-    bank_cbk: 'Коммерциялык Банк КЫРГЫЗСТАН',
     bank_optima: 'Оптима Банк',
-    bank_bta: 'БТА Банк',
     bank_asia: 'Азия Банкы',
-    bank_econom: 'Экономбанк',
-    bank_rsk: 'RSK Bank',
     bank_bakay: 'Бакай Банк',
     bank_mbank: 'MBANK',
     bank_kicb: 'KICB',
@@ -12796,12 +12781,7 @@ export const translations = {
     auto_preliminary_calculation: 'Эсептөө алдын ала.',
     auto_bank_rates_disclaimer: 'Банктардын ставкалары мисал катары көрсөтүлгөн жана коомдук сунуш эмес. Так маалымат алуу үчүн банкка кайрылыңыз.',
     autoloan_offers_source: 'Ставкалар банктардын сайттарынан алынды, {date} текшерилген. Сом менен кадимки кардар үчүн номиналдык эң төмөнкү ставка көрсөтүлгөн — эмгек акы долбоорлорунун жеңилдиктери, акциялар жана күрөөнү камсыздандыруу үчүн арзандатуу эсепке алынган жок. Ар бир банктан сиздин кредит суммаңызга жана мөөнөтүңүзгө эң төмөн ставкасы бар автокредит тандалды. Өзүнчө автокредити жок банктар таблицага кирген жок.',
-    autoloan_offer_no_amount: 'Бул суммага бербейт — {range}',
-    autoloan_offer_no_term: 'Бул мөөнөткө бербейт — {n} айга чейин',
     autoloan_offer_max_term: '{n} айга чейин',
-    autoloan_offer_range_from_to: '{min} сомдон {max} сомго чейин',
-    autoloan_offer_range_from: '{min} сомдон баштап',
-    autoloan_offer_range_to: '{max} сомго чейин',
     auto_popular_scenarios: 'Автонасыянын популярдуу варианттары:',
 
     // Auto Loan Educational Content

@@ -13,7 +13,8 @@ import {
   generateSoftwareApplicationSchema
 } from '../utils/schemaGenerator';
 import NextSteps from '../components/NextSteps';
-import { AUTO_LOAN_OFFERS, AUTO_LOAN_OFFERS_AS_OF, matchAutoLoanOffer, type AutoLoanOfferMatch } from '../data/autoLoanOffers';
+import { AUTO_LOAN_OFFERS, AUTO_LOAN_OFFERS_AS_OF } from '../data/autoLoanOffers';
+import { matchLoanOffer, type LoanOfferMatch } from '../data/loanOffers';
 
 interface LoanResults {
   loanAmount: number;
@@ -188,8 +189,9 @@ const AutoLoanCalculatorPage = () => {
     }).format(amount);
   };
 
-  // Сверенные автокредиты банков — data/autoLoanOffers.ts. У каждого банка берём продукт с самой
-  // низкой ставкой, который выдаётся на сумму кредита (цена минус взнос) и срок; остальные — в конце.
+  // Сверенные автокредиты банков — data/autoLoanOffers.ts (подбор и тексты «не выдаёт» — общие с
+  // потребкредитом). У каждого банка берём продукт с самой низкой ставкой, который выдаётся на сумму
+  // кредита (цена минус взнос) и срок; остальные — в конце.
   const formatRate = (rate: number, rateTo?: number) =>
     `${String(rate).replace('.', ',')}${rateTo !== undefined ? '–' + String(rateTo).replace('.', ',') : ''}%`;
   // Сумму кредита считаем из полей в этом же рендере (results обновляется эффектом на рендер позже),
@@ -199,24 +201,24 @@ const AutoLoanCalculatorPage = () => {
   const offerLoanAmount = Math.max(0, offerCarPrice - offerDownPayment);
   const offerTerm = parseInt(loanTermMonths) || 0;
   const bankRows = AUTO_LOAN_OFFERS
-    .map(offer => ({ offer, match: matchAutoLoanOffer(offer, offerLoanAmount, offerTerm) }))
+    .map(offer => ({ offer, match: matchLoanOffer(offer, offerLoanAmount, offerTerm) }))
     .sort((a, b) => {
       const ra = a.match.kind === 'ok' ? a.match.product.rate : Number.MAX_VALUE;
       const rb = b.match.kind === 'ok' ? b.match.product.rate : Number.MAX_VALUE;
       return ra - rb;
     });
-  const unavailableText = (match: AutoLoanOfferMatch) => {
+  const unavailableText = (match: LoanOfferMatch) => {
     if (match.kind === 'term') {
-      return t('autoloan_offer_no_term').replace('{n}', String(match.maxTermMonths));
+      return t('loan_offer_no_term').replace('{n}', String(match.maxTermMonths));
     }
     if (match.kind !== 'amount') return '';
     const { minAmount: min, maxAmount: max } = match;
     const range = min !== undefined && max !== undefined
-      ? t('autoloan_offer_range_from_to').replace('{min}', formatCurrency(min)).replace('{max}', formatCurrency(max))
+      ? t('loan_offer_range_from_to').replace('{min}', formatCurrency(min)).replace('{max}', formatCurrency(max))
       : min !== undefined
-        ? t('autoloan_offer_range_from').replace('{min}', formatCurrency(min))
-        : t('autoloan_offer_range_to').replace('{max}', formatCurrency(max ?? 0));
-    return t('autoloan_offer_no_amount').replace('{range}', range);
+        ? t('loan_offer_range_from').replace('{min}', formatCurrency(min))
+        : t('loan_offer_range_to').replace('{max}', formatCurrency(max ?? 0));
+    return t('loan_offer_no_amount').replace('{range}', range);
   };
 
   // Tooltip component

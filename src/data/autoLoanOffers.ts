@@ -28,30 +28,13 @@
 // ⚠️ Ставки по кредитам меняются — сверять ежеквартально. Перечень банков — по реестру НБКР.
 // ============================================================================
 
+import type { LoanOffer } from './loanOffers';
+
+// Тип продукта и подбор (matchLoanOffer) — общие с потребкредитами, data/loanOffers.ts.
+
 export const AUTO_LOAN_OFFERS_AS_OF = '2026-12-07';
 
-export interface AutoLoanProduct {
-  /** Название продукта, как на сайте банка */
-  product: string;
-  /** Сумма кредита от, сом (включительно); нет — банк не указывает минимум */
-  minAmount?: number;
-  /** Сумма кредита до, сом (включительно); нет — верхнего предела на сайте нет */
-  maxAmount?: number;
-  /** Номинальная ставка «от», % годовых, сомы */
-  rate: number;
-  /** Верх диапазона, если банк публикует «21–22%» */
-  rateTo?: number;
-  maxTermMonths: number;
-  url: string;
-}
-
-export interface AutoLoanOffer {
-  /** Ключ bank_* в translations-ru.ts / translations-ky.ts */
-  nameKey: string;
-  products: AutoLoanProduct[];
-}
-
-export const AUTO_LOAN_OFFERS: AutoLoanOffer[] = [
+export const AUTO_LOAN_OFFERS: LoanOffer[] = [
   {
     // Срок зависит от возраста авто, до 5 лет; взнос от 30%. Верхнего предела суммы на сайте нет.
     nameKey: 'bank_ayil',
@@ -95,28 +78,3 @@ export const AUTO_LOAN_OFFERS: AutoLoanOffer[] = [
     ],
   },
 ];
-
-export type AutoLoanOfferMatch =
-  | { kind: 'ok'; product: AutoLoanProduct }
-  | { kind: 'amount'; minAmount?: number; maxAmount?: number }
-  | { kind: 'term'; maxTermMonths: number };
-
-/** Продукт банка с самой низкой ставкой, подходящий под сумму кредита и срок; иначе — почему не подходит. */
-export function matchAutoLoanOffer(offer: AutoLoanOffer, amount: number, termMonths: number): AutoLoanOfferMatch {
-  const byAmount = offer.products.filter(p =>
-    amount >= (p.minAmount ?? 0) && (p.maxAmount === undefined || amount <= p.maxAmount));
-  if (byAmount.length === 0) {
-    const mins = offer.products.map(p => p.minAmount ?? 0);
-    const maxes = offer.products.map(p => p.maxAmount);
-    return {
-      kind: 'amount',
-      minAmount: Math.min(...mins) || undefined,
-      maxAmount: maxes.some(m => m === undefined) ? undefined : Math.max(...(maxes as number[])),
-    };
-  }
-  const byTerm = byAmount.filter(p => termMonths <= p.maxTermMonths);
-  if (byTerm.length === 0) {
-    return { kind: 'term', maxTermMonths: Math.max(...byAmount.map(p => p.maxTermMonths)) };
-  }
-  return { kind: 'ok', product: byTerm.reduce((best, p) => (p.rate < best.rate ? p : best)) };
-}
