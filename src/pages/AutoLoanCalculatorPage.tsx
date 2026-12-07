@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Calculator, ArrowLeft, Info, Home, Printer, DollarSign, TrendingUp, Car, Building2 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import type { TranslationKey } from '../i18n';
 import SchemaMarkup from '../components/SchemaMarkup';
 import HreflangTags from '../components/HreflangTags';
 import FAQSchema from '../components/FAQSchema';
@@ -12,12 +13,7 @@ import {
   generateSoftwareApplicationSchema
 } from '../utils/schemaGenerator';
 import NextSteps from '../components/NextSteps';
-
-interface BankOffer {
-  nameKey: string;
-  rate: number;
-  maxTerm: number;
-}
+import { AUTO_LOAN_OFFERS, AUTO_LOAN_OFFERS_AS_OF, matchAutoLoanOffer, type AutoLoanOfferMatch } from '../data/autoLoanOffers';
 
 interface LoanResults {
   loanAmount: number;
@@ -49,18 +45,6 @@ const AutoLoanCalculatorPage = () => {
     overpayment: 0,
     totalCost: 0
   });
-
-  // Банки Кыргызстана с автокредитными ставками
-  const bankOffers: BankOffer[] = [
-    { nameKey: 'bank_ayil', rate: 17.0, maxTerm: 60 },
-    { nameKey: 'bank_rsk', rate: 21.0, maxTerm: 48 },
-    { nameKey: 'bank_dos_kredo', rate: 19.5, maxTerm: 60 },
-    { nameKey: 'bank_fkur', rate: 18.0, maxTerm: 48 },
-    { nameKey: 'bank_optima', rate: 17.5, maxTerm: 60 },
-    { nameKey: 'bank_bta', rate: 20.0, maxTerm: 36 },
-    { nameKey: 'bank_asia', rate: 18.5, maxTerm: 48 },
-    { nameKey: 'bank_econom', rate: 22.0, maxTerm: 36 }
-  ];
 
   // Расчет автокредита
   const calculateAutoLoan = (
@@ -202,6 +186,37 @@ const AutoLoanCalculatorPage = () => {
       minimumFractionDigits: 0,
       maximumFractionDigits: 0
     }).format(amount);
+  };
+
+  // Сверенные автокредиты банков — data/autoLoanOffers.ts. У каждого банка берём продукт с самой
+  // низкой ставкой, который выдаётся на сумму кредита (цена минус взнос) и срок; остальные — в конце.
+  const formatRate = (rate: number, rateTo?: number) =>
+    `${String(rate).replace('.', ',')}${rateTo !== undefined ? '–' + String(rateTo).replace('.', ',') : ''}%`;
+  // Сумму кредита считаем из полей в этом же рендере (results обновляется эффектом на рендер позже),
+  // чтобы подбор продукта и платёж в строке банка шли от одних и тех же чисел.
+  const offerCarPrice = parseFloat(carPrice) || 0;
+  const offerDownPayment = parseFloat(downPaymentAmount) || 0;
+  const offerLoanAmount = Math.max(0, offerCarPrice - offerDownPayment);
+  const offerTerm = parseInt(loanTermMonths) || 0;
+  const bankRows = AUTO_LOAN_OFFERS
+    .map(offer => ({ offer, match: matchAutoLoanOffer(offer, offerLoanAmount, offerTerm) }))
+    .sort((a, b) => {
+      const ra = a.match.kind === 'ok' ? a.match.product.rate : Number.MAX_VALUE;
+      const rb = b.match.kind === 'ok' ? b.match.product.rate : Number.MAX_VALUE;
+      return ra - rb;
+    });
+  const unavailableText = (match: AutoLoanOfferMatch) => {
+    if (match.kind === 'term') {
+      return t('autoloan_offer_no_term').replace('{n}', String(match.maxTermMonths));
+    }
+    if (match.kind !== 'amount') return '';
+    const { minAmount: min, maxAmount: max } = match;
+    const range = min !== undefined && max !== undefined
+      ? t('autoloan_offer_range_from_to').replace('{min}', formatCurrency(min)).replace('{max}', formatCurrency(max))
+      : min !== undefined
+        ? t('autoloan_offer_range_from').replace('{min}', formatCurrency(min))
+        : t('autoloan_offer_range_to').replace('{max}', formatCurrency(max ?? 0));
+    return t('autoloan_offer_no_amount').replace('{range}', range);
   };
 
   // Tooltip component
@@ -664,7 +679,7 @@ const AutoLoanCalculatorPage = () => {
                         {interestRate}%
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-semibold">
-                        {Math.round(parseInt(loanTermMonths) / 12 * 10) / 10} {t('years_unit')}
+                        {loanTermMonths} {t('months_short')}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-semibold">
                         {formatCurrency(results.monthlyPayment)} {t('som')}
@@ -674,30 +689,41 @@ const AutoLoanCalculatorPage = () => {
                       </td>
                     </tr>
                     
-                    {/* Bank Offers */}
-                    {bankOffers.map((bank, index) => {
-                      const termMonths = Math.min(parseInt(loanTermMonths), bank.maxTerm);
-                      const bankResults = calculateAutoLoan(
-                        parseFloat(carPrice) || 0,
-                        parseFloat(downPaymentAmount) || 0,
-                        termMonths,
-                        bank.rate
-                      );
-                      
+                    {/* Bank Offers — data/autoLoanOffers.ts */}
+                    {bankRows.map(({ offer, match }) => {
+                      if (match.kind !== 'ok') {
+                        return (
+                          <tr key={offer.nameKey}>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-500">
+                              {t(offer.nameKey as TranslationKey)}
+                            </td>
+                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-400">—</td>
+                            <td colSpan={3} className="px-6 py-4 text-sm text-gray-500">
+                              {unavailableText(match)}
+                            </td>
+                          </tr>
+                        );
+                      }
+
+                      const { product } = match;
+                      const bankResults = calculateAutoLoan(offerCarPrice, offerDownPayment, offerTerm, product.rate);
                       const userRate = parseFloat(interestRate) || 0;
-                      const isBetter = bank.rate < userRate;
-                      const isWorse = bank.rate > userRate;
-                      
+                      const isBetter = product.rate < userRate;
+                      const isWorse = product.rate > userRate;
+
                       return (
-                        <tr key={index} className={isBetter ? 'bg-blue-50' : isWorse ? 'bg-red-50' : ''}>
+                        <tr key={offer.nameKey} className={isBetter ? 'bg-blue-50' : isWorse ? 'bg-red-50' : ''}>
                           <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                            {t(bank.nameKey)} <span className="text-xs text-gray-500">{t('indicative')}</span>
+                            <a href={product.url} target="_blank" rel="noopener noreferrer nofollow" className="hover:text-red-700 hover:underline">
+                              {t(offer.nameKey as TranslationKey)}
+                            </a>{' '}
+                            <span className="text-xs text-gray-500">{product.product}</span>
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                            {bank.rate}%
+                            {formatRate(product.rate, product.rateTo)}
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                            {t('up_to')} {Math.round(bank.maxTerm / 12)} {t('years_unit')}
+                            {t('autoloan_offer_max_term').replace('{n}', String(product.maxTermMonths))}
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                             {formatCurrency(bankResults.monthlyPayment)} {t('som')}
@@ -723,6 +749,9 @@ const AutoLoanCalculatorPage = () => {
                     <span>{t('auto_worse_offer_legend')}</span>
                   </div>
                 </div>
+                <p className="mt-3">
+                  {t('autoloan_offers_source').replace('{date}', AUTO_LOAN_OFFERS_AS_OF.split('-').reverse().join('.'))}
+                </p>
                 <p className="mt-3">
                   <strong>{t('auto_preliminary_calculation')}</strong> {t('auto_bank_rates_disclaimer')}
                 </p>

@@ -8614,25 +8614,26 @@
       "id": "auto-loan-calculator__autoloan_bank_indicative_rates",
       "calculator": "auto-loan-calculator",
       "key": "autoloan_bank_indicative_rates",
-      "value": "Айыл 17.0 (≤60mo); РСК 21.0 (≤48mo); ДосКредо 19.5 (≤60mo); ФКУР 18.0 (≤48mo); Оптима 17.5 (≤60mo); БТА 20.0 (≤36mo); Азия 18.5 (≤48mo); Эконом 22.0 (≤36mo)",
+      "value": "АБанк «Автокредитование» 22 (от 500 001 сом, ≤60 мес); Банк Азии «Автокредит» 23 (100 000–2 млн, ≤60); Бакай «из автосалона» 18,5 (15 000–18 млн, ≤60, салоны-партнёры); Демир «Стандарт» 21–22 (от 50 000, ≤60); Мбанк «Автокредит» 23 без страхования залога (250 000–5 млн, ≤48); Бай-Тушум «Автокредит» 21,5 (100 000–5 млн, ≤36)",
       "unit": "percent_per_annum",
       "law": "",
       "theme": "auto_loan_market_rate",
       "is_gov_regulated": false,
       "surfaces": [
-        "src/pages/AutoLoanCalculatorPage.tsx:54-63"
+        "src/data/autoLoanOffers.ts (AUTO_LOAN_OFFERS)",
+        "src/i18n/translations-ru.ts + translations-ky.ts + translations.ts: auto_loan_calc_description, auto_loan_feature_1 (диапазон 18,5–23%)"
       ],
-      "last_updated": "",
+      "last_updated": "2026-12-07",
       "source_hint": "market",
       "conflict": false,
       "status": "current",
-      "notes": "COMPUTE bankOffers[] auto-loan annual rate + maxTerm per bank for comparison. Market.",
-      "official_value": "KG consumer/auto loan market level ~17-22%; NBKR avg lending rate ~18%",
-      "source_url": "https://www.tazabek.kg/news:2291660",
-      "verified_date": "2026-06-28",
+      "notes": "COMPUTE AUTO_LOAN_OFFERS[] — номинальные ставки «от» в сомах по автокредитам с диапазонами сумм кредита и maxTermMonths; таблица на странице берёт продукт банка с минимальной ставкой под сумму кредита (цена минус взнос) и срок пользователя. Market rates.",
+      "official_value": "АБанк «Автокредитование» 22 (от 500 001 сом, ≤60 мес); Банк Азии «Автокредит» 23 (100 000–2 млн, ≤60); Бакай «из автосалона» 18,5 (15 000–18 млн, ≤60, салоны-партнёры); Демир «Стандарт» 21–22 (от 50 000, ≤60); Мбанк «Автокредит» 23 без страхования залога (250 000–5 млн, ≤48); Бай-Тушум «Автокредит» 21,5 (100 000–5 млн, ≤36)",
+      "source_url": "https://www.bankasia.kg/ru/loan/avtokredit/",
+      "verified_date": "2026-12-07",
       "verify_method": "tier2-tail",
-      "verify_confidence": "low",
-      "verify_note": "Per-bank auto rates 17-22% consistent with current KG market; no single official figure, market-volatile."
+      "verify_confidence": "medium",
+      "verify_note": "2026-12-07: пересобрано по страницам банков (обычный клиент: без зарплатных скидок — Бакай 23, Демир 20–21; без скидок за страхование залога — Мбанк 17–19; без дилерских программ Демира «от 0%», зелёных и исламских автокредитов). Прежний список с «ФКУР», «Экономбанком», «БТА» и «RSK» — банков нет в реестре НБКР на 01.12.2026. Мбанк — по снимку web.archive.org 24.11.2026 (сайт недоступен). Не включены: KICB и Дос-Кредобанк (нет отдельного автокредита, у Дос-Кредо только зелёный «Экоавто»), Оптима (сайт недоступен, в архиве нет страницы автокредита). URL каждого продукта — в autoLoanOffers.ts."
     },
     {
       "id": "auto-loan-calculator__autoloan_default_loan_term_months",
