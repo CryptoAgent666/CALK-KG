@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import InfoTooltip from '../components/InfoTooltip';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Calculator, ArrowLeft, Info, Home, Shield, TrendingUp, Receipt, Car } from 'lucide-react';
@@ -137,17 +138,6 @@ const SalaryCalculatorPage = () => {
     }
   };
 
-  // Tooltip component
-  const Tooltip = ({ children, text }: { children: React.ReactNode; text: string }) => (
-    <div className="group relative inline-flex items-center">
-      {children}
-      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10">
-        {text}
-        <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
-      </div>
-    </div>
-  );
-
   // Calculate percentages for visualization
   const netPercentage = results.grossAmount > 0 ? (results.netSalary / results.grossAmount) * 100 : 0;
   const socialFundPercentage = results.grossAmount > 0 ? (results.socialFund / results.grossAmount) * 100 : 0;
@@ -245,9 +235,9 @@ const SalaryCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('salary_input_gross')}
                   </label>
-                  <Tooltip text={t('salary_input_gross_tooltip')}>
+                  <InfoTooltip text={t('salary_input_gross_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -264,9 +254,9 @@ const SalaryCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('salary_dependents')}
                   </label>
-                  <Tooltip text={t('salary_dependents_tooltip')}>
+                  <InfoTooltip text={t('salary_dependents_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="number"
@@ -284,9 +274,9 @@ const SalaryCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('salary_tax_rate')}
                   </label>
-                  <Tooltip text={t('tooltip_salary_tax_rate')}>
+                  <InfoTooltip text={t('tooltip_salary_tax_rate')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <div className="space-y-3">
                   <label className="flex items-center space-x-3 cursor-pointer p-3 rounded-lg hover:bg-gray-50 transition-colors">
@@ -380,9 +370,9 @@ ${t('calculated_on_site')} Calk.KG`}
                   <div className="bg-gray-50 rounded-xl p-6">
                     <h3 className="font-medium text-gray-900 mb-4 flex items-center">
                       {t('salary_distribution_title')}
-                      <Tooltip text={t('tooltip_salary_chart')}>
+                      <InfoTooltip text={t('tooltip_salary_chart')}>
                         <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                      </Tooltip>
+                      </InfoTooltip>
                     </h3>
                     <div className="space-y-4">
                       {/* Net Salary Bar */}
@@ -439,9 +429,9 @@ ${t('calculated_on_site')} Calk.KG`}
                   <div className="flex justify-between items-center py-4 border-b border-gray-100">
                     <div className="flex items-center">
                       <span className="text-gray-600 text-lg">{t('salary_gross_amount')}</span>
-                      <Tooltip text={t('tooltip_salary_gross')}>
+                      <InfoTooltip text={t('tooltip_salary_gross')}>
                         <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                      </Tooltip>
+                      </InfoTooltip>
                     </div>
                     <span className="text-xl font-semibold text-gray-900">
                       {formatCurrency(results.grossAmount)} {t('som')}
@@ -456,9 +446,9 @@ ${t('calculated_on_site')} Calk.KG`}
                       <div className="flex justify-between items-center mb-2">
                         <div className="flex items-center">
                           <span className="text-gray-700">{t('salary_social_fund')}</span>
-                          <Tooltip text={t('tooltip_salary_social')}>
+                          <InfoTooltip text={t('tooltip_salary_social')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-red-600 font-semibold text-lg">
                           -{formatCurrency(results.socialFund)} {t('som')}
@@ -471,9 +461,9 @@ ${t('calculated_on_site')} Calk.KG`}
                       <div className="flex justify-between items-center mb-2">
                         <div className="flex items-center">
                           <span className="text-gray-700">{t('salary_income_tax')} ({taxRate}%):</span>
-                          <Tooltip text={t('tooltip_salary_income_tax')}>
+                          <InfoTooltip text={t('tooltip_salary_income_tax')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-red-600 font-semibold text-lg">
                           -{formatCurrency(results.incomeTax)} {t('som')}
@@ -483,9 +473,9 @@ ${t('calculated_on_site')} Calk.KG`}
                         <p className="text-sm text-gray-500">
                           {t('salary_taxable_base')}: {formatCurrency(results.taxableBase)} {t('som')}
                         </p>
-                        <Tooltip text={t('tooltip_salary_taxable')}>
+                        <InfoTooltip text={t('tooltip_salary_taxable')}>
                           <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                        </Tooltip>
+                        </InfoTooltip>
                       </div>
                       <p className="text-xs text-gray-400 mt-1">
                         {t('salary_standard_deduction')}: −{formatCurrency(results.standardDeduction)} {t('som')}
@@ -498,9 +488,9 @@ ${t('calculated_on_site')} Calk.KG`}
                     <div className="text-center">
                       <div className="flex items-center justify-center mb-2">
                         <p className="text-green-100">{t('salary_net_amount')}</p>
-                        <Tooltip text={t('tooltip_salary_net')}>
+                        <InfoTooltip text={t('tooltip_salary_net')}>
                           <Info className="h-4 w-4 text-green-200 ml-2 cursor-help" />
-                        </Tooltip>
+                        </InfoTooltip>
                       </div>
                       <p className="text-4xl font-bold">
                         {formatCurrency(results.netSalary)} {t('som')}

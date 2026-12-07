@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import InfoTooltip from '../components/InfoTooltip';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Calculator, ArrowLeft, Info, Home, Printer, Receipt, DollarSign, Building2, Users } from 'lucide-react';
@@ -394,16 +395,6 @@ const SingleTaxCalculatorPage = () => {
     window.print();
   };
 
-  const Tooltip = ({ children, text }: { children: React.ReactNode; text: string }) => (
-    <div className="group relative inline-flex items-center">
-      {children}
-      <div className="absolute bottom-full left-1/2 z-10 mb-2 max-w-xs -translate-x-1/2 transform rounded-lg bg-gray-800 px-3 py-2 text-sm text-white opacity-0 transition-opacity duration-200 pointer-events-none group-hover:opacity-100 whitespace-nowrap">
-        {text}
-        <div className="absolute left-1/2 top-full -translate-x-1/2 transform border-4 border-transparent border-t-gray-800"></div>
-      </div>
-    </div>
-  );
-
   const hasData = results.monthlyRevenue > 0;
   const turnoverNote = getLocalized(currentActivity.turnoverLabel);
 
@@ -484,9 +475,9 @@ const SingleTaxCalculatorPage = () => {
               <div className="mb-6">
                 <div className="mb-3 flex items-center">
                   <label className="block text-sm font-medium text-gray-700">{t('single_tax_revenue')}</label>
-                  <Tooltip text={t('single_tax_revenue_tooltip')}>
+                  <InfoTooltip text={t('single_tax_revenue_tooltip')}>
                     <Info className="ml-2 h-4 w-4 cursor-help text-gray-400" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -513,7 +504,7 @@ const SingleTaxCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {language === 'ky' ? 'Түшүмдүн түрү' : 'Форма выручки'}
                   </label>
-                  <Tooltip
+                  <InfoTooltip
                     text={
                       language === 'ky'
                         ? 'Айрым режимдерде жаңыртылган маалыматта нак эмес түшүм үчүн гана чен көрсөтүлгөн.'
@@ -521,7 +512,7 @@ const SingleTaxCalculatorPage = () => {
                     }
                   >
                     <Info className="ml-2 h-4 w-4 cursor-help text-gray-400" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   {(['cash', 'cashless'] as PaymentType[]).map((payment) => (
@@ -543,9 +534,9 @@ const SingleTaxCalculatorPage = () => {
               <div className="mb-6">
                 <div className="mb-3 flex items-center">
                   <label className="block text-sm font-medium text-gray-700">{t('single_tax_activity')}</label>
-                  <Tooltip text={t('single_tax_activity_tooltip')}>
+                  <InfoTooltip text={t('single_tax_activity_tooltip')}>
                     <Info className="ml-2 h-4 w-4 cursor-help text-gray-400" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <select
                   value={activityType}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import InfoTooltip from '../components/InfoTooltip';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Calculator, ArrowLeft, Info, Home, Zap, TrendingUp, Droplets, Flame } from 'lucide-react';
@@ -322,17 +323,6 @@ const ElectricityCalculatorPage = () => {
     setConsumption(Math.max(0, Math.min(5000, value)));
   };
 
-  // Tooltip component
-  const Tooltip = ({ children, text }: { children: React.ReactNode; text: string }) => (
-    <div className="group relative inline-flex items-center">
-      {children}
-      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10 max-w-xs">
-        {text}
-        <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
-      </div>
-    </div>
-  );
-
   const currentTariff = TARIFF_CONFIG[category];
   const currentMonth = formatVerifiedMonth(language, 'electricity');
 
@@ -437,9 +427,9 @@ const ElectricityCalculatorPage = () => {
                     <label className="block text-sm font-medium text-gray-700">
                       {t('electricity_consumption')}
                     </label>
-                    <Tooltip text={t('electricity_consumption_tooltip')}>
+                    <InfoTooltip text={t('electricity_consumption_tooltip')}>
                       <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                    </Tooltip>
+                    </InfoTooltip>
                   </div>
                   <span className="text-2xl font-bold text-red-600">{consumption}</span>
                 </div>
@@ -481,9 +471,9 @@ const ElectricityCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('electricity_category')}
                   </label>
-                  <Tooltip text={t('electricity_category_tooltip')}>
+                  <InfoTooltip text={t('electricity_category_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <div className="space-y-3">
                   {Object.entries(TARIFF_CONFIG).map(([key, tariff]) => (
@@ -644,9 +634,9 @@ ${t('calculated_on_site')} Calk.KG`}
                               ? `${t('electricity_within_limit_full')} ${currentTariff.limit} ${t('electricity_kwh_max')}):`
                               : t('electricity_general_consumption')}
                           </span>
-                          <Tooltip text={currentTariff.mode === 'tiered' && currentTariff.limit ? t('electricity_within_limit_tooltip') : t('electricity_general_consumption_tooltip')}>
+                          <InfoTooltip text={currentTariff.mode === 'tiered' && currentTariff.limit ? t('electricity_within_limit_tooltip') : t('electricity_general_consumption_tooltip')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-green-600 font-semibold">
                           {formatCurrency(results.withinLimitCost)} {t('electricity_som')}
@@ -663,9 +653,9 @@ ${t('calculated_on_site')} Calk.KG`}
                         <div className="flex justify-between items-center mb-2">
                           <div className="flex items-center">
                             <span className="text-gray-700">{t('beyond_limit_text')}</span>
-                            <Tooltip text={t('electricity_beyond_limit_tooltip')}>
+                            <InfoTooltip text={t('electricity_beyond_limit_tooltip')}>
                               <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                            </Tooltip>
+                            </InfoTooltip>
                           </div>
                           <span className="text-red-600 font-semibold">
                             {formatCurrency(results.beyondLimitCost)} {t('electricity_som')}

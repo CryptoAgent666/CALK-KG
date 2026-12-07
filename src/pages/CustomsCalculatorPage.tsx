@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import InfoTooltip from '../components/InfoTooltip';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Calculator, ArrowLeft, Info, Home, Car, AlertTriangle, Calendar, DollarSign } from 'lucide-react';
@@ -328,17 +329,6 @@ const CustomsCalculatorPage = () => {
     }
   };
 
-  // Tooltip component
-  const Tooltip = ({ children, text }: { children: React.ReactNode; text: string }) => (
-    <div className="group relative inline-flex items-center">
-      {children}
-      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10 max-w-xs">
-        {text}
-        <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
-      </div>
-    </div>
-  );
-
   const currentYear = new Date().getFullYear();
   const currentMonth = formatVerifiedMonth(language, 'customs');
   
@@ -468,9 +458,9 @@ const CustomsCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('customs_vehicle_type')}
                   </label>
-                  <Tooltip text={t('customs_vehicle_type_tooltip')}>
+                  <InfoTooltip text={t('customs_vehicle_type_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <select
                   value={vehicleType}
@@ -546,9 +536,9 @@ const CustomsCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('customs_year_label')}
                   </label>
-                  <Tooltip text={t('customs_year_tooltip')}>
+                  <InfoTooltip text={t('customs_year_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <select
                   value={year}
@@ -574,9 +564,9 @@ const CustomsCalculatorPage = () => {
                     <label className="block text-sm font-medium text-gray-700">
                       {t('customs_truck_weight')}
                     </label>
-                    <Tooltip text={t('customs_truck_weight_tooltip')}>
+                    <InfoTooltip text={t('customs_truck_weight_tooltip')}>
                       <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                    </Tooltip>
+                    </InfoTooltip>
                   </div>
                   <input
                     type="text"
@@ -608,9 +598,9 @@ const CustomsCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {vehicleType === 'motorcycle' ? t('customs_moto_engine') : t('customs_engine_volume')}
                   </label>
-                  <Tooltip text={vehicleType === 'motorcycle' ? t('customs_moto_tooltip') : t('customs_engine_tooltip')}>
+                  <InfoTooltip text={vehicleType === 'motorcycle' ? t('customs_moto_tooltip') : t('customs_engine_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -628,9 +618,9 @@ const CustomsCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('customs_value_label')}
                   </label>
-                  <Tooltip text={t('customs_value_tooltip')}>
+                  <InfoTooltip text={t('customs_value_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -672,9 +662,9 @@ const CustomsCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('customs_delivery_cost')} (USD)
                   </label>
-                  <Tooltip text={t('customs_delivery_tooltip')}>
+                  <InfoTooltip text={t('customs_delivery_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -691,9 +681,9 @@ const CustomsCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('customs_broker_fee')} (USD)
                   </label>
-                  <Tooltip text={t('customs_broker_tooltip')}>
+                  <InfoTooltip text={t('customs_broker_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -710,9 +700,9 @@ const CustomsCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('customs_registration_fee')} (USD)
                   </label>
-                  <Tooltip text={t('customs_registration_tooltip')}>
+                  <InfoTooltip text={t('customs_registration_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -729,9 +719,9 @@ const CustomsCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('customs_insurance_cost')} (USD)
                   </label>
-                  <Tooltip text={t('customs_insurance_tooltip')}>
+                  <InfoTooltip text={t('customs_insurance_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -748,9 +738,9 @@ const CustomsCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('customs_inspection_cost')} (USD)
                   </label>
-                  <Tooltip text={t('customs_inspection_tooltip')}>
+                  <InfoTooltip text={t('customs_inspection_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -806,9 +796,9 @@ ${t('calculated_on_calk')}`}
                     <div className="flex justify-between items-center">
                       <div className="flex items-center">
                         <span className="text-gray-700 font-medium">{t('customs_value')}:</span>
-                        <Tooltip text={t('customs_value_base')}>
+                        <InfoTooltip text={t('customs_value_base')}>
                           <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                        </Tooltip>
+                        </InfoTooltip>
                       </div>
                       <span className="text-xl font-semibold text-gray-900">
                         ${formatCurrency(results.customsStoicostValue)}
@@ -825,9 +815,9 @@ ${t('calculated_on_calk')}`}
                       <div className="flex justify-between items-center mb-2">
                         <div className="flex items-center">
                           <span className="text-gray-700">{t('customs_fee_percent')}:</span>
-                          <Tooltip text={t('customs_fee_tooltip')}>
+                          <InfoTooltip text={t('customs_fee_tooltip')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-blue-600 font-semibold">
                           ${formatCurrency(results.customsFee)}
@@ -840,9 +830,9 @@ ${t('calculated_on_calk')}`}
                       <div className="flex justify-between items-center mb-2">
                         <div className="flex items-center">
                           <span className="text-gray-700">{t('customs_duty')}:</span>
-                          <Tooltip text={t('customs_duty_tooltip')}>
+                          <InfoTooltip text={t('customs_duty_tooltip')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-orange-600 font-semibold">
                           ${formatCurrency(results.customsDuty)}
@@ -859,9 +849,9 @@ ${t('calculated_on_calk')}`}
                         <div className="flex justify-between items-center mb-2">
                           <div className="flex items-center">
                             <span className="text-gray-700">{t('customs_excise')}:</span>
-                            <Tooltip text={t('customs_excise_tooltip')}>
+                            <InfoTooltip text={t('customs_excise_tooltip')}>
                               <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                            </Tooltip>
+                            </InfoTooltip>
                           </div>
                           <span className="text-purple-600 font-semibold">
                             ${formatCurrency(results.exciseTax)}
@@ -875,9 +865,9 @@ ${t('calculated_on_calk')}`}
                       <div className="flex justify-between items-center mb-2">
                         <div className="flex items-center">
                           <span className="text-gray-700">{t('customs_vat')}:</span>
-                          <Tooltip text={t('customs_vat_tooltip')}>
+                          <InfoTooltip text={t('customs_vat_tooltip')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-red-600 font-semibold">
                           ${formatCurrency(results.vat)}
@@ -911,9 +901,9 @@ ${t('calculated_on_calk')}`}
                     <div className="text-center">
                       <div className="flex items-center justify-center mb-2">
                         <span className="text-red-100">{t('customs_customs_only')}:</span>
-                        <Tooltip text={t('customs_total_to_pay_tooltip')}>
+                        <InfoTooltip text={t('customs_total_to_pay_tooltip')}>
                           <Info className="h-4 w-4 text-red-200 ml-2 cursor-help" />
-                        </Tooltip>
+                        </InfoTooltip>
                       </div>
                       <p className="text-4xl font-bold">
                         ${formatCurrency(results.totalCost)}

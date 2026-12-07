@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import InfoTooltip from '../components/InfoTooltip';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Calculator, ArrowLeft, Info, Home, Printer, Scissors, Plus, Trash2, Shirt, Package, Clock, Building2, Receipt, CreditCard, TrendingUp } from 'lucide-react';
@@ -198,17 +199,6 @@ const SewingCostCalculatorPage = () => {
   const handlePrint = () => {
     window.print();
   };
-
-  // Tooltip component
-  const Tooltip = ({ children, text }: { children: React.ReactNode; text: string }) => (
-    <div className="group relative inline-flex items-center">
-      {children}
-      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10 max-w-xs">
-        {text}
-        <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
-      </div>
-    </div>
-  );
 
   const currentMonth = formatVerifiedMonth(language, 'sewing-cost');
 
@@ -528,9 +518,9 @@ const SewingCostCalculatorPage = () => {
                     <label className="block text-sm font-medium text-gray-700">
                       {t('sewing_time_per_item')}
                     </label>
-                    <Tooltip text={t('tooltip_sewing_time')}>
+                    <InfoTooltip text={t('tooltip_sewing_time')}>
                       <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                    </Tooltip>
+                    </InfoTooltip>
                   </div>
                   <input
                     type="number"
@@ -547,9 +537,9 @@ const SewingCostCalculatorPage = () => {
                     <label className="block text-sm font-medium text-gray-700">
                       {t('sewing_hourly_rate_label')}
                     </label>
-                    <Tooltip text={t('tooltip_seamstress_rate')}>
+                    <InfoTooltip text={t('tooltip_seamstress_rate')}>
                       <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                    </Tooltip>
+                    </InfoTooltip>
                   </div>
                   <input
                     type="number"

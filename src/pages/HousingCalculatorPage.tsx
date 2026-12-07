@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import InfoTooltip from '../components/InfoTooltip';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Calculator, ArrowLeft, Info, Home, Printer, Building, MapPin, TrendingUp, DollarSign, Car, Receipt, CreditCard } from 'lucide-react';
@@ -254,17 +255,6 @@ const HousingCalculatorPage = () => {
     window.print();
   };
 
-  // Tooltip component
-  const Tooltip = ({ children, text }: { children: React.ReactNode; text: string }) => (
-    <div className="group relative inline-flex items-center">
-      {children}
-      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10 max-w-xs">
-        {text}
-        <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
-      </div>
-    </div>
-  );
-
   const currentMonth = formatVerifiedMonth(language, 'housing');
   const currentCityData = HOUSING_PRICES[selectedCity];
 
@@ -360,9 +350,9 @@ const HousingCalculatorPage = () => {
                 <label className="block text-lg font-semibold text-gray-700">
                   {t('housing_operation_type')}
                 </label>
-                <Tooltip text={t('tooltip_housing_type')}>
+                <InfoTooltip text={t('tooltip_housing_type')}>
                   <Info className="h-5 w-5 text-gray-400 ml-2 cursor-help" />
-                </Tooltip>
+                </InfoTooltip>
               </div>
               <div className="space-y-3">
                 {operationOptions.map((option) => (
@@ -401,9 +391,9 @@ const HousingCalculatorPage = () => {
                 <label className="block text-lg font-semibold text-gray-700">
                   {t('housing_city_region')}
                 </label>
-                <Tooltip text={t('tooltip_housing_city')}>
+                <InfoTooltip text={t('tooltip_housing_city')}>
                   <Info className="h-5 w-5 text-gray-400 ml-2 cursor-help" />
-                </Tooltip>
+                </InfoTooltip>
               </div>
               <select
                 value={selectedCity}
@@ -427,9 +417,9 @@ const HousingCalculatorPage = () => {
                 <label className="block text-lg font-semibold text-gray-700">
                   {t('housing_desired_area')}
                 </label>
-                <Tooltip text={t('tooltip_housing_area')}>
+                <InfoTooltip text={t('tooltip_housing_area')}>
                   <Info className="h-5 w-5 text-gray-400 ml-2 cursor-help" />
-                </Tooltip>
+                </InfoTooltip>
               </div>
               <input
                 type="text"

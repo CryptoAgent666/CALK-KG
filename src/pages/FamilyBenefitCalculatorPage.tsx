@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import InfoTooltip from '../components/InfoTooltip';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Calculator, ArrowLeft, Info, Home, Printer, Heart, Users, Shield, DollarSign, CreditCard, TrendingUp } from 'lucide-react';
@@ -171,17 +172,6 @@ const FamilyBenefitCalculatorPage = () => {
     window.print();
   };
 
-  // Tooltip component
-  const Tooltip = ({ children, text }: { children: React.ReactNode; text: string }) => (
-    <div className="group relative inline-flex items-center">
-      {children}
-      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10 max-w-xs">
-        {text}
-        <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
-      </div>
-    </div>
-  );
-
   const currentMonth = formatVerifiedMonth(language, 'family-benefit');
 
   return (
@@ -298,9 +288,9 @@ const FamilyBenefitCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('family_monthly_income')}
                   </label>
-                  <Tooltip text={t('family_monthly_income_tooltip')}>
+                  <InfoTooltip text={t('family_monthly_income_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -318,9 +308,9 @@ const FamilyBenefitCalculatorPage = () => {
                     <label className="block text-sm font-medium text-gray-700">
                       {t('family_size_label')}
                     </label>
-                    <Tooltip text={t('family_size_tooltip')}>
+                    <InfoTooltip text={t('family_size_tooltip')}>
                       <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                    </Tooltip>
+                    </InfoTooltip>
                   </div>
                   <span className="text-xl font-bold text-red-600">{familySize} {t('family_size_unit')}</span>
                 </div>
@@ -346,9 +336,9 @@ const FamilyBenefitCalculatorPage = () => {
                     <label className="block text-sm font-medium text-gray-700">
                       {t('family_children_age_label')}
                     </label>
-                    <Tooltip text={t('family_children_age_tooltip')}>
+                    <InfoTooltip text={t('family_children_age_tooltip')}>
                       <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                    </Tooltip>
+                    </InfoTooltip>
                   </div>
                   <button
                     onClick={addChild}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import InfoTooltip from '../components/InfoTooltip';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Calculator, ArrowLeft, Info, Home, Printer, Flame, TrendingUp, MapPin, Users, Droplets, Zap } from 'lucide-react';
@@ -243,17 +244,6 @@ const HeatingCalculatorPage = () => {
     window.print();
   };
 
-  // Tooltip component
-  const Tooltip = ({ children, text }: { children: React.ReactNode; text: string }) => (
-    <div className="group relative inline-flex items-center">
-      {children}
-      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10 max-w-xs">
-        {text}
-        <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
-      </div>
-    </div>
-  );
-
   const currentMonth = formatVerifiedMonth(language, 'heating');
   const currentTariff = HEATING_TARIFFS[tariffOption];
   const tariffLabel = (option: TariffOption) => {
@@ -361,9 +351,9 @@ const HeatingCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('heating_city_region')}
                   </label>
-                  <Tooltip text={t('tooltip_heating_city')}>
+                  <InfoTooltip text={t('tooltip_heating_city')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <select
                   value={city}
@@ -413,9 +403,9 @@ const HeatingCalculatorPage = () => {
                       <label className="block text-sm font-medium text-gray-700">
                         {t('heating_heated_area')}
                       </label>
-                      <Tooltip text={t('tooltip_heating_area')}>
+                      <InfoTooltip text={t('tooltip_heating_area')}>
                         <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                      </Tooltip>
+                      </InfoTooltip>
                     </div>
                     <span className="text-2xl font-bold text-amber-600">{area}</span>
                   </div>
@@ -483,9 +473,9 @@ const HeatingCalculatorPage = () => {
                     <label className="block text-sm font-medium text-gray-700">
                       {t('heating_payment_method')}
                     </label>
-                    <Tooltip text={t('tooltip_heating_water_method')}>
+                    <InfoTooltip text={t('tooltip_heating_water_method')}>
                       <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                    </Tooltip>
+                    </InfoTooltip>
                   </div>
                   <div className="space-y-3">
                     <label className="flex items-center space-x-3 cursor-pointer p-3 rounded-lg hover:bg-white transition-colors">
@@ -527,9 +517,9 @@ const HeatingCalculatorPage = () => {
                         <label className="block text-sm font-medium text-gray-700">
                           {t('heating_hot_water_consumption')}
                         </label>
-                        <Tooltip text={t('tooltip_heating_water_meter')}>
+                        <InfoTooltip text={t('tooltip_heating_water_meter')}>
                           <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                        </Tooltip>
+                        </InfoTooltip>
                       </div>
                       <span className="text-2xl font-bold text-blue-600">{hotWaterMeterConsumption}</span>
                     </div>
@@ -568,9 +558,9 @@ const HeatingCalculatorPage = () => {
                         <label className="block text-sm font-medium text-gray-700">
                           {t('heating_residents_count')}
                         </label>
-                        <Tooltip text={t('tooltip_heating_residents')}>
+                        <InfoTooltip text={t('tooltip_heating_residents')}>
                           <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                        </Tooltip>
+                        </InfoTooltip>
                       </div>
                       <span className="text-2xl font-bold text-blue-600">{residentCount}</span>
                     </div>
@@ -737,9 +727,9 @@ const HeatingCalculatorPage = () => {
                         <div className="flex items-center">
                           <Flame className="h-5 w-5 text-amber-600 mr-2" />
                           <span className="text-gray-700 font-medium">{t('heating_cost_title')}</span>
-                          <Tooltip text={t('heating_cost_calculation_note')}>
+                          <InfoTooltip text={t('heating_cost_calculation_note')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-amber-600 font-semibold text-xl">
                           {formatCurrency(results.heatingCost)} {t('text_som')}
@@ -796,9 +786,9 @@ const HeatingCalculatorPage = () => {
                         <div className="flex items-center">
                           <Droplets className="h-5 w-5 text-blue-600 mr-2" />
                           <span className="text-gray-700 font-medium">{t('heating_hot_water_cost_title')}</span>
-                          <Tooltip text={`${t('heating_hot_water_cost_note')} ${hotWaterMethod === 'meter' ? t('heating_by_meter_short') : t('heating_by_standard_short')}`}>
+                          <InfoTooltip text={`${t('heating_hot_water_cost_note')} ${hotWaterMethod === 'meter' ? t('heating_by_meter_short') : t('heating_by_standard_short')}`}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-blue-600 font-semibold text-xl">
                           {formatCurrency(results.hotWaterCost)} {t('text_som')}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import InfoTooltip from '../components/InfoTooltip';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Calculator, ArrowLeft, Info, Home, Printer, TrendingUp, ChevronRight, ChevronLeft, PieChart, Plus, Trash2, Shield, CreditCard } from 'lucide-react';
@@ -304,17 +305,6 @@ const PensionCalculatorPage = () => {
     window.print();
   };
 
-  // Tooltip component
-  const Tooltip = ({ children, text }: { children: React.ReactNode; text: string }) => (
-    <div className="group relative inline-flex items-center">
-      {children}
-      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10 max-w-xs">
-        {text}
-        <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
-      </div>
-    </div>
-  );
-
   // Navigation helpers
   const canGoNext = () => {
     switch (currentStep) {
@@ -488,9 +478,9 @@ const PensionCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('pension_gender_label')}
                   </label>
-                  <Tooltip text={t('tooltip_pension_gender')}>
+                  <InfoTooltip text={t('tooltip_pension_gender')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <div className="flex space-x-4">
                   <label className="flex items-center space-x-2 cursor-pointer">
@@ -524,9 +514,9 @@ const PensionCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('pension_birth_date')}
                   </label>
-                  <Tooltip text={t('tooltip_pension_birth')}>
+                  <InfoTooltip text={t('tooltip_pension_birth')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="date"
@@ -691,9 +681,9 @@ const PensionCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('pension_current_salary')}
                   </label>
-                  <Tooltip text={t('tooltip_pension_salary')}>
+                  <InfoTooltip text={t('tooltip_pension_salary')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="number"
@@ -711,9 +701,9 @@ const PensionCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('pension_planned_age')}
                   </label>
-                  <Tooltip text={`${language === 'ky' ? 'Стандарттык пенсия жашы' : 'Стандартный возраст выхода на пенсию'}: ${getDefaultRetirementAge()} ${t('pension_years')} ${language === 'ky' ? (gender === 'male' ? 'эркектер үчүн' : 'аялдар үчүн') : (gender === 'male' ? 'для мужчин' : 'для женщин')}`}>
+                  <InfoTooltip text={`${language === 'ky' ? 'Стандарттык пенсия жашы' : 'Стандартный возраст выхода на пенсию'}: ${getDefaultRetirementAge()} ${t('pension_years')} ${language === 'ky' ? (gender === 'male' ? 'эркектер үчүн' : 'аялдар үчүн') : (gender === 'male' ? 'для мужчин' : 'для женщин')}`}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <div className="flex items-center space-x-4">
                   <input
@@ -799,9 +789,9 @@ const PensionCalculatorPage = () => {
                       <div className="flex items-center">
                         <div className="w-4 h-4 bg-blue-500 rounded mr-3"></div>
                         <span className="font-medium text-gray-700">{t('pension_base_short')}</span>
-                        <Tooltip text={t('tooltip_pension_base')}>
+                        <InfoTooltip text={t('tooltip_pension_base')}>
                           <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                        </Tooltip>
+                        </InfoTooltip>
                       </div>
                       <span className="text-xl font-semibold text-blue-600">
                         {formatCurrency(results.basePart)} {t('som')}
@@ -829,9 +819,9 @@ const PensionCalculatorPage = () => {
                       <div className="flex items-center">
                         <div className="w-4 h-4 bg-orange-500 rounded mr-3"></div>
                         <span className="font-medium text-gray-700">{t('pension_insurance_1_short')}</span>
-                        <Tooltip text={t('tooltip_pension_insurance_old')}>
+                        <InfoTooltip text={t('tooltip_pension_insurance_old')}>
                           <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                        </Tooltip>
+                        </InfoTooltip>
                       </div>
                       <span className="text-xl font-semibold text-orange-600">
                         {formatCurrency(results.insurancePart1)} {t('som')}
@@ -854,9 +844,9 @@ const PensionCalculatorPage = () => {
                       <div className="flex items-center">
                         <div className="w-4 h-4 bg-green-500 rounded mr-3"></div>
                         <span className="font-medium text-gray-700">{t('pension_insurance_2_short')}</span>
-                        <Tooltip text={t('tooltip_pension_insurance_new')}>
+                        <InfoTooltip text={t('tooltip_pension_insurance_new')}>
                           <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                        </Tooltip>
+                        </InfoTooltip>
                       </div>
                       <span className="text-xl font-semibold text-green-600">
                         {formatCurrency(results.insurancePart2)} {t('som')}

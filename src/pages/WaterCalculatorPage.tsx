@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import InfoTooltip from '../components/InfoTooltip';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Calculator, ArrowLeft, Info, Home, Printer, Droplets, TrendingUp, MapPin, Zap, Flame } from 'lucide-react';
@@ -169,17 +170,6 @@ const WaterCalculatorPage = () => {
     window.print();
   };
 
-  // Tooltip component
-  const Tooltip = ({ children, text }: { children: React.ReactNode; text: string }) => (
-    <div className="group relative inline-flex items-center">
-      {children}
-      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10 max-w-xs">
-        {text}
-        <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
-      </div>
-    </div>
-  );
-
   const currentMonth = formatVerifiedMonth(language, 'water');
   const currentTariff = WATER_TARIFFS[city].tariffs[category] ?? WATER_TARIFFS[city].tariffs.population!;
 
@@ -284,9 +274,9 @@ const WaterCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('water_city_region')}
                   </label>
-                  <Tooltip text={t('water_city_tooltip')}>
+                  <InfoTooltip text={t('water_city_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <select
                   value={city}
@@ -305,9 +295,9 @@ const WaterCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('water_consumer_category')}
                   </label>
-                  <Tooltip text={t('water_category_tooltip')}>
+                  <InfoTooltip text={t('water_category_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <select
                   value={category}
@@ -327,9 +317,9 @@ const WaterCalculatorPage = () => {
                     <label className="block text-sm font-medium text-gray-700">
                       {t('water_monthly_consumption')}
                     </label>
-                    <Tooltip text={t('water_consumption_tooltip')}>
+                    <InfoTooltip text={t('water_consumption_tooltip')}>
                       <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                    </Tooltip>
+                    </InfoTooltip>
                   </div>
                   <span className="text-2xl font-bold text-blue-600">{consumption}</span>
                 </div>
@@ -487,9 +477,9 @@ ${t('water_calculated_on')}`}
                       <div className="flex justify-between items-center mb-2">
                         <div className="flex items-center">
                           <span className="text-gray-700">{t('water_cold_water_label')}</span>
-                          <Tooltip text={t('water_cold_water_tooltip')}>
+                          <InfoTooltip text={t('water_cold_water_tooltip')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-blue-600 font-semibold text-lg">
                           {formatCurrency(results.waterCost)} {t('water_som')}
@@ -506,9 +496,9 @@ ${t('water_calculated_on')}`}
                         <div className="flex justify-between items-center mb-2">
                           <div className="flex items-center">
                             <span className="text-gray-700">{t('water_sewerage_wastewater')}</span>
-                            <Tooltip text={t('water_sewerage_tooltip')}>
+                            <InfoTooltip text={t('water_sewerage_tooltip')}>
                               <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                            </Tooltip>
+                            </InfoTooltip>
                           </div>
                           <span className="text-cyan-600 font-semibold text-lg">
                             {formatCurrency(results.sewerageeCost)} {t('water_som')}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import InfoTooltip from '../components/InfoTooltip';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Calculator, ArrowLeft, Info, Home, Printer, Users, Heart, Scale, AlertTriangle, MapPin, CreditCard, TrendingUp } from 'lucide-react';
@@ -213,17 +214,6 @@ const AlimonyCalculatorPage = () => {
     window.print();
   };
 
-  // Tooltip component
-  const Tooltip = ({ children, text }: { children: React.ReactNode; text: string }) => (
-    <div className="group relative inline-flex items-center">
-      {children}
-      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10 max-w-xs">
-        {text}
-        <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
-      </div>
-    </div>
-  );
-
   const currentMonth = formatVerifiedMonth(language, 'alimony');
 
   // Получение ставки для текущего количества детей
@@ -347,9 +337,9 @@ const AlimonyCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('alimony_children_count')}
                   </label>
-                  <Tooltip text={t('alimony_children_count_tooltip')}>
+                  <InfoTooltip text={t('alimony_children_count_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <select
                   value={childrenCount}
@@ -381,9 +371,9 @@ const AlimonyCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('alimony_calculation_method')}
                   </label>
-                  <Tooltip text={t('alimony_method_tooltip')}>
+                  <InfoTooltip text={t('alimony_method_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <div className="space-y-4">
                   <label className="flex items-start space-x-3 cursor-pointer p-4 rounded-lg hover:bg-gray-50 transition-colors border border-gray-200">
@@ -428,9 +418,9 @@ const AlimonyCalculatorPage = () => {
                     <label className="block text-sm font-medium text-gray-700">
                       {t('alimony_monthly_income')}
                     </label>
-                    <Tooltip text={t('alimony_monthly_income_tooltip')}>
+                    <InfoTooltip text={t('alimony_monthly_income_tooltip')}>
                       <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                    </Tooltip>
+                    </InfoTooltip>
                   </div>
                   <input
                     type="text"
@@ -446,9 +436,9 @@ const AlimonyCalculatorPage = () => {
                     <label className="block text-sm font-medium text-gray-700">
                       {t('alimony_region')}
                     </label>
-                    <Tooltip text={t('alimony_region_tooltip')}>
+                    <InfoTooltip text={t('alimony_region_tooltip')}>
                       <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                    </Tooltip>
+                    </InfoTooltip>
                   </div>
                   <select
                     value={selectedRegion}
@@ -529,9 +519,9 @@ ${t('calculated_on_site')} Calk.KG`}
                       <div className="flex justify-between items-center mb-3">
                         <div className="flex items-center">
                           <span className="text-gray-700 font-medium">{t('alimony_calculation_base')}</span>
-                          <Tooltip text={t('alimony_calculation_base_tooltip')}>
+                          <InfoTooltip text={t('alimony_calculation_base_tooltip')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-xl font-semibold text-gray-900">
                           {formatCurrency(results.baseAmount)} {t('som')}
@@ -548,9 +538,9 @@ ${t('calculated_on_site')} Calk.KG`}
                       <div className="flex justify-between items-center mb-3">
                         <div className="flex items-center">
                           <span className="text-gray-700 font-medium">{t('alimony_rate_label')}</span>
-                          <Tooltip text={t('alimony_rate_tooltip')}>
+                          <InfoTooltip text={t('alimony_rate_tooltip')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-2xl font-bold text-blue-600">
                           {formatRate(results.appliedRate)}

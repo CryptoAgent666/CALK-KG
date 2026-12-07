@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import InfoTooltip from '../components/InfoTooltip';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Calculator, ArrowLeft, Info, Home, Printer, Shield, Users, CreditCard, TrendingUp, Receipt, ExternalLink, Lightbulb } from 'lucide-react';
@@ -188,17 +189,6 @@ const SocialFundCalculatorPage = () => {
     window.print();
   };
 
-  // Tooltip component
-  const Tooltip = ({ children, text }: { children: React.ReactNode; text: string }) => (
-    <div className="group relative inline-flex items-center">
-      {children}
-      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10 max-w-xs">
-        {text}
-        <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
-      </div>
-    </div>
-  );
-
   // Процентные расчеты для визуализации
   const employeePercentage = results.grossAmount > 0 ? (results.totalEmployeeDeductions / results.totalEmployeeCost) * 100 : 0;
   const employerPercentage = results.grossAmount > 0 ? (results.totalEmployerContributions / results.totalEmployeeCost) * 100 : 0;
@@ -292,7 +282,7 @@ const SocialFundCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {language === 'ky' ? 'Иш берүүчүнүн категориясы' : 'Категория работодателя'}
                   </label>
-                  <Tooltip
+                  <InfoTooltip
                     text={
                       language === 'ky'
                         ? 'Көпчүлүк жеке компанияларга төмөндөтүлгөн 2.25% чен колдонулат. Бюджеттик жана айрым атайын категорияларда стандарттык чен сакталат.'
@@ -300,7 +290,7 @@ const SocialFundCalculatorPage = () => {
                     }
                   >
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <select
                   value={employerCategory}
@@ -322,9 +312,9 @@ const SocialFundCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('social_fund_gross_salary')}
                   </label>
-                  <Tooltip text={t('tooltip_social_gross')}>
+                  <InfoTooltip text={t('tooltip_social_gross')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -411,9 +401,9 @@ const SocialFundCalculatorPage = () => {
                   <div className="bg-gray-50 rounded-xl p-6">
                     <h3 className="font-medium text-gray-900 mb-4 flex items-center">
                       {t('social_fund_expense_structure')}
-                      <Tooltip text={t('tooltip_social_chart')}>
+                      <InfoTooltip text={t('tooltip_social_chart')}>
                         <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                      </Tooltip>
+                      </InfoTooltip>
                     </h3>
                     <div className="space-y-4">
                       {/* Net Salary Bar */}
@@ -470,9 +460,9 @@ const SocialFundCalculatorPage = () => {
                   <div className="flex justify-between items-center py-4 border-b border-gray-100">
                     <div className="flex items-center">
                       <span className="text-gray-600 text-lg">{t('social_fund_gross_amount')}</span>
-                      <Tooltip text={t('tooltip_social_salary_gross')}>
+                      <InfoTooltip text={t('tooltip_social_salary_gross')}>
                         <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                      </Tooltip>
+                      </InfoTooltip>
                     </div>
                     <span className="text-xl font-semibold text-gray-900">
                       {formatCurrency(results.grossAmount)} {t('som')}
@@ -484,17 +474,17 @@ const SocialFundCalculatorPage = () => {
                     <h3 className="font-medium text-gray-900 mb-4 flex items-center">
                       <Users className="h-5 w-5 text-orange-600 mr-2" />
                       {t('social_fund_employee_block')}
-                      <Tooltip text={t('tooltip_social_deductions')}>
+                      <InfoTooltip text={t('tooltip_social_deductions')}>
                         <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                      </Tooltip>
+                      </InfoTooltip>
                     </h3>
                     <div className="space-y-3">
                       <div className="flex justify-between items-center">
                         <div className="flex items-center">
                           <span className="text-gray-700">{t('social_fund_pension_fund')}</span>
-                          <Tooltip text={t('tooltip_social_pension')}>
+                          <InfoTooltip text={t('tooltip_social_pension')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-orange-600 font-semibold">
                           -{formatCurrency(results.employeePF)} {t('som')}
@@ -503,9 +493,9 @@ const SocialFundCalculatorPage = () => {
                       <div className="flex justify-between items-center">
                         <div className="flex items-center">
                           <span className="text-gray-700">{t('social_fund_gnpf')}</span>
-                          <Tooltip text={t('tooltip_social_gnpf')}>
+                          <InfoTooltip text={t('tooltip_social_gnpf')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-orange-600 font-semibold">
                           -{formatCurrency(results.employeeGNPF)} {t('som')}
@@ -527,17 +517,17 @@ const SocialFundCalculatorPage = () => {
                     <h3 className="font-medium text-gray-900 mb-4 flex items-center">
                       <Shield className="h-5 w-5 text-red-600 mr-2" />
                       {t('social_fund_employer_block')}
-                      <Tooltip text={t('tooltip_social_employer')}>
+                      <InfoTooltip text={t('tooltip_social_employer')}>
                         <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                      </Tooltip>
+                      </InfoTooltip>
                     </h3>
                     <div className="space-y-3">
                       <div className="flex justify-between items-center">
                         <div className="flex items-center">
                           <span className="text-gray-700">{t('social_fund_employer_pension')}</span>
-                          <Tooltip text={t('tooltip_social_employer_pension')}>
+                          <InfoTooltip text={t('tooltip_social_employer_pension')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-red-600 font-semibold">
                           +{formatCurrency(results.employerPF)} {t('som')}
@@ -546,9 +536,9 @@ const SocialFundCalculatorPage = () => {
                       <div className="flex justify-between items-center">
                         <div className="flex items-center">
                           <span className="text-gray-700">{t('social_fund_foms')}</span>
-                          <Tooltip text={t('tooltip_social_foms')}>
+                          <InfoTooltip text={t('tooltip_social_foms')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-red-600 font-semibold">
                           +{formatCurrency(results.employerFOMS)} {t('som')}
@@ -557,9 +547,9 @@ const SocialFundCalculatorPage = () => {
                       <div className="flex justify-between items-center">
                         <div className="flex items-center">
                           <span className="text-gray-700">{t('social_fund_fot')}</span>
-                          <Tooltip text={t('tooltip_social_fot')}>
+                          <InfoTooltip text={t('tooltip_social_fot')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-red-600 font-semibold">
                           +{formatCurrency(results.employerFOT)} {t('som')}
@@ -602,9 +592,9 @@ const SocialFundCalculatorPage = () => {
                       <div className="flex justify-between items-center">
                         <div className="flex items-center">
                           <span className="text-green-100">{t('social_fund_salary_after')}</span>
-                          <Tooltip text={t('tooltip_social_after_deductions')}>
+                          <InfoTooltip text={t('tooltip_social_after_deductions')}>
                             <Info className="h-4 w-4 text-green-200 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-white font-bold text-lg">
                           {formatCurrency(results.salaryAfterDeductions)} {t('som')}
@@ -613,9 +603,9 @@ const SocialFundCalculatorPage = () => {
                       <div className="flex justify-between items-center">
                         <div className="flex items-center">
                           <span className="text-green-100">{t('social_fund_total_cost')}</span>
-                          <Tooltip text={t('tooltip_social_total_cost')}>
+                          <InfoTooltip text={t('tooltip_social_total_cost')}>
                             <Info className="h-4 w-4 text-green-200 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-white font-bold text-lg">
                           {formatCurrency(results.totalEmployeeCost)} {t('som')}

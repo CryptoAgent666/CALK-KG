@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import InfoTooltip from '../components/InfoTooltip';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Calculator, ArrowLeft, Info, Home, Printer, Building, Shield, CreditCard, Receipt } from 'lucide-react';
@@ -239,16 +240,6 @@ const PropertyTaxCalculatorPage = () => {
     window.print();
   };
 
-  const Tooltip = ({ children, text }: { children: React.ReactNode; text: string }) => (
-    <div className="group relative inline-flex items-center">
-      {children}
-      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10 max-w-xs">
-        {text}
-        <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
-      </div>
-    </div>
-  );
-
   const getBenefitAreaName = () => `${benefitAreaFor(city, propertyType)} м²`;
 
   const taxPercentage = results.totalArea > 0 ? (results.taxableArea / results.totalArea) * 100 : 0;
@@ -336,9 +327,9 @@ const PropertyTaxCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('property_tax_property_type')}
                   </label>
-                  <Tooltip text={t('property_tax_property_type_tooltip')}>
+                  <InfoTooltip text={t('property_tax_property_type_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <div className="space-y-3">
                   <label className="flex items-center space-x-3 cursor-pointer p-4 rounded-lg hover:bg-gray-50 transition-colors border border-gray-200">
@@ -377,9 +368,9 @@ const PropertyTaxCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('property_tax_city')}
                   </label>
-                  <Tooltip text={t('property_tax_city_tooltip')}>
+                  <InfoTooltip text={t('property_tax_city_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <select
                   value={city}
@@ -449,9 +440,9 @@ const PropertyTaxCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('property_tax_total_area')}
                   </label>
-                  <Tooltip text={t('property_tax_total_area_tooltip')}>
+                  <InfoTooltip text={t('property_tax_total_area_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -475,9 +466,9 @@ const PropertyTaxCalculatorPage = () => {
                     <label htmlFor="applyBenefit" className="text-sm font-medium text-gray-700 cursor-pointer">
                       {t('property_tax_apply_benefit')}
                     </label>
-                    <Tooltip text={t('property_tax_apply_benefit_tooltip')}>
+                    <InfoTooltip text={t('property_tax_apply_benefit_tooltip')}>
                       <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                    </Tooltip>
+                    </InfoTooltip>
                   </div>
                 </div>
                 {applyBenefit && (
@@ -580,9 +571,9 @@ ${t('calculated_on_site')} Calk.KG`}
                     <div className="bg-gray-50 rounded-xl p-6">
                       <h3 className="font-medium text-gray-900 mb-4 flex items-center">
                         {t('property_tax_area_distribution')}
-                        <Tooltip text={t('property_tax_area_distribution_tooltip')}>
+                        <InfoTooltip text={t('property_tax_area_distribution_tooltip')}>
                           <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                        </Tooltip>
+                        </InfoTooltip>
                       </h3>
                       <div className="space-y-4">
                         {results.taxableArea > 0 && (
@@ -625,9 +616,9 @@ ${t('calculated_on_site')} Calk.KG`}
                   <div className="flex justify-between items-center py-4 border-b border-gray-100">
                     <div className="flex items-center">
                       <span className="text-gray-600 text-lg">{t('property_tax_total_area_label')}</span>
-                      <Tooltip text={t('property_tax_total_area_tooltip_result')}>
+                      <InfoTooltip text={t('property_tax_total_area_tooltip_result')}>
                         <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                      </Tooltip>
+                      </InfoTooltip>
                     </div>
                     <span className="text-xl font-semibold text-gray-900">
                       {formatCurrency(results.totalArea)} м²
@@ -639,9 +630,9 @@ ${t('calculated_on_site')} Calk.KG`}
                       <div className="flex justify-between items-center mb-2">
                         <div className="flex items-center">
                           <span className="text-gray-700">{t('property_tax_benefit_area_label')}</span>
-                          <Tooltip text={t('property_tax_benefit_area_tooltip')}>
+                          <InfoTooltip text={t('property_tax_benefit_area_tooltip')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-green-600 font-semibold text-lg">
                           -{formatCurrency(results.benefitArea)} м²
@@ -657,9 +648,9 @@ ${t('calculated_on_site')} Calk.KG`}
                     <div className="flex justify-between items-center mb-2">
                       <div className="flex items-center">
                         <span className="text-gray-700">{t('property_tax_taxable_area_label')}</span>
-                        <Tooltip text={t('property_tax_taxable_area_tooltip')}>
+                        <InfoTooltip text={t('property_tax_taxable_area_tooltip')}>
                           <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                        </Tooltip>
+                        </InfoTooltip>
                       </div>
                       <span className="text-amber-600 font-semibold text-lg">
                         {formatCurrency(results.taxableArea)} м²
@@ -675,9 +666,9 @@ ${t('calculated_on_site')} Calk.KG`}
                   <div className="flex justify-between items-center py-4 border-b border-gray-100">
                     <div className="flex items-center">
                       <span className="text-gray-600 text-lg">{t('property_tax_applied_rate')}</span>
-                      <Tooltip text={t('property_tax_applied_rate_tooltip')}>
+                      <InfoTooltip text={t('property_tax_applied_rate_tooltip')}>
                         <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                      </Tooltip>
+                      </InfoTooltip>
                     </div>
                     <span className="text-xl font-semibold text-gray-900">
                       {formatCurrency(results.taxRate)} {t('som')}/{t('unit_sqm')}
@@ -706,9 +697,9 @@ ${t('calculated_on_site')} Calk.KG`}
                     <div className="text-center">
                       <div className="flex items-center justify-center mb-2">
                         <p className="text-red-100">{t('property_tax_annual_tax')}</p>
-                        <Tooltip text={t('property_tax_annual_tax_tooltip')}>
+                        <InfoTooltip text={t('property_tax_annual_tax_tooltip')}>
                           <Info className="h-4 w-4 text-red-200 ml-2 cursor-help" />
-                        </Tooltip>
+                        </InfoTooltip>
                       </div>
                       <p className="text-4xl font-bold">
                         {formatCurrency(results.taxAmount)} {t('som')}

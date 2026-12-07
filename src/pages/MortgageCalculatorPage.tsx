@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import InfoTooltip from '../components/InfoTooltip';
 import { BANK_MORTGAGE_OFFERS, GOV_MORTGAGE_PROGRAMS, MORTGAGE_OFFERS_AS_OF, NBKR_AVG_MORTGAGE_RATE } from '../data/mortgageOffers';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -248,17 +249,6 @@ const MortgageCalculatorPage = () => {
     }).format(amount);
   };
 
-  // Tooltip component
-  const Tooltip = ({ children, text }: { children: React.ReactNode; text: string }) => (
-    <div className="group relative inline-flex items-center">
-      {children}
-      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10 max-w-xs">
-        {text}
-        <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
-      </div>
-    </div>
-  );
-
   // Фильтрация графика платежей
   const getFilteredSchedule = () => {
     if (scheduleFilter === 'all') return paymentSchedule;
@@ -366,9 +356,9 @@ const MortgageCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('mortgage_property_value')}
                   </label>
-                  <Tooltip text={t('mortgage_property_value_tooltip')}>
+                  <InfoTooltip text={t('mortgage_property_value_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -385,9 +375,9 @@ const MortgageCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('mortgage_down_payment')}
                   </label>
-                  <Tooltip text={t('mortgage_down_payment_tooltip')}>
+                  <InfoTooltip text={t('mortgage_down_payment_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
@@ -419,9 +409,9 @@ const MortgageCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('mortgage_loan_term')}
                   </label>
-                  <Tooltip text={t('mortgage_loan_term_tooltip')}>
+                  <InfoTooltip text={t('mortgage_loan_term_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <select
                   value={loanTermYears}
@@ -440,9 +430,9 @@ const MortgageCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('mortgage_interest_rate')}
                   </label>
-                  <Tooltip text={t('mortgage_interest_rate_tooltip')}>
+                  <InfoTooltip text={t('mortgage_interest_rate_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -607,9 +597,9 @@ ${t('calculated_on_site')} Calk.KG`}
                       <div className="flex items-center justify-between">
                         <div className="flex items-center">
                           <span className="text-gray-700 font-medium">{t('overpayment_interest')}</span>
-                          <Tooltip text={t('overpayment_interest_tooltip')}>
+                          <InfoTooltip text={t('overpayment_interest_tooltip')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-amber-600 font-semibold">
                           {formatCurrency(results.overpayment)} {t('som')}
@@ -621,9 +611,9 @@ ${t('calculated_on_site')} Calk.KG`}
                       <div className="flex items-center justify-between">
                         <div className="flex items-center">
                           <span className="text-gray-700 font-medium">{t('mortgage_total_payments')}</span>
-                          <Tooltip text={t('mortgage_total_payments_tooltip')}>
+                          <InfoTooltip text={t('mortgage_total_payments_tooltip')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-gray-900 font-semibold">
                           {formatCurrency(results.totalAmount)} {t('som')}

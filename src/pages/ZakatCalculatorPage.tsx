@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import InfoTooltip from '../components/InfoTooltip';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Calculator, ArrowLeft, Info, Home, Printer, Star, TrendingUp, CheckCircle, XCircle, AlertTriangle, Calendar, Heart, Users, CreditCard } from 'lucide-react';
@@ -168,17 +169,6 @@ const ZakatCalculatorPage = () => {
     window.print();
   };
 
-  // Tooltip component
-  const Tooltip = ({ children, text }: { children: React.ReactNode; text: string }) => (
-    <div className="group relative inline-flex items-center">
-      {children}
-      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10 max-w-xs">
-        {text}
-        <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
-      </div>
-    </div>
-  );
-
   const currentMonth = formatVerifiedMonth(language, 'zakat');
 
   // Процентные расчеты для визуализации
@@ -298,9 +288,9 @@ const ZakatCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('zakat_gold_price_label')}
                   </label>
-                  <Tooltip text={t('tooltip_zakat_gold_price')}>
+                  <InfoTooltip text={t('tooltip_zakat_gold_price')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -342,9 +332,9 @@ const ZakatCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('zakat_cash_label')}
                   </label>
-                  <Tooltip text={t('tooltip_zakat_cash')}>
+                  <InfoTooltip text={t('tooltip_zakat_cash')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -361,9 +351,9 @@ const ZakatCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('zakat_jewelry_label')}
                   </label>
-                  <Tooltip text={t('tooltip_zakat_jewelry')}>
+                  <InfoTooltip text={t('tooltip_zakat_jewelry')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -380,9 +370,9 @@ const ZakatCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('zakat_business_goods_label')}
                   </label>
-                  <Tooltip text={t('tooltip_zakat_business')}>
+                  <InfoTooltip text={t('tooltip_zakat_business')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -399,9 +389,9 @@ const ZakatCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('zakat_investments_label')}
                   </label>
-                  <Tooltip text={t('tooltip_zakat_investments')}>
+                  <InfoTooltip text={t('tooltip_zakat_investments')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -418,9 +408,9 @@ const ZakatCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('zakat_rental_income_label')}
                   </label>
-                  <Tooltip text={t('tooltip_zakat_rental')}>
+                  <InfoTooltip text={t('tooltip_zakat_rental')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -437,9 +427,9 @@ const ZakatCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('zakat_receivable_debts_label')}
                   </label>
-                  <Tooltip text={t('tooltip_zakat_receivables')}>
+                  <InfoTooltip text={t('tooltip_zakat_receivables')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -461,9 +451,9 @@ const ZakatCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('zakat_payable_debts_label')}
                   </label>
-                  <Tooltip text={t('tooltip_zakat_debts')}>
+                  <InfoTooltip text={t('tooltip_zakat_debts')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -647,9 +637,9 @@ const ZakatCalculatorPage = () => {
                       <div className="flex justify-between items-center mb-3">
                         <div className="flex items-center">
                           <span className="text-gray-700 font-medium">{t('zakat_nisab_calculation')}</span>
-                          <Tooltip text={t('tooltip_zakat_nisab')}>
+                          <InfoTooltip text={t('tooltip_zakat_nisab')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-2xl font-bold text-amber-600">
                           {formatCurrency(results.nisabThreshold)} {t('som')}
@@ -665,9 +655,9 @@ const ZakatCalculatorPage = () => {
                       <div className="flex justify-between items-center mb-3">
                         <div className="flex items-center">
                           <span className="text-gray-700 font-medium">{t('zakat_total_assets_calc')}</span>
-                          <Tooltip text={t('tooltip_zakat_total_assets')}>
+                          <InfoTooltip text={t('tooltip_zakat_total_assets')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-xl font-semibold text-blue-600">
                           {formatCurrency(results.totalAssets)} {t('som')}
@@ -706,9 +696,9 @@ const ZakatCalculatorPage = () => {
                       <div className="flex justify-between items-center mb-3">
                         <div className="flex items-center">
                           <span className="text-gray-700 font-medium">{t('zakat_net_assets_calc')}</span>
-                          <Tooltip text={t('tooltip_zakat_net_assets')}>
+                          <InfoTooltip text={t('tooltip_zakat_net_assets')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-2xl font-bold text-green-600">
                           {formatCurrency(results.netAssets)} {t('som')}
@@ -725,9 +715,9 @@ const ZakatCalculatorPage = () => {
                         <div className="flex justify-between items-center mb-3">
                           <div className="flex items-center">
                             <span className="text-gray-700 font-medium">{t('zakat_calculation_2_5')}</span>
-                            <Tooltip text={t('tooltip_zakat_amount')}>
+                            <InfoTooltip text={t('tooltip_zakat_amount')}>
                               <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                            </Tooltip>
+                            </InfoTooltip>
                           </div>
                           <span className="text-3xl font-bold text-green-600">
                             {formatCurrency(results.zakatAmount)} {t('som')}

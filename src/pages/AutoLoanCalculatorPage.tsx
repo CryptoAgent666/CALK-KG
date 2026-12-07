@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import InfoTooltip from '../components/InfoTooltip';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Calculator, ArrowLeft, Info, Home, Printer, DollarSign, TrendingUp, Car, Building2 } from 'lucide-react';
@@ -221,17 +222,6 @@ const AutoLoanCalculatorPage = () => {
     return t('loan_offer_no_amount').replace('{range}', range);
   };
 
-  // Tooltip component
-  const Tooltip = ({ children, text }: { children: React.ReactNode; text: string }) => (
-    <div className="group relative inline-flex items-center">
-      {children}
-      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none w-max max-w-xs z-10">
-        {text}
-        <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
-      </div>
-    </div>
-  );
-
   // Расчет процентов для диаграммы
   const carVal = parseFloat(carPrice) || 0;
   const downPayment = parseFloat(downPaymentAmount) || 0;
@@ -327,9 +317,9 @@ const AutoLoanCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('car_price')}
                   </label>
-                  <Tooltip text={t('car_price_tooltip')}>
+                  <InfoTooltip text={t('car_price_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -346,9 +336,9 @@ const AutoLoanCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('down_payment')}
                   </label>
-                  <Tooltip text={t('down_payment_tooltip')}>
+                  <InfoTooltip text={t('down_payment_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
@@ -380,9 +370,9 @@ const AutoLoanCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('auto_loan_term')}
                   </label>
-                  <Tooltip text={t('auto_loan_term_tooltip')}>
+                  <InfoTooltip text={t('auto_loan_term_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <select
                   value={loanTermMonths}
@@ -401,9 +391,9 @@ const AutoLoanCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('auto_annual_rate')}
                   </label>
-                  <Tooltip text={t('auto_annual_rate_tooltip')}>
+                  <InfoTooltip text={t('auto_annual_rate_tooltip')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -528,9 +518,9 @@ const AutoLoanCalculatorPage = () => {
                       <div className="flex items-center justify-between">
                         <div className="flex items-center">
                           <span className="text-gray-700 font-medium">{t('auto_loan_amount_label')}:</span>
-                          <Tooltip text={t('auto_loan_amount_tooltip_short')}>
+                          <InfoTooltip text={t('auto_loan_amount_tooltip_short')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-blue-600 font-semibold">
                           {formatCurrency(results.loanAmount)} {t('som')}
@@ -542,9 +532,9 @@ const AutoLoanCalculatorPage = () => {
                       <div className="flex items-center justify-between">
                         <div className="flex items-center">
                           <span className="text-gray-700 font-medium">{t('auto_overpayment_label')}:</span>
-                          <Tooltip text={t('auto_overpayment_tooltip_short')}>
+                          <InfoTooltip text={t('auto_overpayment_tooltip_short')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-red-600 font-semibold">
                           {formatCurrency(results.overpayment)} {t('som')}
@@ -556,9 +546,9 @@ const AutoLoanCalculatorPage = () => {
                       <div className="flex items-center justify-between">
                         <div className="flex items-center">
                           <span className="text-gray-700 font-medium">{t('total_car_cost')}</span>
-                          <Tooltip text={t('total_car_cost_tooltip')}>
+                          <InfoTooltip text={t('total_car_cost_tooltip')}>
                             <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                          </Tooltip>
+                          </InfoTooltip>
                         </div>
                         <span className="text-amber-600 font-semibold">
                           {formatCurrency(results.totalCost)} {t('som')}

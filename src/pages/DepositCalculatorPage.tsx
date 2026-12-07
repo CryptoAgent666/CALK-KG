@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import InfoTooltip from '../components/InfoTooltip';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Calculator, ArrowLeft, Info, Home, Printer, DollarSign, TrendingUp, Banknote, Building2, Car } from 'lucide-react';
@@ -201,17 +202,6 @@ const DepositCalculatorPage = () => {
     window.print();
   };
 
-  // Tooltip component
-  const Tooltip = ({ children, text }: { children: React.ReactNode; text: string }) => (
-    <div className="group relative inline-flex items-center">
-      {children}
-      <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap z-10 max-w-xs">
-        {text}
-        <div className="absolute top-full left-1/2 transform -translate-x-1/2 border-4 border-transparent border-t-gray-800"></div>
-      </div>
-    </div>
-  );
-
   // Расчет процентов для диаграммы
   const principalPercentage = results.finalAmount > 0 ? (results.principal / results.finalAmount) * 100 : 0;
   const interestPercentage = 100 - principalPercentage;
@@ -309,9 +299,9 @@ const DepositCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('deposit_amount_label')}
                   </label>
-                  <Tooltip text={t('tooltip_deposit_amount')}>
+                  <InfoTooltip text={t('tooltip_deposit_amount')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -328,9 +318,9 @@ const DepositCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('deposit_currency_label')}
                   </label>
-                  <Tooltip text={t('tooltip_deposit_currency')}>
+                  <InfoTooltip text={t('tooltip_deposit_currency')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <select
                   value={currency}
@@ -351,9 +341,9 @@ const DepositCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('deposit_term_label')}
                   </label>
-                  <Tooltip text={t('tooltip_deposit_term')}>
+                  <InfoTooltip text={t('tooltip_deposit_term')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <select
                   value={termMonths}
@@ -372,9 +362,9 @@ const DepositCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('deposit_rate_label')}
                   </label>
-                  <Tooltip text={t('tooltip_deposit_rate')}>
+                  <InfoTooltip text={t('tooltip_deposit_rate')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <input
                   type="text"
@@ -391,9 +381,9 @@ const DepositCalculatorPage = () => {
                   <label className="block text-sm font-medium text-gray-700">
                     {t('deposit_interest_type_label')}
                   </label>
-                  <Tooltip text={t('tooltip_deposit_type')}>
+                  <InfoTooltip text={t('tooltip_deposit_type')}>
                     <Info className="h-4 w-4 text-gray-400 ml-2 cursor-help" />
-                  </Tooltip>
+                  </InfoTooltip>
                 </div>
                 <div className="space-y-3">
                   <label className="flex items-center space-x-3 cursor-pointer p-4 rounded-lg hover:bg-gray-50 transition-colors border border-gray-200">

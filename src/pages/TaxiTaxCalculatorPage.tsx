@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import InfoTooltip from '../components/InfoTooltip';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Calculator, ArrowLeft, Info, Home, Printer, Car, Smartphone, DollarSign, Clock, Receipt, Building2, CreditCard, Shield } from 'lucide-react';
@@ -104,16 +105,6 @@ const TaxiTaxCalculatorPage = () => {
   const handlePrint = () => {
     window.print();
   };
-
-  const Tooltip = ({ children, text }: { children: React.ReactNode; text: string }) => (
-    <div className="group relative inline-flex items-center">
-      {children}
-      <div className="absolute bottom-full left-1/2 z-10 mb-2 max-w-xs -translate-x-1/2 transform rounded-lg bg-gray-800 px-3 py-2 text-sm text-white opacity-0 transition-opacity duration-200 pointer-events-none group-hover:opacity-100 whitespace-nowrap">
-        {text}
-        <div className="absolute left-1/2 top-full -translate-x-1/2 transform border-4 border-transparent border-t-gray-800"></div>
-      </div>
-    </div>
-  );
 
   const currentMonth = formatVerifiedMonth(language, 'taxi-tax');
   const hasData = results.income > 0;
@@ -226,7 +217,7 @@ ${language === 'ky' ? 'Жалпы кармоо 2%:' : 'Итого удержан
           <div className="mb-10">
             <div className="mb-4 flex items-center">
               <label className="block text-lg font-semibold text-gray-700">{t('taxi_income_input')}</label>
-              <Tooltip
+              <InfoTooltip
                 text={
                   language === 'ky'
                     ? 'Агрегатор аркылуу өткөн айлык түшүмдү киргизиңиз. Калькулятор 1% киреше салыгын жана 1% соцтөгүмдү өзүнчө көрсөтөт.'
@@ -234,7 +225,7 @@ ${language === 'ky' ? 'Жалпы кармоо 2%:' : 'Итого удержан
                 }
               >
                 <Info className="ml-2 h-5 w-5 cursor-help text-gray-400" />
-              </Tooltip>
+              </InfoTooltip>
             </div>
             <input
               type="text"
