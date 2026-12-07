@@ -8621,7 +8621,8 @@
       "is_gov_regulated": false,
       "surfaces": [
         "src/data/autoLoanOffers.ts (AUTO_LOAN_OFFERS)",
-        "src/i18n/translations-ru.ts + translations-ky.ts + translations.ts: auto_loan_calc_description, auto_loan_feature_1 (диапазон 18,5–23%)"
+        "src/i18n/translations-ru.ts + translations-ky.ts + translations.ts: auto_loan_calc_description, auto_loan_feature_1 (диапазон 18,5–23%)",
+        "те же три файла: auto_loan_faq_a1 (взносы банков; Мбанк без взноса 19% против 17% при взносе от 30%, со страхованием), down_payment_tooltip и auto_loan_feature_2 (взнос обычно от 20–30%)"
       ],
       "last_updated": "2026-12-07",
       "source_hint": "market",
