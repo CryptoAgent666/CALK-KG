@@ -17,63 +17,25 @@ export interface CurrencyRates {
   date: string;
 }
 
-export interface HistoricalRate {
-  date: string;
-  rate: number;
-}
-
-export interface CurrencyHistory {
-  [currencyCode: string]: HistoricalRate[];
-}
-
-// Актуальные курсы на январь 2026 (обновляются вручную как fallback)
+// Запасные курсы НБКР на 07.12.2026 — показываются, только если API недоступен.
+// Дата фиксированная: страница выводит «курс на …», и подставлять сегодняшний день
+// к старым значениям нельзя. Истории курсов здесь нет: прежний график рисовал
+// случайный шум вокруг текущего курса и был убран.
 const defaultRates: CurrencyRates = {
-  USD: { code: 'USD', name: 'Доллар США', nameKy: 'АКШ доллары', rate: 87.25, nominal: 1 },
-  EUR: { code: 'EUR', name: 'Евро', nameKy: 'Евро', rate: 95.80, nominal: 1 },
-  RUB: { code: 'RUB', name: 'Российский рубль', nameKy: 'Орус рубли', rate: 0.91, nominal: 1 },
-  KZT: { code: 'KZT', name: 'Казахстанский тенге', nameKy: 'Казак теңгеси', rate: 0.18, nominal: 1 },
-  CNY: { code: 'CNY', name: 'Китайский юань', nameKy: 'Кытай юаны', rate: 12.05, nominal: 1 },
-  date: new Date().toISOString().split('T')[0]
+  USD: { code: 'USD', name: 'Доллар США', nameKy: 'АКШ доллары', rate: 87.45, nominal: 1 },
+  EUR: { code: 'EUR', name: 'Евро', nameKy: 'Евро', rate: 94.4679, nominal: 1 },
+  RUB: { code: 'RUB', name: 'Российский рубль', nameKy: 'Орус рубли', rate: 1.0549, nominal: 1 },
+  KZT: { code: 'KZT', name: 'Казахстанский тенге', nameKy: 'Казак теңгеси', rate: 0.1905, nominal: 1 },
+  CNY: { code: 'CNY', name: 'Китайский юань', nameKy: 'Кытай юаны', rate: 13.1118, nominal: 1 },
+  date: '2026-12-07'
 };
 
 /**
- * Хук для получения актуальных курсов валют из НБКР
- * Использует API: https://www.nbkr.kg/XML/daily.xml
- * 
- * В будущем можно подключить Supabase Edge Function для кэширования
+ * Хук для получения актуальных курсов валют НБКР (через функцию на Netlify,
+ * которая читает https://www.nbkr.kg/XML/daily.xml).
  */
-/**
- * Генерирует исторические данные для графика
- * В будущем можно заменить на реальные данные из API или Supabase
- */
-const generateHistoricalData = (currentRate: number, days: number): HistoricalRate[] => {
-  const data: HistoricalRate[] = [];
-  const today = new Date();
-  
-  for (let i = days - 1; i >= 0; i--) {
-    const date = new Date(today);
-    date.setDate(date.getDate() - i);
-    
-    // Симуляция колебаний курса (±2-3%)
-    const volatility = 0.025;
-    const randomChange = (Math.random() - 0.5) * 2 * volatility;
-    const rate = currentRate * (1 + randomChange);
-    
-    data.push({
-      date: date.toISOString().split('T')[0],
-      rate: parseFloat(rate.toFixed(4))
-    });
-  }
-  
-  // Последний день - текущий курс
-  data[data.length - 1].rate = currentRate;
-  
-  return data;
-};
-
 export const useCurrencyRates = () => {
   const [rates, setRates] = useState<CurrencyRates>(defaultRates);
-  const [history, setHistory] = useState<CurrencyHistory>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   // true — курсы получены от API НБКР; false — показаны встроенные запасные значения
@@ -88,11 +50,12 @@ export const useCurrencyRates = () => {
       setLoading(true);
       setError(null);
 
-      // Определяем URL API в зависимости от окружения
-      const primaryApiUrl = import.meta.env.PROD 
-        ? '/.netlify/functions/currency-rates'  // Production (Netlify)
-        : 'http://localhost:8888/.netlify/functions/currency-rates'; // Development (Netlify Dev)
+      // calk.kg не на Netlify: свой /.netlify/functions на проде всегда отдавал 404,
+      // поэтому в production сразу идём в функцию на Netlify.
       const netlifyFallbackUrl = 'https://magenta-axolotl-a06a72.netlify.app/.netlify/functions/currency-rates';
+      const primaryApiUrl = import.meta.env.PROD
+        ? netlifyFallbackUrl
+        : 'http://localhost:8888/.netlify/functions/currency-rates'; // Development (Netlify Dev)
       
       // Сначала пробуем через Netlify Function
       // Ответ обязан быть JSON с курсами: статический хостинг (и vite preview) на
@@ -158,39 +121,13 @@ export const useCurrencyRates = () => {
       
       setRates(updatedRates);
       setIsLive(!data.fallback);
-      
-      // Генерируем исторические данные для всех валют
-      const newHistory: CurrencyHistory = {};
-      (['USD', 'EUR', 'RUB', 'KZT', 'CNY'] as const).forEach(code => {
-        const rate = updatedRates[code];
-        if (rate) {
-          newHistory[code] = generateHistoricalData(rate.rate, 30);
-        }
-      });
-      setHistory(newHistory);
-      
     } catch (err) {
       console.error('Error fetching currency rates:', err);
-      // Не показываем ошибку пользователю, тихо используем актуальные fallback курсы
+      // Не показываем ошибку пользователю: остаются запасные курсы с их собственной датой
       setError(null);
-      
-      // Генерируем историю для дефолтных курсов
-      const defaultHistory: CurrencyHistory = {};
-      (['USD', 'EUR', 'RUB', 'KZT', 'CNY'] as const).forEach(code => {
-        const rate = defaultRates[code];
-        if (rate) {
-          defaultHistory[code] = generateHistoricalData(rate.rate, 30);
-        }
-      });
-      setHistory(defaultHistory);
     } finally {
       setLoading(false);
     }
-  };
-  
-  const getHistory = (currencyCode: string, days: 7 | 30 = 30): HistoricalRate[] => {
-    const fullHistory = history[currencyCode] || [];
-    return fullHistory.slice(-days);
   };
 
   const getKyrgyzName = (code: string): string => {
@@ -231,12 +168,10 @@ export const useCurrencyRates = () => {
 
   return {
     rates,
-    history,
     loading,
     error,
     isLive,
     convert,
-    getHistory,
     refresh: fetchRates
   };
 };

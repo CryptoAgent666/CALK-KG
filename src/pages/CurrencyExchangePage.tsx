@@ -1,22 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { ArrowDownUp, RefreshCw, TrendingUp, TrendingDown } from 'lucide-react';
+import { ArrowDownUp, RefreshCw } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useCurrencyRates } from '../hooks/useCurrencyRates';
 import HreflangTags from '../components/HreflangTags';
 import FAQSchema from '../components/FAQSchema';
-import CurrencyChart from '../components/CurrencyChart';
 
 const CurrencyExchangePage = () => {
   const { language, t } = useLanguage();
-  const { rates, loading, error, convert, getHistory, refresh } = useCurrencyRates();
+  const { rates, loading, error, convert, refresh } = useCurrencyRates();
   
   const [fromCurrency, setFromCurrency] = useState('USD');
   const [toCurrency, setToCurrency] = useState('KGS');
   const [fromAmount, setFromAmount] = useState('100');
   const [toAmount, setToAmount] = useState('');
-  const [chartPeriod, setChartPeriod] = useState<7 | 30>(30);
-  const [chartCurrency, setChartCurrency] = useState('USD');
 
   const currencies = [
     { code: 'KGS', name: 'Кыргызский сом', nameKy: 'Кыргыз сом', flag: '🇰🇬' },
@@ -241,70 +238,6 @@ const CurrencyExchangePage = () => {
                 );
               })}
             </div>
-          </div>
-
-          {/* Currency Chart */}
-          <div className="bg-white rounded-2xl shadow-xl p-8 mb-8">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-gray-900">
-                {t('currency_chart_title')}
-              </h2>
-              <div className="flex gap-2">
-                <button
-                  onClick={() => setChartPeriod(7)}
-                  className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                    chartPeriod === 7
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                  }`}
-                >
-                  {t('currency_chart_7days')}
-                </button>
-                <button
-                  onClick={() => setChartPeriod(30)}
-                  className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                    chartPeriod === 30
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                  }`}
-                >
-                  {t('currency_chart_30days')}
-                </button>
-              </div>
-            </div>
-
-            {/* Currency selector for chart */}
-            <div className="mb-6">
-              <label className="block text-sm font-medium text-gray-700 mb-2">
-                {t('currency_chart_select')}
-              </label>
-              <select
-                value={chartCurrency}
-                onChange={(e) => setChartCurrency(e.target.value)}
-                className="w-full md:w-64 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              >
-                {currencies.filter(c => c.code !== 'KGS').map((curr) => (
-                  <option key={curr.code} value={curr.code}>
-                    {curr.flag} {curr.code} - {language === 'ky' ? curr.nameKy : curr.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* Chart component */}
-            {!loading && (
-              <CurrencyChart
-                data={getHistory(chartCurrency, chartPeriod)}
-                currencyCode={chartCurrency}
-                color="#2563eb"
-              />
-            )}
-            
-            {loading && (
-              <div className="flex items-center justify-center py-12">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-              </div>
-            )}
           </div>
 
           {/* Educational Content */}

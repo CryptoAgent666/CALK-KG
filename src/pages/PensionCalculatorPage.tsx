@@ -817,6 +817,8 @@ const PensionCalculatorPage = () => {
                       {getTotalExperienceMonths() >= getMinRequiredMonths() ?
                         t('pension_base_part_desc') :
                         t('pension_base_part_no')
+                          .replace('{years}', String(getMinRequiredYears()))
+                          .replace('{year}', String(new Date().getFullYear()))
                       }
                     </p>
                   </div>

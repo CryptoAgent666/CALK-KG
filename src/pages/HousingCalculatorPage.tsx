@@ -772,7 +772,7 @@ ${t('water_calculated_on')}`}
                   <CreditCard className="h-5 w-5 text-green-600" />
                 </div>
                 <div>
-                  <div className="font-medium text-gray-900 group-hover:text-blue-600">{t('salary_calc_title')}</div>
+                  <div className="font-medium text-gray-900 group-hover:text-blue-600">{t('calculator_salary')}</div>
                   <div className="text-sm text-gray-500">{t('salary_calc_subtitle')}</div>
                 </div>
               </div>
