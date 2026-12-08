@@ -14,6 +14,7 @@ import {
   generateSoftwareApplicationSchema
 } from '../utils/schemaGenerator';
 import { formatVerifiedMonth } from '../utils/dateFormatter';
+import { formatNumber } from '../utils/localeFormat';
 import { useCurrencyRates } from '../hooks/useCurrencyRates';
 import {
   getCarDuty,
@@ -308,11 +309,11 @@ const CustomsCalculatorPage = () => {
   };
 
   const formatCurrency = (amount: number, currency = 'USD') => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'decimal',
+    // «25 000,00», как остальные суммы сайта (en-US давал «25,000.00»)
+    return formatNumber(amount, {
       minimumFractionDigits: currency === 'USD' ? 2 : 0,
       maximumFractionDigits: currency === 'USD' ? 2 : 0
-    }).format(amount);
+    });
   };
 
   const handleEngineVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {

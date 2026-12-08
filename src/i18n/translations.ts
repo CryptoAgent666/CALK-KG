@@ -1344,10 +1344,10 @@ export const translations = {
     customs_moto_tooltip: 'Для мотоциклов действуют упрощенные ставки',
     
     // Examples updated
-    customs_example_electric: 'Электромобиль 2022, $25,000',
-    customs_example_hybrid: 'Гибрид 2020, 1800см³, $18,000',
-    customs_example_truck: 'Грузовик 2018, 3.5т, $15,000',
-    customs_example_moto: 'Мотоцикл 2021, 750см³, $8,000',
+    customs_example_electric: 'Электромобиль 2022, $25 000',
+    customs_example_hybrid: 'Гибрид 2020, 1800см³, $18 000',
+    customs_example_truck: 'Грузовик 2018, 3.5т, $15 000',
+    customs_example_moto: 'Мотоцикл 2021, 750см³, $8 000',
     
     customs_tips_title: 'Полезные советы по растаможке',
     customs_tip_1: 'Проверяйте VIN-код перед покупкой — авто не должно быть в розыске или утиле',
@@ -8532,10 +8532,10 @@ export const translations = {
     customs_moto_tooltip: 'Мотоциклдер үчүн жөнөкөйлөтүлгөн ставкалар колдонулат',
     
     // Examples updated
-    customs_example_electric: 'Электр унаасы 2022, $25,000',
-    customs_example_hybrid: 'Гибрид унаасы 2020, 1800 см³, $18,000',
-    customs_example_truck: 'Жүк унаасы 2018, 3.5т, $15,000',
-    customs_example_moto: 'Мотоцикл 2021, 750см³, $8,000',
+    customs_example_electric: 'Электр унаасы 2022, $25 000',
+    customs_example_hybrid: 'Гибрид унаасы 2020, 1800 см³, $18 000',
+    customs_example_truck: 'Жүк унаасы 2018, 3.5т, $15 000',
+    customs_example_moto: 'Мотоцикл 2021, 750см³, $8 000',
     
     // Patent Calculator - Enhanced (NEW 2026)
     patent_comparison_mode: 'Салыштыруу режими',

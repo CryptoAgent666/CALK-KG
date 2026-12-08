@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { ArrowDownUp, RefreshCw } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useCurrencyRates } from '../hooks/useCurrencyRates';
+import { formatLongDate } from '../utils/localeFormat';
 import HreflangTags from '../components/HreflangTags';
 import FAQSchema from '../components/FAQSchema';
 
@@ -95,14 +96,7 @@ const CurrencyExchangePage = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <span className="text-sm text-blue-800">
-                  {t('currency_info_note')} {(() => {
-                    const d = new Date(rates.date);
-                    if (language === 'ky') {
-                      const months = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
-                      return `${d.getDate()}-${months[d.getMonth()]} ${d.getFullYear()}-жыл`;
-                    }
-                    return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
-                  })()}
+                  {t('currency_info_note')} {formatLongDate(rates.date, language)}
                 </span>
               </div>
             )}

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Sparkles, PlayCircle } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { formatTime } from '../utils/localeFormat';
 import {
   isAdFree,
   onAdFreeChange,
@@ -78,7 +79,7 @@ export function RemoveAdsButton() {
 
   const tempActive = tempAdFreeActive();
   const tempUntilLabel = tempActive
-    ? new Date(tempAdFreeUntil()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    ? formatTime(new Date(tempAdFreeUntil())) // не toLocaleTimeString([]): системная ky-KG → «02:05 PM»
     : '';
 
   return (

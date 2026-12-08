@@ -1,6 +1,7 @@
 import React from 'react';
 import { ShieldCheck, Calendar } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { formatLongDate } from '../utils/localeFormat';
 
 interface AuthorBylineProps {
   /** ISO date string, e.g. "2026-05-25" */
@@ -41,25 +42,8 @@ export const AuthorByline: React.FC<AuthorBylineProps> = ({
 
   const reviewerName = reviewedBy || labels.editorial;
 
-  // Kyrgyz month names (Chrome ICU has no ky-KG locale → falls back to English).
-  // Manual formatter ensures dates render in Kyrgyz on all platforms.
-  const KY_MONTHS = [
-    'январь', 'февраль', 'март', 'апрель', 'май', 'июнь',
-    'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'
-  ];
-
-  const formatDate = (dateStr: string) => {
-    const date = new Date(dateStr + 'T00:00:00');
-    if (language === 'ky') {
-      // Kyrgyz style: "23-март 2026-жыл"
-      return `${date.getDate()}-${KY_MONTHS[date.getMonth()]} ${date.getFullYear()}-жыл`;
-    }
-    return date.toLocaleDateString('ru-RU', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    });
-  };
+  // Не toLocaleDateString: в Chrome ky-KG → английский фолбэк, см. utils/localeFormat.
+  const formatDate = (dateStr: string) => formatLongDate(dateStr, language);
 
   return (
     <div

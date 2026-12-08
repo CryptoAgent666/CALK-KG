@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { formatLongDate } from '../utils/localeFormat';
 import AuthorByline from './AuthorByline';
 import GovSources from './GovSources';
 
@@ -37,23 +38,8 @@ export const CalculatorArticle: React.FC<CalculatorArticleProps> = ({
 }) => {
   const { language, t } = useLanguage();
 
-  // Kyrgyz month names — manual formatter (Chrome ICU has no ky-KG locale).
-  const KY_MONTHS = [
-    'январь', 'февраль', 'март', 'апрель', 'май', 'июнь',
-    'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'
-  ];
-
-  const formatDate = (dateStr: string) => {
-    const date = new Date(dateStr + 'T00:00:00');
-    if (language === 'ky') {
-      return `${date.getDate()}-${KY_MONTHS[date.getMonth()]} ${date.getFullYear()}-жыл`;
-    }
-    return date.toLocaleDateString('ru-RU', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    });
-  };
+  // Не toLocaleDateString: в Chrome ky-KG → английский фолбэк, см. utils/localeFormat.
+  const formatDate = (dateStr: string) => formatLongDate(dateStr, language);
 
   const updatedLabel = updatedLabelKey ? t(updatedLabelKey) : (language === 'ky' ? 'Жаңыртылды' : 'Обновлено');
 
