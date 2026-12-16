@@ -122,6 +122,11 @@
         "date": "2026-10-30",
         "summary": "Реестр НБКР: из калькулятора переводов убраны Contact, Золотая Корона/Koronapay, Migom; запись тарифов переведена в uncertain, note переписан в UTF-8. tariff_heating сведён с кодом (1560 → 1950).",
         "source": "https://www.nbkr.kg/index1.jsp?item=2665&lang=RUS"
+      },
+      {
+        "date": "2026-12-16",
+        "summary": "Таможня: электромобиль моложе 5 лет — НДС 0 (НК ст.297 ч.1 п.17); новая запись customs_vat_electric_ev, FAQ a7 «НДС платится в любом случае» исправлен RU/KY/мастер, пример «2022, $25 000» теперь $3 850 вместо $7 300.",
+        "source": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=57656&lang=ru-ru"
       }
     ],
     "surfaces_legend": {
@@ -886,11 +891,38 @@
       "source_hint": "customs.gov.kg / salyk.kg",
       "conflict": false,
       "status": "current",
-      "notes": "vat = (value + duty + excise) * 0.12. База НДС при импорте — таможенная стоимость + пошлина + акциз; таможенный сбор за оформление в базу НЕ входит (НК КР ст.310; исправлено 2026-09-28, прежде сбор ошибочно включался).",
+      "notes": "vat = (value + duty + excise) * 0.12. База НДС при импорте — таможенная стоимость + пошлина + акциз; таможенный сбор за оформление в базу НЕ входит (НК КР ст.310; исправлено 2026-09-28, прежде сбор ошибочно включался). Исключение: электромобили моложе 5 лет — НДС 0, отдельная запись customs_vat_electric_ev (с 16.12.2026).",
       "official_value": "12",
       "source_url": "https://economist.kg/transport/2025/04/03/v-kyrghyzstanie-podorozhala-rastamozhka-avtomobiliei-otviet-tamozhiennoi-sluzhby/",
       "which_surface_correct": "na",
       "verify_note": "Import VAT (НДС) = 12%, confirmed by Kyrgyz Customs Service and standard KR VAT rate. Matches input 12%. (Note KZ raised VAT to 16% in 2026 — KG remains 12%.) | Ре-верифицировано 2026-07-08 (сессия 06-30…07-08): значение подтверждено, без изменений. Монитор ре-флагал по смене хеша источника."
+    },
+    {
+      "id": "customs-calculator__customs_vat_electric_ev",
+      "calculator": "customs-calculator",
+      "key": "customs_vat_electric_ev",
+      "value": "0",
+      "unit": "percent",
+      "law": "НК КР ст.297 ч.1 п.17 (ред. 06.08.2026): импорт ТС ТН ВЭД 8702 40 / 8703 80 / 8901 10, движимых только электродвигателем, с годом выпуска до 5 лет, освобождён от НДС. Бессрочно; от квоты ЕЭК №111 не зависит",
+      "theme": "customs",
+      "is_gov_regulated": true,
+      "surfaces": [
+        "src/pages/CustomsCalculatorPage.tsx:EV_VAT_EXEMPT_MAX_AGE",
+        "src/components/CustomsRateTable.tsx (нота под таблицей)",
+        "translations-ru.ts:customs_faq_a7,customs_vat_tooltip,customs_component_vat,customs_ev_vat_*",
+        "translations-ky.ts:customs_faq_a7,customs_vat_tooltip,customs_component_vat,customs_ev_vat_*"
+      ],
+      "last_updated": "2026-12-16",
+      "source_hint": "cbd.minjust НК КР ст.297; customs.gov.kg (новость о Tesla Cybertruck 10.06.2025)",
+      "conflict": false,
+      "status": "current",
+      "notes": "Возраст по году выпуска (текущий год − год выпуска): ≤4 — НДС 0; ровно 5 — считаем с НДС и показываем оговорку (решает месяц выпуска на дату декларирования); ≥6 — НДС 12%. Гибриды (8703 40–70) льготу не получают; последовательные гибриды (8703 80 000 5) по тексту закона подпадают — в FAQ сказано выбирать их как электромобиль. Калькулятор ГТС на customs.gov.kg 16.12.2026 давал 0 пошлины и 0 НДС для электромобиля любого года (2012 тоже) — не ориентир. Перечня Кабмина по ч.2 ст.297 для п.17 нет (ПКМ №131 ред. 22.10.2025 электромобилей не содержит): коды заданы в самом НК, ГТС льготу применяет.",
+      "official_value": "0",
+      "source_url": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=57656&lang=ru-ru",
+      "which_surface_correct": "na",
+      "verify_note": "VERIFIED 2026-12-16 по первоисточнику: НК КР ред. 06.08.2026 (cbd.minjust GetEdition 57656, текст на кыргызском), 297-берене 1-бөлүк 17-пункт — «870240, 870380 жана 890110 товардык позицияларында … электр кыймылдаткычы менен гана кыймылга келтирилүүчү, чыгарылган жылы 5 жылга чейинки … транспорт каражаттары» освобождены от КНС; ч.2 — «по перечню Кабмина», но в ПКМ №131 (ред. 22.10.2025) EV нет. Практика ГТС: новость 10.06.2025 о Tesla Cybertruck — 8704 не получает «льготы по уплате НДС (пункт 17, статьи 297 НК КР)», т.е. для 8703 льгота применяется. Повод: внешнее замечание 16.12.2026 (пример «электромобиль 2022, $25 000» начислял НДС $3 450; FAQ «НДС 12% платится в любом случае»). ⚠️ WATCH: закон о поправках в НК (принят ЖК 28.10.2026 в 3-м чтении, ждёт подписи) ограничивает до 01.01.2032 льготу по ПОСТАВКЕ электромобилей (ст.291, news.kg 30.10.2026); затронет ли импорт (ст.297 п.17) — проверить после подписания.",
+      "verified_date": "2026-12-16",
+      "verify_confidence": "high"
     },
     {
       "id": "deposit-calculator__deposit_guarantee_max",

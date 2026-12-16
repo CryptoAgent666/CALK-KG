@@ -39,6 +39,7 @@ interface CustomsResults {
   vat: number;
   totalCost: number;
   benefitAmount?: number; // Сумма льготы для EV/Hybrid
+  vatExempt?: boolean; // электромобиль моложе 5 лет — НДС 0 (НК ст.297 ч.1 п.17)
   dutyRule?: DutyRule; // правило ЕТТ для гибрида/грузового — для пояснения под суммой
 }
 
@@ -58,6 +59,19 @@ interface AdditionalCosts {
 // ⚠️ Льгота действует только по 31.12.2026 — решения на 2027 год пока нет.
 const EV_DUTY_FREE_QUOTA_LEFT = false;
 const EV_STANDARD_DUTY_RATE = 0.15;
+
+// НДС при ввозе электромобиля — отдельная льгота, от квоты ЕЭК не зависит.
+// НК КР ст.297 ч.1 п.17 (ред. 06.08.2026, cbd.minjust editionId 57656): от НДС освобождён импорт
+// ТС с кодами ТН ВЭД 8702 40 / 8703 80 / 8901 10, которые движутся только от электромотора,
+// с годом выпуска «до 5 лет». ГТС применяет её к легковым M1 (новость о Tesla Cybertruck
+// 10.06.2025: пикап 8704 льготу НДС «пункт 17, статьи 297» не получил). Сверено 16.12.2026.
+// Возраст считаем как и для пошлины — по году выпуска. Разница ≤ 4 — машине точно меньше
+// 5 полных лет; при разнице 5 всё решает месяц выпуска, поэтому считаем с НДС и пишем об этом.
+// Калькулятор ГТС тут не ориентир: 16.12.2026 он давал пошлину 0 и НДС 0 даже машине 2012 года.
+const EV_VAT_EXEMPT_MAX_AGE = 4;
+
+// Возраст по году выпуска — так же считает ГТС для ставок ЕТТ (см. customsEtt.ts).
+const getAge = (carYear: number) => new Date().getFullYear() - carYear;
 
 // Курс EUR/USD для специфических ставок ЕТТ (€ за 1 см³). Берётся живой курс НБКР из
 // useCurrencyRates; это запасное значение — НБКР 05.10.2026: 98,0446 / 87,45.
@@ -186,7 +200,7 @@ const CustomsCalculatorPage = () => {
 
     // 2. Таможенная пошлина. Гибриды и грузовые — по ЕТТ ЕАЭС: процент, процент с
     // минимумом в евро за 1 см³ или (старше 7 лет) только евро за 1 см³.
-    const age = new Date().getFullYear() - carYear;
+    const age = getAge(carYear);
     const dutyRule =
       type === 'passenger' ? getCarDuty(age, volume, carFuel)
       : type === 'hybrid' ? getHybridDuty(age, volume, hybridKind)
@@ -200,8 +214,10 @@ const CustomsCalculatorPage = () => {
     // 4. НДС 12%: база = таможенная стоимость + пошлина + акциз (НК КР ст.310).
     // Таможенный сбор в базу НДС не входит — это плата за таможенные операции
     // (ТК ЕАЭС ст.46–47), а не пошлина и не налог. Сверено 2026-09-28.
+    // Электромобиль моложе 5 лет — НДС 0 (см. EV_VAT_EXEMPT_MAX_AGE).
     const taxBase = value + customsDuty + exciseTax;
-    const vat = taxBase * 0.12;
+    const vatExempt = type === 'electric' && age <= EV_VAT_EXEMPT_MAX_AGE;
+    const vat = vatExempt ? 0 : taxBase * 0.12;
 
     // 5. Итоговая сумма
     const totalCost = customsFee + customsDuty + exciseTax + vat;
@@ -211,6 +227,10 @@ const CustomsCalculatorPage = () => {
     if (type === 'electric' && EV_DUTY_FREE_QUOTA_LEFT) {
       // Для электромобилей в пределах квоты: экономия на пошлине 15%
       benefitAmount = value * EV_STANDARD_DUTY_RATE;
+    }
+    if (vatExempt) {
+      // Экономия на НДС 12% с базы «стоимость + пошлина»
+      benefitAmount += taxBase * 0.12;
     }
     // Параллельные/смешанные гибриды льготы НЕ имеют (платят полную ставку 15%/20%).
     // 0% — только чистые EV и последовательные гибриды (отдельная льгота ЕЭК).
@@ -223,6 +243,7 @@ const CustomsCalculatorPage = () => {
       vat,
       totalCost,
       benefitAmount,
+      vatExempt,
       dutyRule
     };
   };
@@ -482,6 +503,9 @@ const CustomsCalculatorPage = () => {
                     <p className="text-xs text-green-700 mt-1">
                       {t('customs_ev_benefit_text')}
                     </p>
+                    <p className="text-xs text-green-700 mt-1">
+                      {t('customs_ev_vat_info')}
+                    </p>
                   </div>
                 )}
                 {vehicleType === 'electric' && !EV_DUTY_FREE_QUOTA_LEFT && (
@@ -491,6 +515,9 @@ const CustomsCalculatorPage = () => {
                     </p>
                     <p className="text-xs text-amber-800 mt-1">
                       {t('customs_ev_quota_over_text')}
+                    </p>
+                    <p className="text-xs text-amber-800 mt-1">
+                      {t('customs_ev_vat_info')}
                     </p>
                   </div>
                 )}
@@ -877,6 +904,15 @@ ${t('calculated_on_calk')}`}
                       <div className="text-sm text-gray-500 mt-1">
                         {t('customs_vat_base')}: ${formatCurrency(results.customsStoicostValue + results.customsDuty + results.exciseTax)}
                       </div>
+                      {vehicleType === 'electric' && (
+                        results.vatExempt ? (
+                          <div className="text-sm text-green-700 mt-1">{t('customs_ev_vat_exempt_line')}</div>
+                        ) : getAge(parseInt(year) || 0) === EV_VAT_EXEMPT_MAX_AGE + 1 ? (
+                          <div className="text-sm text-gray-600 mt-1">{t('customs_ev_vat_age_edge')}</div>
+                        ) : (
+                          <div className="text-sm text-gray-600 mt-1">{t('customs_ev_vat_too_old')}</div>
+                        )
+                      )}
                     </div>
                   </div>
 
@@ -885,13 +921,18 @@ ${t('calculated_on_calk')}`}
                     <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl p-6 text-white">
                       <div className="text-center">
                         <div className="text-green-100 mb-1">
-                          {vehicleType === 'electric' ? '⚡ ' + t('customs_ev_benefit_title') : '🔋 ' + t('customs_hybrid_benefit_text').split(':')[0]}
+                          {vehicleType === 'electric' ? t('customs_ev_benefit_title') : t('customs_hybrid_benefit_text').split(':')[0]}
                         </div>
                         <p className="text-3xl font-bold">
                           ${formatCurrency(results.benefitAmount ?? 0)}
                         </p>
                         <p className="text-sm text-green-100 mt-2">
-                          {t('customs_customs_payments')} {vehicleType === 'electric' ? '(0%)' : '(10%)'}
+                          {vehicleType === 'electric'
+                            ? [
+                                EV_DUTY_FREE_QUOTA_LEFT ? `${t('customs_customs_payments')} (0%)` : '',
+                                results.vatExempt ? t('customs_ev_vat_benefit_note') : '',
+                              ].filter(Boolean).join(' · ')
+                            : `${t('customs_customs_payments')} (10%)`}
                         </p>
                       </div>
                     </div>
