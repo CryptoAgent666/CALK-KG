@@ -22,7 +22,7 @@
 /** Ключ = маршрут калькулятора, значение = месяц последней сверки, YYYY-MM. */
 export const DATA_VERIFIED: Record<string, string> = {
   alimony: '2026-08',
-  customs: '2026-08',
+  customs: '2026-12',
   electricity: '2026-08',
   'family-benefit': '2026-08',
   gas: '2026-08',
