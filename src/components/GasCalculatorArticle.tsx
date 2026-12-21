@@ -1,9 +1,10 @@
 import React from 'react';
 import { CalculatorArticle, ArticleSection, ArticleSubsection, FAQItem } from './CalculatorArticle';
 import { useLanguage } from '../contexts/LanguageContext';
+import { formatVerifiedMonth } from '../utils/dateFormatter';
 
 export const GasCalculatorArticle: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
   <CalculatorArticle lastUpdated="2026-09-28" slug="gas">
     <ArticleSection title={t('gas_article_what_title')}>
@@ -157,7 +158,7 @@ export const GasCalculatorArticle: React.FC = () => {
     </ArticleSection>
 
     <div className="mt-8 p-6 bg-gradient-to-r from-red-50 to-red-100 rounded-lg border border-red-200">
-      <p className="text-sm text-gray-600 mb-2">{t('gas_sources_label')}</p>
+      <p className="text-sm text-gray-600 mb-2">{t('gas_sources_label').replace('{month}', formatVerifiedMonth(language, 'gas'))}</p>
     </div>
   </CalculatorArticle>
   );

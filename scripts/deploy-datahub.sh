@@ -14,6 +14,7 @@ cd "$(dirname "$0")/.."
 [ -f dist/index.html ] || { echo "❌ Нет dist/index.html — сначала: npm run build"; exit 1; }
 node scripts/check-stale-values.mjs || { echo "деплой остановлен: устаревшие значения в прозе"; exit 1; }
 node scripts/check-ledger-consistency.mjs || { echo "деплой остановлен: реестр рассогласован"; exit 1; }
+node scripts/check-data-freshness.mjs || { echo "деплой остановлен: плашка «Данные актуальны» расходится с реестром"; exit 1; }
 
 HOST="${DATAHUB_SSH:-konstantin@15.235.166.95}"
 DEST="/opt/data_hub/calc-web/sites/calk.kg/"

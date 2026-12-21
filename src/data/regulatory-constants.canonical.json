@@ -127,6 +127,10 @@
         "date": "2026-12-16",
         "summary": "Таможня: электромобиль моложе 5 лет — НДС 0 (НК ст.297 ч.1 п.17); новая запись customs_vat_electric_ev, FAQ a7 «НДС платится в любом случае» исправлен RU/KY/мастер, пример «2022, $25 000» теперь $3 850 вместо $7 300.",
         "source": "https://cbd.minjust.gov.kg/api/v1/GetEdition?editionId=57656&lang=ru-ru"
+      },
+      {
+        "date": "2026-12-21",
+        "summary": "Плашка «Данные актуальны на …» (src/data/dataFreshness.ts) теперь по verified_date подтверждающих сверок, гард scripts/check-data-freshness.mjs. Четыре тарифа housing-calculator (газ, отопление, вода, электричество) → removed: их проза жила в удалённой 28.09.2026 статье, на странице калькулятора жилья их нет; живые копии — в профильных калькуляторах. Значения на сайте не менялись."
       }
     ],
     "surfaces_legend": {
@@ -2308,16 +2312,16 @@
       "surfaces": [
         "src/i18n/translations-ru.ts:6030"
       ],
-      "last_updated": "2026-08-02",
+      "last_updated": "2026-12-21",
       "source_hint": "gov.kg / Северэлектро",
       "conflict": false,
-      "status": "current",
+      "status": "removed",
       "notes": "PROSE only (housing_tariff_electricity). State-regulated tiered electricity tariff Bishkek, range by consumption volume. Not used in compute. Source cited: Северэлектро, актуально на январь 2026.",
       "official_value": "1.64/2.94 (порог 700)",
       "source_url": "https://www.tazabek.kg/news:2460545",
       "which_surface_correct": "prose",
       "verify_note": "Синк 2026-08-02 с electricity-калькулятором (приказ ДРТЭК №103 от 24.04.2026, сверен вербатим): 1,64 до 700 кВт·ч, далее 2,94.",
-      "fix_note": "fixed 2026-06-17 pilot (working tree, not deployed)",
+      "fix_note": "fixed 2026-06-17 pilot (working tree, not deployed) | removed 2026-12-21: на странице калькулятора жилья этого тарифа нет — ключ housing_tariff_* жил только в статье HousingCalculatorArticle (удалена 28.09.2026, см. article_utilities_example_2room) и остался лишь в translations.ts. Живое значение и его сверки — в electricity-calculator. Запись числилась current и тянула дату плашки «Данные актуальны» калькулятора жилья (он считает только цены за м²).",
       "verified_date": "2026-08-02",
       "verify_confidence": "high"
     },
@@ -2333,16 +2337,16 @@
       "surfaces": [
         "src/i18n/translations-ru.ts:6033"
       ],
-      "last_updated": "2026-08-03",
+      "last_updated": "2026-12-21",
       "source_hint": "Газпром Кыргызстан",
       "conflict": false,
-      "status": "current",
+      "status": "removed",
       "notes": "PROSE only (housing_tariff_gas). Regulated natural gas tariff Bishkek. Source cited январь 2026.",
       "official_value": "25.6418",
       "source_url": "https://api.gazprom.kg/api/v1/gazprom-app/content/tariff",
       "which_surface_correct": "prose",
       "verify_note": "APPLIED 2026-08-03: тариф обновлён с 22,7041 (май 2025) до 25,6418 сом/м³ для населения и с 24,2504 до 27,6653 (юрлица, без налогов). ПРОВЕРЕНО ЛИЧНО, три независимых шага: (1) приказ ДТЭК №113 от 24.07.2024 прочитан вербатим (PDF с regultek.gov.kg) — база 21 485,39 сом за 1000 м³ без налогов при курсе 84,60, п.3 обязывает «Газпром Кыргызстан» ЕЖЕМЕСЯЧНО пересчитывать тариф в части покупной стоимости и нормативных потерь по курсу НБКР на первый день месяца; (2) курс НБКР на 01.08.2026 = 87,4500 сверен по nbkr.kg/XML/daily.xml — совпадает с exchangeRate в API; (3) api.gazprom.kg/api/v1/gazprom-app/content/tariff (бэкенд поставщика) отдаёт fizValue=25.6418, ulValue=27.6653, created=04.08.2026. Контроль сходимости: полная индексация базы по курсу даёт 25,87 с налогами — API-значение 25,6418 закономерно ниже, т.к. по курсу индексируется только покупная часть, а не весь тариф. ⚠️ ВАЖНО ДЛЯ МОНИТОРИНГА: значение меняется КАЖДЫЙ МЕСЯЦ. Сайт gazprom.kg для сверки НЕПРИГОДЕН — его страница тарифов захардкожена в JS-бандле и с мая 2025 показывает старые цифры. Единственный живой источник — API (заголовки api-token + Lang). Домен kyrgyzstan.gazprom.ru мёртв. Вторичного подтверждения в СМИ нет: помесячные тарифы перестали освещать после мая 2025. | RECHECK 2026-09-01 (плановая ежемесячная сверка): курс НБКР на 01.09.2026 = 87,45 (daily.xml, Date=\"01.09.2026\") — идентичен августовскому, по которому считали. API поставщика api.gazprom.kg/api/v1/gazprom-app/content/tariff отдаёт ту же запись id=88, created 04.08.2026: fizValue 25.6418, ulValue 27.6653, exchangeRate 87.45. Тариф НЕ изменился, правок в коде не требуется. | RECHECK 2026-09-29 (ложный алерт монитора 28.09): api.gazprom.kg отдаёт ту же запись id=88 (created 04.08.2026, fizValue 25.6418, exchangeRate 87.45); курс НБКР 29.09.2026 = 87,4485. Алерт был по мёртвому kyrgyzstan.gazprom.ru: хешировалась JSON-ошибка r.jina.ai — источник снят с хеш-наблюдения. Следующий перерасчёт — по курсу на 01.10.2026. | RECHECK 2026-11-01 (плановая ежемесячная сверка): курс НБКР на 01.11.2026 = 87,4487 (daily.xml, Date=\"01.11.2026\"). API поставщика отдаёт ту же запись id=88, created 04.08.2026: fizValue 25.6418, ulValue 27.6653, exchangeRate 87.45. Расхождение курса 0,0013 сом не даёт сдвига в значимых знаках. Тариф НЕ изменился, правок в коде не требуется. | RECHECK 2026-12-01 (плановая ежемесячная сверка): курс НБКР на 01.12.2026 = 87,4500 (daily.xml, Date=\"01.12.2026\") — совпадает с exchangeRate 87.45, по которому считан действующий тариф. API поставщика api.gazprom.kg/api/v1/gazprom-app/content/tariff отдаёт ту же запись id=88, created 04.08.2026: fizValue 25.6418, ulValue 27.6653 (НДС 12% + НСП 4% сверху). Тариф НЕ изменился, правок в коде не требуется.",
-      "fix_note": "fixed 2026-06-17 pilot (working tree, not deployed)",
+      "fix_note": "fixed 2026-06-17 pilot (working tree, not deployed) | removed 2026-12-21: на странице калькулятора жилья этого тарифа нет — ключ housing_tariff_* жил только в статье HousingCalculatorArticle (удалена 28.09.2026, см. article_utilities_example_2room) и остался лишь в translations.ts. Живое значение и его сверки — в gas-calculator. Запись числилась current и тянула дату плашки «Данные актуальны» калькулятора жилья (он считает только цены за м²).",
       "verified_date": "2026-12-08",
       "verify_confidence": "high",
       "changes_next_fy": "ЕЖЕМЕСЯЧНО — перерасчёт по курсу НБКР на 1-е число месяца (Tier-1 мониторинг: api.gazprom.kg)"
@@ -2360,16 +2364,16 @@
         "src/i18n/translations.ts:6967",
         "src/i18n/translations.ts:15454"
       ],
-      "last_updated": "2026-10-30",
+      "last_updated": "2026-12-21",
       "source_hint": "Бишкектеплосеть",
       "conflict": false,
-      "status": "current",
+      "status": "removed",
       "notes": "Проза housing_tariff_heating = 1 950 сом/Гкал, ключ остался только в translations.ts (в рантайме не импортируется, в активных файлах RU/KY и на странице жилья его нет). Рабочее значение: HEAT_TARIFF_SOCIAL в HeatingCalculatorPage.tsx.",
       "official_value": "1950",
       "source_url": "https://www.bishkek.gov.kg/ru/tariffs/2",
       "which_surface_correct": "compute",
       "verify_note": "Сверено 30.10.2026 по официальной странице https://www.bishkek.gov.kg/ru/tariffs/2 (МП «Бишкектеплосеть», приказ №42 от 10.03.2026, с 01.03.2026): население до 80 м² = 1950,00 сом/Гкал; свыше нормы и прочие потребители = 5998,17 (без налогов). 1560 — тариф, действовавший до 01.06.2025 (приказ №85, см. запись heating_tariff_per_gcal_bishkek_social); реестр здесь отставал от кода.",
-      "fix_note": "fixed 2026-10-30: реестр сведён с кодом, 1560 → 1950. Значения на сайте не менялись.",
+      "fix_note": "fixed 2026-10-30: реестр сведён с кодом, 1560 → 1950. Значения на сайте не менялись. | removed 2026-12-21: на странице калькулятора жилья этого тарифа нет — ключ housing_tariff_* жил только в статье HousingCalculatorArticle (удалена 28.09.2026, см. article_utilities_example_2room) и остался лишь в translations.ts. Живое значение и его сверки — в heating-calculator. Запись числилась current и тянула дату плашки «Данные актуальны» калькулятора жилья (он считает только цены за м²).",
       "verified_date": "2026-10-30",
       "official_checked": "2026-10-30",
       "official_source": "https://www.bishkek.gov.kg/ru/tariffs/2",
@@ -2387,16 +2391,16 @@
       "surfaces": [
         "src/i18n/translations-ru.ts:6031"
       ],
-      "last_updated": "2026-08-02",
+      "last_updated": "2026-12-21",
       "source_hint": "Бишкекводоканал",
       "conflict": false,
-      "status": "current",
+      "status": "removed",
       "notes": "PROSE only (housing_tariff_water). State-regulated cold water + sewerage tariff Bishkek. Source: Бишкекводоканал, январь 2026.",
       "official_value": "22.53 (15.73 вода + 6.80 канализация)",
       "source_url": "https://kaktus.media/doc/544835_v_bishkeke_vnov_podorojaut_pitevaia_voda_i_kanalizaciia.html",
       "which_surface_correct": "prose",
       "verify_note": "Синк 2026-08-02: вода Бишкека по пост. БГК №101 от 30.06.2026 — 15,73+6,80=22,53 сом/м³ (проза housing_tariff_water уже обновлена ранее).",
-      "fix_note": "fixed 2026-06-17 pilot (working tree, not deployed)",
+      "fix_note": "fixed 2026-06-17 pilot (working tree, not deployed) | removed 2026-12-21: на странице калькулятора жилья этого тарифа нет — ключ housing_tariff_* жил только в статье HousingCalculatorArticle (удалена 28.09.2026, см. article_utilities_example_2room) и остался лишь в translations.ts. Живое значение и его сверки — в water-calculator. Запись числилась current и тянула дату плашки «Данные актуальны» калькулятора жилья (он считает только цены за м²).",
       "verified_date": "2026-08-02",
       "verify_confidence": "high"
     },

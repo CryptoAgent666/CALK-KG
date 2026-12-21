@@ -16,6 +16,11 @@ node "$(dirname "$0")/check-stale-values.mjs" || { echo "деплой остан
 # а не мы. Теперь ловится до выкладки.
 node "$(dirname "$0")/check-ledger-consistency.mjs" || { echo "деплой остановлен: реестр рассогласован"; exit 1; }
 
+# Гард плашки «Данные актуальны на …»: месяц в src/data/dataFreshness.ts не
+# отстаёт от подтверждающих сверок реестра и не обгоняет его (21.12.2026: газ,
+# алименты и пособия показывали «август» при сверках по октябрь–декабрь).
+node "$(dirname "$0")/check-data-freshness.mjs" || { echo "деплой остановлен: плашка «Данные актуальны» расходится с реестром"; exit 1; }
+
 ENV_FILE="scripts/deploy.env"
 [ -f "$ENV_FILE" ] || { echo "❌ Нет $ENV_FILE. Скопируй scripts/deploy.env.example → scripts/deploy.env и заполни."; exit 1; }
 set -a; # shellcheck disable=SC1090

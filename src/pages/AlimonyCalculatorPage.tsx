@@ -215,6 +215,8 @@ const AlimonyCalculatorPage = () => {
   };
 
   const currentMonth = formatVerifiedMonth(language, 'alimony');
+  // Справка по средним зарплатам сверяется отдельно от ст.86 СК — своя дата.
+  const salariesMonth = formatVerifiedMonth(language, 'alimony-salaries');
 
   // Получение ставки для текущего количества детей
   const currentRateInfo = ALIMONY_RATES[childrenCount > 3 ? 3 : childrenCount as keyof typeof ALIMONY_RATES];
@@ -848,7 +850,7 @@ ${t('calculated_on_site')} Calk.KG`}
 
           {/* Regional Salary Data Reference */}
           <div className="bg-white rounded-xl shadow-sm p-8 print:break-inside-avoid">
-            <h3 className="font-medium text-gray-900 mb-6">{t('alimony_regional_salary_reference')} ({currentMonth.split(' ')[1]}{language === 'ky' ? '-жыл' : ' г.'})</h3>
+            <h3 className="font-medium text-gray-900 mb-6">{t('alimony_regional_salary_reference')} ({salariesMonth.split(' ')[1]}{language === 'ky' ? '-жыл' : ' г.'})</h3>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {Object.entries(REGIONAL_AVERAGE_SALARY)
@@ -879,7 +881,7 @@ ${t('calculated_on_site')} Calk.KG`}
 
             <div className="mt-6 text-xs text-gray-500">
               <p>
-                {t('alimony_salary_disclaimer')} {currentMonth}.
+                {t('alimony_salary_disclaimer')} {salariesMonth}.
               </p>
             </div>
           </div>
