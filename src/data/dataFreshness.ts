@@ -51,7 +51,7 @@ export const DATA_VERIFIED: Record<string, string> = {
   heating: '2026-11',
   scholarship: '2026-11',
   'taxi-tax': '2026-08',
-  zakat: '2026-11',
+  zakat: '2026-12',
   patent: '2026-11',
   passport: '2026-07', // 29.08 — burndown «подтвердить не удалось», не сверка
   'traffic-fines': '2026-10',
