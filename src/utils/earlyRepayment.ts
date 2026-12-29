@@ -32,9 +32,11 @@ export const annuityPayment = (principal: number, monthlyRate: number, months: n
   return (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
 };
 
+export const MAX_TERM_MONTHS = 600; // 50 лет: дальше расчёт по месяцам вешал страницу
+
 export const calculateEarlyRepayment = (input: EarlyRepaymentInput): EarlyRepaymentResult | null => {
   const { principal, annualRatePercent, termMonths } = input;
-  if (!(principal > 0) || !(termMonths >= 1) || annualRatePercent < 0) return null;
+  if (!(principal > 0) || !(termMonths >= 1) || termMonths > MAX_TERM_MONTHS || annualRatePercent < 0) return null;
   const i = annualRatePercent / 100 / 12;
   const payment = annuityPayment(principal, i, termMonths);
   const afterPayment = Math.min(Math.max(0, Math.floor(input.afterPayment)), termMonths - 1);

@@ -5,11 +5,15 @@ import { HelmetProvider } from 'react-helmet-async';
 import { LanguageProvider } from './contexts/LanguageContext';
 import App from './App.tsx';
 import { initWebAds } from './lib/webAds';
+import { protectDom } from './lib/domGuard';
 import { initWebAnalytics } from './lib/webAnalytics';
 import { initNativeAds } from './lib/admob';
 import { initNativeUI } from './lib/nativeUI';
 import { initPurchases } from './lib/purchases';
 import './index.css';
+
+// До первого рендера: рекламные ссылки в тексте не должны ронять React
+protectDom();
 
 const container = document.getElementById('root')!;
 
