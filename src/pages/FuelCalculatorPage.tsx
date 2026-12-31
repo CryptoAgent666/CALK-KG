@@ -56,8 +56,10 @@ const FuelCalculatorPage = () => {
     const dist = parseFloat(distance);
     const monthly = parseFloat(monthlyKm);
     
-    if (isNaN(dist) || dist <= 0) {
+    // Стёртый «Свой расход» — это NaN: без расхода считать нечего, как и без расстояния
+    if (!(dist > 0) || !(consumption > 0)) {
       setResults(null);
+      setResults2(null);
       return;
     }
     
@@ -75,7 +77,9 @@ const FuelCalculatorPage = () => {
       yearlyExpense
     });
     
-    if (compareMode) {
+    if (compareMode && !(consumption2 > 0)) {
+      setResults2(null);
+    } else if (compareMode) {
       const fuelNeeded2 = calculateFuelNeeded(dist, consumption2);
       const tripCost2 = calculateTripCost(dist, consumption2, fuelPrice2);
       const costPerKm2 = tripCost2 / dist;
@@ -423,12 +427,12 @@ const FuelCalculatorPage = () => {
                       </div>
                       <div className="bg-green-50 rounded-xl p-6">
                         <h3 className="font-semibold text-gray-900 mb-3">{t('fuel_car_2')}</h3>
-                        <p className="text-3xl font-bold text-green-600 mb-2">{formatCurrency(results2?.tripCost || 0)} {t('som')}</p>
-                        <p className="text-sm text-gray-600">{results2?.fuelNeeded.toFixed(1)} л</p>
+                        <p className="text-3xl font-bold text-green-600 mb-2">{results2 ? `${formatCurrency(results2.tripCost)} ${t('som')}` : '—'}</p>
+                        <p className="text-sm text-gray-600">{results2 ? `${results2.fuelNeeded.toFixed(1)} л` : t('fuel_fill_data')}</p>
                       </div>
                     </div>
                     
-                    <div className={`rounded-xl p-6 text-white ${savings >= 0 ? 'bg-gradient-to-r from-green-500 to-green-600' : 'bg-gradient-to-r from-red-500 to-red-600'}`}>
+                    {results2 && <div className={`rounded-xl p-6 text-white ${savings >= 0 ? 'bg-gradient-to-r from-green-500 to-green-600' : 'bg-gradient-to-r from-red-500 to-red-600'}`}>
                       <h3 className="font-semibold mb-2">{t('fuel_savings')}</h3>
                       <p className="text-3xl font-bold mb-2">
                         {savings >= 0 ? t('fuel_cheaper_by') : t('fuel_more_expensive')} {formatCurrency(Math.abs(savings))} {t('som')}
@@ -441,7 +445,7 @@ const FuelCalculatorPage = () => {
                           <p className="text-sm">{t('fuel_per_year')}: {formatCurrency(Math.abs((results.yearlyExpense! - results2.yearlyExpense!)))} {t('som')}</p>
                         </div>
                       )}
-                    </div>
+                    </div>}
                   </>
                 )}
               </>

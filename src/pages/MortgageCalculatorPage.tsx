@@ -88,8 +88,8 @@ const MortgageCalculatorPage = () => {
     if (monthlyRate === 0) {
       monthlyPayment = loanAmount / termMonths;
     } else {
-      monthlyPayment = loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, termMonths)) / 
-                      (Math.pow(1 + monthlyRate, termMonths) - 1);
+      // Та же формула аннуитета, но без переполнения при очень большой ставке
+      monthlyPayment = (loanAmount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -termMonths));
     }
     
     const totalAmount = monthlyPayment * termMonths;
