@@ -47,7 +47,7 @@ export const DATA_VERIFIED: Record<string, string> = {
   customs: '2026-12',
   electricity: '2026-08',
   'family-benefit': '2026-09', // ГМД 1 000 → 1 500 с 01.09.2026, mlsp.gov.kg
-  gas: '2026-12', // ежемесячный RECHECK 01.12.2026: API Газпрома + курс НБКР
+  gas: '2027-01', // ежемесячный RECHECK 02.01.2027: API Газпрома + курс НБКР на 01.01.2027
   heating: '2026-11',
   scholarship: '2026-11',
   'taxi-tax': '2026-08',
